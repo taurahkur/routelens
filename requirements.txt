@@ -1,0 +1,7 @@
+# No third-party dependencies: the pipeline runs on the Python standard library only.
+# This is intentional. The challenge requires fully open-source tooling and a
+# reproducible run, and both are easier to audit when the dependency set is empty.
+#
+# When production retrieval is added, pin exact versions here, for example:
+#   sentence-transformers==3.x
+#   faiss-cpu==1.x
