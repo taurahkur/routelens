@@ -66,7 +66,9 @@ def render_block(qid: str, entry) -> str:
                 f"- {item['source_id']} | {item['locator']} | {item['claim']}"
             )
     else:
-        lines.append("- none")
+        # Keep the template's three-field shape even when nothing supports the
+        # answer, so the block stays structurally uniform.
+        lines.append("- none | none | no supporting source retrieved for this question")
     return "\n".join(lines)
 
 
