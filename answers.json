@@ -1,0 +1,177 @@
+{
+ "1340f4ba-e1a9-4847-97b4-ed0e52e4db50": {
+  "answer": "From the published 2025 cumulative net of 114,201 trees, adding 12,000 plantings and 350 removals gives 125,851 (114,201 + 12,000 - 350). This is hypothetical arithmetic, not a published figure.",
+  "evidence": [
+   {
+    "source_id": "SRC_6eef62cb8980",
+    "locator": "records.csv, row annee=2025, field solde_net_cumule",
+    "claim": "2025 cumulative net = 114,201"
+   }
+  ]
+ },
+ "16ec7355-7068-46bb-9800-d824a862313a": {
+  "answer": "Over 2020-2025 the programme planted 116,823 trees and removed 2,622, a net addition of 114,201. Gross plantings and gross removals are distinct from the net figure: the net equals plantings plus the negative removals column, and it matches the published 2025 cumulative total of 114,201.",
+  "evidence": [
+   {
+    "source_id": "SRC_6eef62cb8980",
+    "locator": "records.csv, rows annee=2020..2025, fields plantes_annuel and abattus_annuel",
+    "claim": "sum plantings 116,823, sum removals -2,622"
+   }
+  ]
+ },
+ "1f444700-349c-444f-8cc1-b5b3579dab55": {
+  "answer": "Summing every cumulative column entry gives 281,360, which double-counts because each row already includes the years before it. The single published figure to use is the 2025 cumulative net of 114,201.",
+  "evidence": [
+   {
+    "source_id": "SRC_6eef62cb8980",
+    "locator": "records.csv, field solde_net_cumule, rows 2020-2025",
+    "claim": "cumulative column is a running total; 2025 value is the programme total"
+   }
+  ]
+ },
+ "5bb6e3a7-2393-4da6-bcb0-0f28e9015506": {
+  "answer": "The published cumulative net rose by 70,308 trees, from 43,893 at the 2023 entry to 114,201 at 2025. That reconciles exactly with the two intervening annual entries: 25,782 (2024) + 44,526 (2025) = 70,308.",
+  "evidence": [
+   {
+    "source_id": "SRC_6eef62cb8980",
+    "locator": "records.csv, fields solde_net_cumule and solde_net_annuel, rows 2023-2025",
+    "claim": "2023->2025 rise equals the sum of the two annual nets"
+   }
+  ]
+ },
+ "7502cb43-2364-4b9b-93e7-a0709d9acf8a": {
+  "answer": "The 2025 cumulative net of 114,201 is 114.20% of the 100,000 benchmark, that is 14,201 trees above it.",
+  "evidence": [
+   {
+    "source_id": "SRC_6eef62cb8980",
+    "locator": "records.csv, row annee=2025, field solde_net_cumule",
+    "claim": "114,201 net additional trees by 2025"
+   }
+  ]
+ },
+ "9e697cb0-cace-4829-b87d-542a67a77dcf": {
+  "answer": "In 2024 the programme planted 25,966 trees and removed 184, for a net addition of 25,782. Removals are stored as a negative value (-184), so they reduce the total rather than adding to it.",
+  "evidence": [
+   {
+    "source_id": "SRC_6eef62cb8980",
+    "locator": "records.csv, row annee=2024, fields plantes_annuel, abattus_annuel, solde_net_annuel",
+    "claim": "2024: planted 25,966, removed 184, net 25,782"
+   }
+  ]
+ },
+ "3ce08d55-47de-48fe-824f-1262dc817b52": {
+  "answer": "The 100.91 is an intensity expressed in kgCO2 per square metre per year, not a mass of emissions. Multiplying by the recorded floor area of 40,862 m2 gives 4,123.38 tonnes of CO2 per year. Publishing the cell value as 100.91 tonnes would understate annual emissions by a factor of about 40.9. What a bare reading of the column misses is its unit and the area it must be applied to.",
+  "evidence": [
+   {
+    "source_id": "SRC_cbb06cd08102",
+    "locator": "row Building='Civic Offices', fields kgCO2 indicator and Total m2",
+    "claim": "kgCO2 indicator 100.91 kg/m2/yr over 40,862 m2"
+   }
+  ]
+ },
+ "6676a336-d798-47ae-bf5b-9df552cb4831": {
+  "answer": "Only one 2025 entry has a blank Previous Rating: ID 448, Swan Leisure, current rating C3. A blank field shows only that no earlier rating is recorded here. It does not establish that this is the building's first certificate, and certainly not that the building is new.",
+  "evidence": [
+   {
+    "source_id": "SRC_cbb06cd08102",
+    "locator": "row ID=448, field Previous Rating is empty",
+    "claim": "sole row with no Previous Rating"
+   }
+  ]
+ },
+ "c179c7e1-a7fd-4925-a2ef-73b5065b96c4": {
+  "answer": "Under the spreadsheet serial convention (serial 1 = 1900-01-01, with the 1900 leap-year adjustment), 46173 is 31 May 2026. The certificate year is not an expiry date; expiry is the Valid Until value itself, so this entry runs to 31 May 2026.",
+  "evidence": [
+   {
+    "source_id": "SRC_cbb06cd08102",
+    "locator": "field Valid Until, value 46173",
+    "claim": "Excel serial maps to 2026-05-31"
+   }
+  ]
+ },
+ "f6242c9d-7cd8-4d83-b10a-0774d0976844": {
+  "answer": "Central Library went from rating C2 in 2023 to D2 in 2025. Electricity intensity rose from 158.34 to 259.07 kWh/m2/yr, a change of +100.73 kWh/m2/yr (63.62%). The rating alone cannot tell you how much energy was used: it is a banded label, while total consumption also depends on floor area.",
+  "evidence": [
+   {
+    "source_id": "SRC_132890ec7ad3",
+    "locator": "row Building='Central Library', fields Current Rating and Electricity",
+    "claim": "2023 rating C2, electricity 158.34"
+   },
+   {
+    "source_id": "SRC_cbb06cd08102",
+    "locator": "row Building='Central Library', fields Current Rating and Electricity",
+    "claim": "2025 rating D2, electricity 259.07"
+   }
+  ]
+ },
+ "6a0c9fc4-2aab-4589-914a-8797c2a32c4f": {
+  "answer": "The simple building average rose from 165.42 to 182.91 kWh/m2/yr, +17.48. The floor-area-weighted average moved the other way, from 193.30 to 191.81, -1.49. They tell different stories because the 2025 file covers 42 buildings and 106,255 m2 against 22 buildings and 89,906 m2 in 2023, so the unweighted mean is pulled by small high-intensity buildings while the weighted figure is dominated by large ones.",
+  "evidence": [
+   {
+    "source_id": "SRC_132890ec7ad3",
+    "locator": "fields Electricity kWh/m2/yr and Total m2, all rows",
+    "claim": "2023 simple 165.42, weighted 193.30, n=22, floor 89,906"
+   },
+   {
+    "source_id": "SRC_cbb06cd08102",
+    "locator": "fields Electricity kWh/m2/yr and Total m2, all rows",
+    "claim": "2025 simple 182.91, weighted 191.81, n=42, floor 106,255"
+   }
+  ]
+ },
+ "81ab7dfe-339e-41de-b284-13003750fb76": {
+  "answer": "Across every listed row the annualised heating-plus-electricity proxy rose from 37,573,009.07 kWh in 2023 to 46,053,632.59 kWh in 2025, +22.57%. Restricted to the 22 buildings present in all three files it fell from 37,573,009.07 to 35,653,481.56 kWh, -5.11%. The gap is composition: the 2025 file adds buildings, lifting the all-rows total while the like-for-like set declines.",
+  "evidence": [
+   {
+    "source_id": "SRC_132890ec7ad3",
+    "locator": "fields Heating, Electricity, Total m2, all rows",
+    "claim": "2023 all-rows proxy 37,573,009.07 kWh"
+   },
+   {
+    "source_id": "SRC_cbb06cd08102",
+    "locator": "fields Heating, Electricity, Total m2, all rows",
+    "claim": "2025 all-rows proxy 46,053,632.59 kWh"
+   },
+   {
+    "source_id": "SRC_001ef98f058f",
+    "locator": "properties.Building over 22 features",
+    "claim": "defines the three-file common set"
+   }
+  ]
+ },
+ "e1ade73c-f653-4521-9d30-ae5749ab6a93": {
+  "answer": "Civic Offices: 12,406,111.82 kWh in 2022 and 11,628,099.34 kWh in 2025, a change of -6.27%. That is consistent with a reduction but does not demonstrate a retrofit saving: the inputs are modelled intensities per square metre rather than metered consumption, and no intervention is dated between the two certificates.",
+  "evidence": [
+   {
+    "source_id": "SRC_001ef98f058f",
+    "locator": "feature Building='Civic Offices', properties Heating, Electricity, Total m2",
+    "claim": "2022 proxy 12,406,111.82 kWh"
+   },
+   {
+    "source_id": "SRC_cbb06cd08102",
+    "locator": "row Building='Civic Offices', fields Heating, Electricity, Total m2",
+    "claim": "2025 proxy 11,628,099.34 kWh"
+   }
+  ]
+ },
+ "8720ea1f-8abd-498a-b47b-a82daad8ab58": {
+  "answer": "The largest absolute reduction is at Civic Offices: 201.44 kWh/m2/yr x 40,862 m2 x 10% = 823,124.13 kWh per year. It is not the highest-intensity building — Markievicz Leisure Centre is highest at 484.43 kWh/m2/yr — because absolute savings scale with intensity multiplied by floor area, not with intensity alone.",
+  "evidence": [
+   {
+    "source_id": "SRC_cbb06cd08102",
+    "locator": "fields Electricity kWh/m2/yr and Total m2, all rows",
+    "claim": "Civic Offices has the largest electricity x area product"
+   }
+  ]
+ },
+ "bb5eeaf3-55f9-4b62-b936-75e6a5038536": {
+  "answer": "The best subset within the EUR 9,000 budget is MT_125 plus MT_162, costing EUR 9,000 and saving 18% in total. Every affordable pair is checked: MT_125+MT_162 costs 9,000 for 18%; the pairs involving MT_200 cost 10,000 and 11,000, over the cap.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "Analysis.md, inspection-allocation scenario (costs add, projects indivisible, 550-credit style cap)",
+    "claim": "budget 9000, indivisible projects, savings add"
+   }
+  ]
+ }
+}
