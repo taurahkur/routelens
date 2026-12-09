@@ -165,12 +165,2597 @@
   ]
  },
  "bb5eeaf3-55f9-4b62-b936-75e6a5038536": {
-  "answer": "The best subset within the EUR 9,000 budget is MT_125 plus MT_162, costing EUR 9,000 and saving 18% in total. Every affordable pair is checked: MT_125+MT_162 costs 9,000 for 18%; the pairs involving MT_200 cost 10,000 and 11,000, over the cap.",
+  "answer": "The 16 January 2012 baseline for MT_162 is 9,392.10 kWh. With a EUR 9000 budget the best subset is MT_125 plus MT_162: 8 percent plus 10 percent is 18 percent, or 1,690.58 kWh, at a cost of EUR 9000. The other combinations are worse or infeasible - MT_125 with MT_200 would cost EUR 10000 and MT_162 with MT_200 EUR 11000, both over budget, and the best single project, MT_162 at 10 percent, saves only 939.21 kWh.",
   "evidence": [
    {
     "source_id": "SRC_c895480d4a54",
-    "locator": "Analysis.md, inspection-allocation scenario (costs add, projects indivisible, 550-credit style cap)",
-    "claim": "budget 9000, indivisible projects, savings add"
+    "locator": "EightClients_CompletePeriod.csv, rows labelled 2012-01-16, column MT_162",
+    "claim": "sum 37568.398727 kW = 9392.10 kWh baseline"
+   },
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, rows labelled 2012-01-16, column MT_125",
+    "claim": "baseline series present for the same labels, so the 8 percent saving is applied to the same 9392.10 kWh baseline"
+   }
+  ]
+ },
+ "0bdc7a8d-544d-4251-9b80-a37f83565790": {
+  "answer": "CG81TDJ17AXG carries 8 address links in total: 5 are sourced from BAN and 3 from bdnb. Three of those 8 links have no ban_id at all (they are the bdnb-sourced rows), so exactly 5 links carry a BAN identifier.",
+  "evidence": [
+   {
+    "source_id": "SRC_c49f7085fa41",
+    "locator": "Records.json, object rnb_id=CG81TDJ17AXG, array addresses (8 elements), field source",
+    "claim": "5 rows source=BAN and 3 rows source=bdnb"
+   },
+   {
+    "source_id": "SRC_c49f7085fa41",
+    "locator": "Records.json, object rnb_id=CG81TDJ17AXG, array addresses, field ban_id",
+    "claim": "3 of 8 address links have ban_id null"
+   }
+  ]
+ },
+ "108e75f2-6d91-40ab-9d74-e8f62b4e9b12": {
+  "answer": "Yes. Both address records point to the same RNB building, 46JPDFD7KW3E. The two address IDs are 59350_3312_00281 (street_number 281, no repetition) and 59350_3312_00281_bis (street_number 281, street_rep BIS), both on Rue du Faubourg des Postes.",
+  "evidence": [
+   {
+    "source_id": "SRC_c49f7085fa41",
+    "locator": "Records.json, object rnb_id=46JPDFD7KW3E, array addresses, fields id/street_number/street_rep/street",
+    "claim": "ids 59350_3312_00281 and 59350_3312_00281_bis on the same building and street"
+   }
+  ]
+ },
+ "8037ac50-eaff-491a-836e-afcfa37e7507": {
+  "answer": "The two queues are disjoint: 19 buildings have no address link at all, and 17 buildings have at least one address but are missing at least one ban_id. Total records are 100; the remaining 64 buildings have at least one address and a ban_id on every link.",
+  "evidence": [
+   {
+    "source_id": "SRC_c49f7085fa41",
+    "locator": "Records.json, array addresses, all 100 objects",
+    "claim": "19 objects have an empty addresses array; 17 objects have addresses with at least one null ban_id"
+   }
+  ]
+ },
+ "bfdf71bf-e4e9-48f4-bc0d-b2baa5e75dd7": {
+  "answer": "Two RNB IDs are linked to 59 Rue de la Drève: SDDFJ7GK1S2X and 9WPKDNWAN51G, and they share the single address ID 59350_9427_00059. That shared address is not enough to merge them: a shared address link only says both buildings are associated with that street address, not that they are one building. The two RNB identifiers are distinct and their footprints do not overlap.",
+  "evidence": [
+   {
+    "source_id": "SRC_c49f7085fa41",
+    "locator": "Records.json, objects rnb_id=SDDFJ7GK1S2X and rnb_id=9WPKDNWAN51G, array addresses",
+    "claim": "both list address id 59350_9427_00059 with street_number 59"
+   },
+   {
+    "source_id": "SRC_e0d7a21e2e5b",
+    "locator": "SourceGuide.txt, paragraph on addresses and ext_ids",
+    "claim": "addresses contains known links; they are links, not proof of a single building"
+   },
+   {
+    "source_id": "SRC_19befa46a111",
+    "locator": "Buildings.geojson, features rnb_id=SDDFJ7GK1S2X and rnb_id=9WPKDNWAN51G, geometry",
+    "claim": "the two supplied shapes do not intersect"
+   }
+  ]
+ },
+ "1c7bc3e3-d5a5-49dd-9a44-cca55bdcf537": {
+  "answer": "CG81TDJ17AXG is the largest measurable footprint in the extract, at 4,002.48 square metres in EPSG:2154. The next largest is F4MYKX9KMHRT at 2,637.97 square metres.",
+  "evidence": [
+   {
+    "source_id": "SRC_19befa46a111",
+    "locator": "Buildings.geojson, feature rnb_id=CG81TDJ17AXG, geometry (MultiPolygon)",
+    "claim": "layer area in EPSG:2154 = 4002.48 m2, the maximum of all features"
+   },
+   {
+    "source_id": "SRC_19befa46a111",
+    "locator": "Buildings.geojson, feature rnb_id=F4MYKX9KMHRT, geometry",
+    "claim": "second largest at 2637.97 m2"
+   }
+  ]
+ },
+ "47cc824c-55f1-4fae-b4a0-214a1035315b": {
+  "answer": "Among the buildings that actually have a polygon, the mean footprint is 174.34 square metres. The denominator is 98: 98 of the 100 records carry a MultiPolygon, while 2 records (AFNXDGS3A76N and RPJ52H7SWNR2) carry only a Point and are excluded rather than counted as zero.",
+  "evidence": [
+   {
+    "source_id": "SRC_19befa46a111",
+    "locator": "Buildings.geojson, all 100 features, geometry type",
+    "claim": "98 MultiPolygon features and 2 Point-only features"
+   },
+   {
+    "source_id": "SRC_19befa46a111",
+    "locator": "Buildings.geojson, polygon features, area in EPSG:2154",
+    "claim": "sum 17085.10 m2 over 98 polygons gives a mean of 174.34 m2"
+   }
+  ]
+ },
+ "6590af32-fc29-4938-af66-f2357003950b": {
+  "answer": "Filling the interior ring of 2NFE43TWFY9K would overstate its footprint by 37.49 square metres: the shape with the hole measures 325.40 square metres and the hole-filled version measures 362.89 square metres.",
+  "evidence": [
+   {
+    "source_id": "SRC_19befa46a111",
+    "locator": "Buildings.geojson, feature rnb_id=2NFE43TWFY9K, geometry rings",
+    "claim": "outer ring plus one interior ring; hole area = 362.89 - 325.40 = 37.49 m2 in EPSG:2154"
+   }
+  ]
+ },
+ "e3e2463b-4ce6-4e60-9577-922d07329f5a": {
+  "answer": "The measurable total is 17,085.10 square metres, which is 1.70851 hectares with holes excluded. Only the 98 polygon records contribute; the 2 point-only records cannot be measured and are not treated as zero area.",
+  "evidence": [
+   {
+    "source_id": "SRC_19befa46a111",
+    "locator": "Buildings.geojson, polygon features, area in EPSG:2154 (holes excluded)",
+    "claim": "sum = 17085.10 m2 = 1.70851 ha over 98 features"
+   }
+  ]
+ },
+ "12899bc7-a928-41e5-8743-cd0985234912": {
+  "answer": "The best pair under the 6,000 square metre cap is CG81TDJ17AXG (4,002.48 square metres) together with 46JPDFD7KW3E (987.18 square metres), for a combined 4,989.66 square metres. Adding F4MYKX9KMHRT instead would exceed the cap, because CG81TDJ17AXG plus F4MYKX9KMHRT is 6,640.45 square metres.",
+  "evidence": [
+   {
+    "source_id": "SRC_19befa46a111",
+    "locator": "Buildings.geojson, features rnb_id=CG81TDJ17AXG and rnb_id=46JPDFD7KW3E, area in EPSG:2154",
+    "claim": "4002.48 + 987.18 = 4989.66 m2, the largest pair total not exceeding 6000 m2"
+   },
+   {
+    "source_id": "SRC_19befa46a111",
+    "locator": "Buildings.geojson, feature rnb_id=F4MYKX9KMHRT, area in EPSG:2154",
+    "claim": "adding 2637.97 m2 to CG81TDJ17AXG would total 6640.45 m2, above the cap"
+   }
+  ]
+ },
+ "770b31bf-26e9-4f8b-8b77-bf5b3b5044a0": {
+  "answer": "17 buildings carry more than one address link, so that is 17 visits. At 120 euro per building plus 40 euro for each of its supplied address links the total is 3,680 euro (17 x 120 = 2,040 for the base charge plus 105 - 17 = 88 extra links x 40 = 3,520 for the links).",
+  "evidence": [
+   {
+    "source_id": "SRC_c49f7085fa41",
+    "locator": "Records.json, array addresses, all 100 objects",
+    "claim": "17 objects have more than one address link; 105 address rows in total, so 88 links beyond the first per building"
+   }
+  ]
+ },
+ "8532ae9f-788c-4392-8df5-bfaaaf09d393": {
+  "answer": "At 60 percent of the 4,002.48 square metre projected footprint, 2,401.49 square metres are usable. At 0.20 kWp per usable square metre that is 480.30 kWp, and at 900 kWh per kWp per year the rule gives 432,268.38 kWh per year.",
+  "evidence": [
+   {
+    "source_id": "SRC_19befa46a111",
+    "locator": "Buildings.geojson, feature rnb_id=CG81TDJ17AXG, footprint area in EPSG:2154",
+    "claim": "footprint = 4002.48 m2; 60% = 2401.49 m2; x 0.20 = 480.30 kWp; x 900 = 432268.38 kWh/yr"
+   }
+  ]
+ },
+ "f9e5f375-f345-43f4-b72e-9c70d9980903": {
+  "answer": "There are 105 address rows but only 104 distinct address IDs, so posting one letter per row costs 252.00 euro while posting one per distinct address ID costs 249.60 euro. Deduplication therefore saves 2.40 euro, i.e. the cost of the single duplicated address link.",
+  "evidence": [
+   {
+    "source_id": "SRC_c49f7085fa41",
+    "locator": "Records.json, array addresses, all 100 objects, field id",
+    "claim": "105 address rows and 104 distinct address ids; 105 x 2.40 = 252.00 and 104 x 2.40 = 249.60, saving 2.40"
+   }
+  ]
+ },
+ "30da4003-e8d1-4a2e-80b1-f8321ca8d61e": {
+  "answer": "Measured marker to marker in EPSG:2154 from CG81TDJ17AXG, three other supplied markers fall inside or on the 400 metre limit: 1ZCBVGT8J9B2 at 244.70 m, 9P9Q7A1KN78Z at 321.98 m and F4MYKX9KMHRT at 360.38 m. All remaining markers are beyond 400 m.",
+  "evidence": [
+   {
+    "source_id": "SRC_c49f7085fa41",
+    "locator": "Records.json, all 100 objects, field point (WGS84) projected to EPSG:2154",
+    "claim": "straight-line distances from CG81TDJ17AXG marker: 1ZCBVGT8J9B2 244.70 m, 9P9Q7A1KN78Z 321.98 m, F4MYKX9KMHRT 360.38 m; next marker is over 400 m"
+   }
+  ]
+ },
+ "afeeafa0-72b7-491e-85df-697c8eac97c7": {
+  "answer": "The closest other marker is 1ZCBVGT8J9B2, at 244.70 metres straight-line in EPSG:2154. This is a planar distance between the recorded markers, not a walking or network distance.",
+  "evidence": [
+   {
+    "source_id": "SRC_c49f7085fa41",
+    "locator": "Records.json, objects rnb_id=CG81TDJ17AXG and rnb_id=1ZCBVGT8J9B2, field point",
+    "claim": "EPSG:2154 distance 244.70 m, the minimum over all other markers"
+   }
+  ]
+ },
+ "be1abd2b-7e8a-4f34-8381-76c377303cd5": {
+  "answer": "The two markers are 360.38 metres apart in EPSG:2154. The shortest gap between the two supplied building geometries is 242.06 metres, so the footprints do not touch or intersect; the marker distance and the footprint gap are different quantities.",
+  "evidence": [
+   {
+    "source_id": "SRC_c49f7085fa41",
+    "locator": "Records.json, field point for CG81TDJ17AXG and F4MYKX9KMHRT",
+    "claim": "marker-to-marker distance 360.38 m in EPSG:2154"
+   },
+   {
+    "source_id": "SRC_19befa46a111",
+    "locator": "Buildings.geojson, geometry of rnb_id=CG81TDJ17AXG and rnb_id=F4MYKX9KMHRT",
+    "claim": "minimum geometry-to-geometry distance 242.06 m; geometries do not intersect"
+   }
+  ]
+ },
+ "cefa5fad-9554-4632-8649-9349c1359585": {
+  "answer": "The two buildings linked to 59 Rue de la Drève are SDDFJ7GK1S2X and 9WPKDNWAN51G. Their markers are 23.79 metres apart in EPSG:2154, and their supplied footprints do not overlap at all: the intersection area is 0.00 square metres and the closest approach between the two polygons is 16.64 metres. So they are two separate footprints that happen to share one address link.",
+  "evidence": [
+   {
+    "source_id": "SRC_c49f7085fa41",
+    "locator": "Records.json, objects rnb_id=SDDFJ7GK1S2X and rnb_id=9WPKDNWAN51G, field point",
+    "claim": "marker distance 23.79 m in EPSG:2154"
+   },
+   {
+    "source_id": "SRC_19befa46a111",
+    "locator": "Buildings.geojson, geometry of rnb_id=SDDFJ7GK1S2X and rnb_id=9WPKDNWAN51G",
+    "claim": "intersection area 0.00 m2 and minimum polygon distance 16.64 m"
+   }
+  ]
+ },
+ "033363ff-9b6a-4855-86e9-d9ba08844a22": {
+  "answer": "X1MQXNXA5C4P has 3 address links and 2 external-reference links, so flattening both lists and joining them on the RNB ID produces 3 x 2 = 6 output rows. Those 6 rows still represent a single building.",
+  "evidence": [
+   {
+    "source_id": "SRC_c49f7085fa41",
+    "locator": "Records.json, object rnb_id=X1MQXNXA5C4P, arrays addresses and ext_ids",
+    "claim": "3 address links and 2 ext_id links, so the cross join yields 6 rows for 1 RNB ID"
+   }
+  ]
+ },
+ "380d7c9a-6313-4924-9a31-3accae777a09": {
+  "answer": "In the supplied WGS84 record the marker is longitude 3.106101287774778 and latitude 50.628715222462205. For the outline use the shape field of the record (in Buildings.geojson the feature geometry), which for this building is a MultiPolygon; do not draw the outline from point, which is only a single marker.",
+  "evidence": [
+   {
+    "source_id": "SRC_c49f7085fa41",
+    "locator": "Records.json, object rnb_id=S9A8TZSDNXME, fields point and shape",
+    "claim": "point coordinates [3.106101287774778, 50.628715222462205] and shape type MultiPolygon"
+   },
+   {
+    "source_id": "SRC_4d411f4ccabb",
+    "locator": "Collection.json, key geojson_view",
+    "claim": "Buildings.geojson is geometry=shape with featureid=rnb_id"
+   }
+  ]
+ },
+ "aece4244-b798-4f63-8d1c-d7b0a12681f9": {
+  "answer": "Three supplied buildings satisfy all three conditions: CG81TDJ17AXG (4,002.48 square metres, 8 address links, 4 parcel links), 46JPDFD7KW3E (987.18 square metres, 2 address links, 2 parcel links) and X1MQXNXA5C4P (585.45 square metres, 3 address links, 2 parcel links).",
+  "evidence": [
+   {
+    "source_id": "SRC_19befa46a111",
+    "locator": "Buildings.geojson, feature areas in EPSG:2154",
+    "claim": "footprints of 4002.48, 987.18 and 585.45 m2, all above 500 m2"
+   },
+   {
+    "source_id": "SRC_73c107c36dd2",
+    "locator": "BuildingDetails.json, arrays addresses and plots",
+    "claim": "the same three rnb_ids have at least 2 address links and at least 2 plot links"
+   }
+  ]
+ },
+ "fc83f7cb-562a-4927-a1aa-dc6aafc52016": {
+  "answer": "Four nonblank postal codes appear: 59000, 59160, 59260 and 59800. Every one of those addresses records the same commune INSEE code, 59350, which is Lille.",
+  "evidence": [
+   {
+    "source_id": "SRC_c49f7085fa41",
+    "locator": "Records.json, array addresses, fields city_zipcode and city_insee_code",
+    "claim": "distinct nonblank zipcodes 59000, 59160, 59260, 59800; all rows carry city_insee_code 59350"
+   },
+   {
+    "source_id": "SRC_4d411f4ccabb",
+    "locator": "Collection.json, key city_filter",
+    "claim": "acquisition filtered on insee_code 59350, city_name Lille"
+   }
+  ]
+ },
+ "1b8082c9-8205-47c8-b0b7-ddc9151a6852": {
+  "answer": "No. In these records is_active concerns the RNB identifier itself, not occupancy, and status describes the physical state of the building. In this extract all 100 records are is_active true and status constructed, so neither field says whether a building is currently occupied, and neither provides occupancy data.",
+  "evidence": [
+   {
+    "source_id": "SRC_e0d7a21e2e5b",
+    "locator": "SourceGuide.txt, paragraph on field meanings",
+    "claim": "is_active concerns the RNB identifier; status describes physical state; no occupancy is added"
+   },
+   {
+    "source_id": "SRC_c49f7085fa41",
+    "locator": "Records.json, all 100 objects, fields is_active and status",
+    "claim": "100 records with is_active true and status constructed"
+   }
+  ]
+ },
+ "289b4695-f1ec-41fd-85a7-6d55aa8fa619": {
+  "answer": "Ten supplied buildings have a bdnb external reference and no bdtopo external reference: 9P9Q7A1KN78Z, SBSZGGYHDNFJ, AFNXDGS3A76N, CZ5GSPZNRB2T, WNP8P15PAA4H, V4EHWNB6TMTE, 6EPSJNF96AH7, 5VZKNY7G7FFG, GF5NDPT3BSQ3 and RPJ52H7SWNR2.",
+  "evidence": [
+   {
+    "source_id": "SRC_c49f7085fa41",
+    "locator": "Records.json, array ext_ids, field source, all 100 objects",
+    "claim": "all 100 records have a bdnb link; 90 also have a bdtopo link, leaving 10 with bdnb only"
+   }
+  ]
+ },
+ "30262197-7679-4899-8ed2-2d3dc3ec6fd0": {
+  "answer": "That timestamp dates when the external-reference link was created, not when the building was constructed. On CG81TDJ17AXG the bdtopo link shows created_at 2024-02-08, which is the moment the BDTOPO 2023-09 reference was attached to the RNB record. Nothing in this package provides a construction date.",
+  "evidence": [
+   {
+    "source_id": "SRC_c49f7085fa41",
+    "locator": "Records.json, object rnb_id=CG81TDJ17AXG, array ext_ids, fields source, created_at, source_version",
+    "claim": "bdtopo link created_at 2024-02-08T09:57:45 with source_version bdtopo_2023_09"
+   },
+   {
+    "source_id": "SRC_e0d7a21e2e5b",
+    "locator": "SourceGuide.txt, paragraph on ext_ids",
+    "claim": "ext_ids provides external reference identifiers with the timestamp when each link was created"
+   }
+  ]
+ },
+ "3e02362a-1e94-48ae-84a4-c308c3f7a6c2": {
+  "answer": "The supplied BD Topo link for CG81TDJ17AXG records external ID BATIMENT0000000289807053 with source bdtopo and source_version bdtopo_2023_09.",
+  "evidence": [
+   {
+    "source_id": "SRC_c49f7085fa41",
+    "locator": "Records.json, object rnb_id=CG81TDJ17AXG, array ext_ids, entry with source=bdtopo",
+    "claim": "id BATIMENT0000000289807053 and source_version bdtopo_2023_09"
+   }
+  ]
+ },
+ "05464cf6-dd3d-4f07-a50c-963b641b3f25": {
+  "answer": "No. The plots array only names the intersecting parcel and the share of the building geometry that falls on it (bdg_cover_ratio). It carries no owner, holder or fiscal information, and the guide states these links are not ownership or fiscal assignments, so ownership cannot be identified here.",
+  "evidence": [
+   {
+    "source_id": "SRC_73c107c36dd2",
+    "locator": "BuildingDetails.json, object rnb_id=S9A8TZSDNXME, array plots",
+    "claim": "each plot entry contains only id and bdg_cover_ratio; no owner field"
+   },
+   {
+    "source_id": "SRC_e0d7a21e2e5b",
+    "locator": "SourceGuide.txt, paragraph on plots and bdg_cover_ratio",
+    "claim": "these are not ownership or fiscal assignments"
+   }
+  ]
+ },
+ "2ce7e6d7-3a30-4861-9815-656821dacf41": {
+  "answer": "Fourteen parcel links were returned for S9A8TZSDNXME. The largest share belongs to parcel 59350298AD0274, which covers 92.09 percent of the building geometry. The remaining 13 parcels cover small slivers of between roughly 0.03 and 0.88 percent each.",
+  "evidence": [
+   {
+    "source_id": "SRC_73c107c36dd2",
+    "locator": "BuildingDetails.json, object rnb_id=S9A8TZSDNXME, array plots (14 entries), field bdg_cover_ratio",
+    "claim": "maximum ratio 0.9208863839138648 on parcel 59350298AD0274 = 92.09%"
+   }
+  ]
+ },
+ "e65bfa59-eb8c-4f35-9f86-dabdbe1c5e08": {
+  "answer": "Parcel 59350000MP0409 carries a bdg_cover_ratio of 0.9771725492677168, so roughly 97.72 percent of CG81TDJ17AXG lies on that parcel. That number does not say what percentage of the parcel is built on: bdg_cover_ratio is the share of the building covered by the parcel, not the share of parcel area built over.",
+  "evidence": [
+   {
+    "source_id": "SRC_73c107c36dd2",
+    "locator": "BuildingDetails.json, object rnb_id=CG81TDJ17AXG, plot entry id=59350000MP0409",
+    "claim": "bdg_cover_ratio 0.9771725492677168 = 97.72%"
+   },
+   {
+    "source_id": "SRC_e0d7a21e2e5b",
+    "locator": "SourceGuide.txt, sentence defining bdg_cover_ratio",
+    "claim": "share of the building covered by that parcel, not the share of parcel area built on"
+   }
+  ]
+ },
+ "f6c2f79b-cab0-4b48-b1f4-885331caf0c6": {
+  "answer": "Taking the four returned parcel ratios as given and non-overlapping, they sum to 99.83 percent of CG81TDJ17AXG (97.72 + 1.44 + 0.52 + 0.15 rounded components). Applied to the projected footprint of 4,002.48 square metres that leaves 6.93 square metres outside all returned parcels.",
+  "evidence": [
+   {
+    "source_id": "SRC_73c107c36dd2",
+    "locator": "BuildingDetails.json, object rnb_id=CG81TDJ17AXG, array plots (4 entries), field bdg_cover_ratio",
+    "claim": "ratios sum to 0.998268377600062 = 99.83%"
+   },
+   {
+    "source_id": "SRC_19befa46a111",
+    "locator": "Buildings.geojson, feature rnb_id=CG81TDJ17AXG, footprint area in EPSG:2154",
+    "claim": "4002.48 m2 x (1 - 0.9982683776) = 6.93 m2 outside the returned parcels"
+   }
+  ]
+ },
+ "17ec9b34-128e-422e-a46b-d7b2ec6dad1e": {
+  "answer": "Two records still need an outline: AFNXDGS3A76N and RPJ52H7SWNR2. Both have shape type Point, so only a marker is supplied and no footprint can be measured for them. The other 98 records already carry a MultiPolygon.",
+  "evidence": [
+   {
+    "source_id": "SRC_19befa46a111",
+    "locator": "Buildings.geojson, features rnb_id=AFNXDGS3A76N and rnb_id=RPJ52H7SWNR2, geometry.type",
+    "claim": "both are Point geometries, unlike the 98 MultiPolygon features"
+   },
+   {
+    "source_id": "SRC_e0d7a21e2e5b",
+    "locator": "SourceGuide.txt, paragraph on shape",
+    "claim": "shape can be a Point, Polygon or MultiPolygon"
+   }
+  ]
+ },
+ "4278567c-fe61-4757-a2f1-b3c29654fb35": {
+  "answer": "The extract holds 100 building records and no RNB ID repeats: all 100 rnb_id values are distinct, and the ID sets in Records.json, BuildingDetails.json and Buildings.geojson are identical.",
+  "evidence": [
+   {
+    "source_id": "SRC_c49f7085fa41",
+    "locator": "Records.json, array of 100 objects, field rnb_id",
+    "claim": "100 objects with 100 distinct rnb_id values"
+   },
+   {
+    "source_id": "SRC_19befa46a111",
+    "locator": "Buildings.geojson, features properties.rnb_id",
+    "claim": "the 100 feature ids equal the 100 record ids"
+   }
+  ]
+ },
+ "5d428a4f-e736-430a-8969-024ecdfd7ce9": {
+  "answer": "98 of the 100 supplied buildings, i.e. 98.00 percent, can go into a polygon-footprint total because they have a MultiPolygon outline. The 2 left out are the point-only records AFNXDGS3A76N and RPJ52H7SWNR2.",
+  "evidence": [
+   {
+    "source_id": "SRC_19befa46a111",
+    "locator": "Buildings.geojson, all features, geometry.type",
+    "claim": "98 MultiPolygon and 2 Point features out of 100, so 98.00% measurable and 2 excluded"
+   }
+  ]
+ },
+ "76b2cf40-48e9-43a5-96e8-b289e6e33f61": {
+  "answer": "No. The collection record states city_complete false with continuation_available true and random_sample false, and records that acquisition was a consecutive cursor prefix of 20 pages of 5 objects that was deliberately stopped before completing the city. The extract is 100 records of Lille, not all buildings in Lille.",
+  "evidence": [
+   {
+    "source_id": "SRC_4d411f4ccabb",
+    "locator": "Collection.json, keys selection_method, city_complete, continuation_available, random_sample",
+    "claim": "city_complete false, continuation_available true, consecutive 20-page prefix of 5 objects stopped early"
+   }
+  ]
+ },
+ "285f7282-a4d8-498b-bc20-9cea80403f10": {
+  "answer": "The reported average FBE claims figure rose from 96,541 in 16/17 to 103,378 in 17/18. That is an absolute increase of 6,837 claims, which is a 7.08 percent increase relative to the 16/17 figure.",
+  "evidence": [
+   {
+    "source_id": "SRC_023c01f251ef",
+    "locator": "Sheet1, cells A10:B10 (16/17) and A11:B11 (17/18), column 'Average FBE claims per year'",
+    "claim": "16/17 = 96541 and 17/18 = 103378; difference 6837 and 6837/96541 = 7.08%"
+   }
+  ]
+ },
+ "2f0c8d1a-207d-4fe8-9e5d-9f2ac22471e2": {
+  "answer": "The free-basic-electricity workbook supplies 10 period records with the labels 08/09, 09/10, 10/11, 11/12, 12/13, 13/14, 14/15, 15/16, 16/17 and 17/18. Its value column is headed 'Average FBE claims per year', so the quantity is an average annual number of claims, not a count of households or of people.",
+  "evidence": [
+   {
+    "source_id": "SRC_023c01f251ef",
+    "locator": "Sheet1, column A rows 2-11 and column B header 'Average FBE claims per year'",
+    "claim": "10 populated period labels 08/09 through 17/18; the value column is explicitly an average per year"
+   }
+  ]
+ },
+ "34e9567c-d99a-4cda-9b6e-e248ff1ac401": {
+  "answer": "The largest reported average FBE claims figure is 125,304, under the source label 15/16.",
+  "evidence": [
+   {
+    "source_id": "SRC_023c01f251ef",
+    "locator": "Sheet1, cell B9 under label A9 = 15/16",
+    "claim": "maximum of the column is 125304 at label 15/16"
+   }
+  ]
+ },
+ "605fad4c-9bcf-491d-90f4-204eea7804c1": {
+  "answer": "The 10/11 value is 64,385.72 to two decimals. A fractional value cannot be a count of unique households, because the column reports an average number of claims per year rather than a headcount.",
+  "evidence": [
+   {
+    "source_id": "SRC_023c01f251ef",
+    "locator": "Sheet1, cell B4 under label A4 = 10/11",
+    "claim": "stored value 64385.722222222226, i.e. 64385.72 to two decimals"
+   },
+   {
+    "source_id": "SRC_023c01f251ef",
+    "locator": "Sheet1, column B header",
+    "claim": "the column is 'Average FBE claims per year', an average rather than a count"
+   }
+  ]
+ },
+ "0281d61c-f50b-486a-af46-d9c7602461dd": {
+  "answer": "Between 2007/2008 and 2018/2019 customer accounts rose from 632,112 to 777,143, a change of +145,031 or +22.94 percent. Over the same comparison energy sold fell from 11,163,191,491.6894 kWh to 10,316,741,850.16 kWh, a change of -846,449,641.53 kWh or -7.58 percent. Both use 2007/2008 as the base.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, row for 2007/2008 and row for 2018/2019, columns 'Number of customers' and 'Energy (kWh) sold'",
+    "claim": "customers 632112 -> 777143 (+22.94%); energy sold 11163191491.6894 -> 10316741850.16 kWh (-7.58%)"
+   }
+  ]
+ },
+ "76163b71-e58f-4f82-9914-9d10989d2637": {
+  "answer": "The 17/18 average FBE claims figure of 103,378 divided by the 768,064 customer accounts reported for 2017/2018 is 13.46 percent. That is not a proven coverage rate among eligible households: the numerator is an average number of claims (a payment or claim count), not a count of distinct households, and the denominator is all utility customer accounts including commercial and industrial customers, not indigent households that pass the consumption test.",
+  "evidence": [
+   {
+    "source_id": "SRC_023c01f251ef",
+    "locator": "Sheet1, cell B11 under label A11 = 17/18",
+    "claim": "average FBE claims = 103378"
+   },
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, row for 2017/2018, column 'Number of customers'",
+    "claim": "customer accounts = 768064; 103378/768064 = 13.46%"
+   },
+   {
+    "source_id": "SRC_e7bcea2ef31f",
+    "locator": "resources[5].description (Annual Free Basic Electricity Claims)",
+    "claim": "eligibility is limited to indigent households consuming less than 150 kWh per month"
+   },
+   {
+    "source_id": "SRC_fc4cf6b1c950",
+    "locator": "page 1, row 'Number of customers'",
+    "claim": "the column counts eThekwini Municipality customers, not households"
+   }
+  ]
+ },
+ "e626d735-baf0-448a-bad5-392285853893": {
+  "answer": "For 2018/2019, 10,316,741,850.16 kWh sold across 777,143 reported customer accounts gives 13,275.22 kWh per account. That cannot be presented as average household electricity use, because the denominator counts every customer account, including commercial, industrial and bulk customers, and not only domestic households.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, row for 2018/2019, columns 'Energy (kWh) sold' and 'Number of customers'",
+    "claim": "10316741850.16 / 777143 = 13275.22 kWh per account"
+   },
+   {
+    "source_id": "SRC_fc4cf6b1c950",
+    "locator": "page 1, row 'Number of customers'",
+    "claim": "the field counts eThekwini Municipality customers of all types, not households"
+   }
+  ]
+ },
+ "1d73f7b8-7e34-441a-9f9e-3045a48836d1": {
+  "answer": "No. The final record is labelled 2018/2019, which is the publisher's financial-style period label, not a calendar year. The workbook records labels only and no start or end dates, so a January-to-December 2019 interval cannot be established from these files.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, cell A42 value '2018/2019' and the 'Year' column generally",
+    "claim": "the last label is the slash-form period 2018/2019, not calendar year 2019"
+   },
+   {
+    "source_id": "SRC_fc4cf6b1c950",
+    "locator": "page 1, table of fields",
+    "claim": "no field defines period start or end dates"
+   }
+  ]
+ },
+ "acd38301-3366-4e8a-974c-78664fe9ab11": {
+  "answer": "They are not reported as zero: the power factor and average monthly load factor cells for 1978/1979 are blank, meaning the value was not supplied, and they must not be read as 0. The loss percentage actually reported for that period is 0.05 as stored, which is 5.00 percent.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, row for 1978/1979, columns 'Power factor at system peak (%)' and 'Average monthly load factor (%)'",
+    "claim": "both cells are empty, not numeric zero"
+   },
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, row for 1978/1979, column 'Percent loss (%)'",
+    "claim": "stored value 0.05"
+   },
+   {
+    "source_id": "SRC_fc4cf6b1c950",
+    "locator": "page 1, row 'Percent loss (%)'",
+    "claim": "value x 100 = percent, so 0.05 corresponds to 5.00%"
+   }
+  ]
+ },
+ "e107d082-c482-4299-b54b-fccd7273f6ba": {
+  "answer": "41 period records are actually populated with a label and data, running from the first label 1978/1979 to the last label 2018/2019. The extra height of the sheet is empty rows, not additional periods.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, column A, populated range",
+    "claim": "41 rows carry a Year label, first 1978/1979 and last 2018/2019"
+   }
+  ]
+ },
+ "7fe12ae7-c3af-47b2-ba34-1cb522e66608": {
+  "answer": "They moved in opposite directions. Energy sold fell 1.99 percent from 2014/2015 to 2015/2016, while energy purchased rose 1.32 percent. The reported loss share went from 0.07696689669133716 to 0.1071, a rise of 3.01 percentage points.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, rows 2014/2015 and 2015/2016, columns 'Energy (kWh) sold', 'Energy (kWh) purchased', 'Percent loss (%)'",
+    "claim": "sold 10186830978.35 -> 9984286923.12 (-1.99%); purchased 11036257466.64 -> 11182249956.78 (+1.32%); loss 0.07697 -> 0.1071 = +3.01 pp"
+   }
+  ]
+ },
+ "8457add5-d359-438e-b95f-4ddbec5bcfcb": {
+  "answer": "For 2009/2010 the published 'Percent loss (%)' cell holds 0.05, i.e. 5.00 percent. Recomputing from the energy columns gives 100 x (11,495,870,884 - 10,924,656,709) / 11,495,870,884 = 4.97 percent. The two differ by about 0.03 percentage points, so the source figure of 5.00 percent should be retained as the published value and the 4.97 percent reported as the recomputation.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, row for 2009/2010, column 'Percent loss (%)'",
+    "claim": "stored 0.05, i.e. 5.00%"
+   },
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, row for 2009/2010, columns 'Energy (kWh) purchased' and 'Energy (kWh) sold'",
+    "claim": "11495870884 and 10924656709 give 100*(purchased-sold)/purchased = 4.97%"
+   }
+  ]
+ },
+ "9c31aaef-bf3c-46e3-b77f-b9fd8b88ff36": {
+  "answer": "The highest energy sold in the file is the 2007/2008 period at 11,163,191,491.6894 kWh, which is 11,163.19 GWh.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, row for 2007/2008, column 'Energy (kWh) sold'",
+    "claim": "11163191491.6894 kWh, the column maximum; /1e6 = 11163.19 GWh"
+   }
+  ]
+ },
+ "ab945b47-cee4-4ce7-bcca-01441e27bf08": {
+  "answer": "Energy sold grew 0.76 percent in 2018/2019 relative to 2017/2018. The stored 'Percent energy growth (%)' cell holds 0.007629681198728708, which as an ordinary percentage is 0.76 percent.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, row for 2018/2019, column 'Percent energy growth (%)'",
+    "claim": "stored fraction 0.007629681198728708 = 0.76%"
+   }
+  ]
+ },
+ "c667a09c-d10d-4801-a2e3-090bb9ede5ae": {
+  "answer": "Pooling 2014/2015 through 2018/2019, total purchases minus total sales over total purchases gives a loss of 7.93 percent. A simple average of the five reported loss percentages is 7.92 percent, so the pooled ratio is only 0.01 percentage points higher.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, rows 2014/2015 to 2018/2019, columns 'Energy (kWh) purchased', 'Energy (kWh) sold', 'Percent loss (%)'",
+    "claim": "pooled 100*(sum purchased - sum sold)/sum purchased = 7.93%; unweighted mean of the five loss cells = 7.92%"
+   }
+  ]
+ },
+ "d808f079-7d42-4e95-ba5e-810bbf1ee935": {
+  "answer": "In 2018/2019, 11,031,571,314.33 kWh was purchased and 10,316,741,850.16 kWh was sold, so 714,829,464.17 kWh went unsold. That is 714.83 GWh, or 6.48 percent of energy purchased.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, row for 2018/2019, columns 'Energy (kWh) purchased' and 'Energy (kWh) sold'",
+    "claim": "11031571314.33 - 10316741850.16 = 714829464.17 kWh = 714.83 GWh = 6.48% of purchases"
+   }
+  ]
+ },
+ "c57af44e-18cd-4844-9038-d12e8f0d59b7": {
+  "answer": "The first period 1978/1979 already publishes a maximum-kVA growth figure of 0.0423, i.e. 4.23 percent. It cannot be independently reconstructed from this workbook, because 1978/1979 is the earliest record and no preceding peak value is supplied; the percentage therefore has an external base year that is not in the file.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, row for 1978/1979, column 'Percent growth'",
+    "claim": "stored 0.0423 = 4.23% on the first data row"
+   },
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, column A, populated range",
+    "claim": "1978/1979 is the earliest period, so no earlier peak value exists in the workbook"
+   }
+  ]
+ },
+ "deb66739-7394-48be-8abe-3f1b1c262f55": {
+  "answer": "No, maximum kVA was not exactly unchanged. It fell from 1,585,122 kVA in 1996/1997 to 1,585,060 kVA in 1997/1998, a decrease of 62 kVA. The growth cell shows 0 because the change was rounded or floored for display, so a stored zero does not prove no change.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, rows 1996/1997 and 1997/1998, column 'Maximum kVA'",
+    "claim": "1585122 -> 1585060, a change of -62 kVA"
+   },
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, row for 1997/1998, column 'Percent growth'",
+    "claim": "stored value is exactly 0 despite the -62 kVA change"
+   }
+  ]
+ },
+ "f6c07c4f-204b-498f-864b-52a584c1dd63": {
+  "answer": "The largest recorded maximum kVA is 1,897,005 kVA in 2008/2009. This is a power quantity in kilovolt-amperes, not an energy quantity in kWh.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, row for 2008/2009, column 'Maximum kVA'",
+    "claim": "1897005 kVA, the column maximum; 2011/2012 is next at 1893125.16 kVA"
+   },
+   {
+    "source_id": "SRC_fc4cf6b1c950",
+    "locator": "page 1, row 'Maximum kVA'",
+    "claim": "the field is maximum power in kilovolt amperes reached during the billing period"
+   }
+  ]
+ },
+ "30a08018-04e6-4e57-9d9f-077ae330da2c": {
+  "answer": "No, that reconstruction is not exact. Multiplying maximum kVA by 8760 and by the average monthly load factor mixes units and assumptions: kVA is apparent power, so a power factor is needed to obtain real kW; a single annual average monthly load factor cannot reproduce monthly variation; and 8760 assumes every hour of the year is represented, while the recorded periods are financial-style year labels with no stated start or end dates.",
+  "evidence": [
+   {
+    "source_id": "SRC_fc4cf6b1c950",
+    "locator": "page 1, rows 'Maximum kVA' and 'Average monthly load factor (%)'",
+    "claim": "kVA is apparent power and the load factor is a monthly ratio, so they do not combine into exact annual kWh"
+   },
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, column 'Year'",
+    "claim": "periods are slash-form labels with no recorded start or end dates"
+   }
+  ]
+ },
+ "505ad393-7830-46d5-ac76-5d9eb921eafd": {
+  "answer": "Using P(kW) = S(kVA) x recorded power factor for 2018/2019 gives 1,708,346.72 kVA x 0.9898 = 1,690,921.58 kW. This is a hypothetical estimate from the reported system-peak values, not a measured load.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, row for 2018/2019, columns 'Maximum kVA' and 'Power factor at system peak (%)'",
+    "claim": "1708346.72 x 0.9898 = 1690921.58 kW"
+   }
+  ]
+ },
+ "2fa84d08-411b-43e4-b4ef-73184ab2d52e": {
+  "answer": "Four period labels qualify under the hypothetical screen of reported loss strictly above 7 percent and at least 700,000 customer accounts: 2014/2015 (7.70 percent, 724,477 accounts), 2015/2016 (10.71 percent, 734,005 accounts), 2016/2017 (7.58 percent, 743,331 accounts) and 2017/2018 (7.12 percent, 768,064 accounts). 1998/1999 and 1999/2000 exceed 7 percent loss but fail the account threshold, and 2018/2019 fails on loss.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, all populated rows, columns 'Percent loss (%)' and 'Number of customers'",
+    "claim": "qualifying rows: 2014/2015, 2015/2016, 2016/2017, 2017/2018; 1998/1999 and 1999/2000 have loss above 7% but fewer than 700000 accounts"
+   }
+  ]
+ },
+ "046cefe8-3337-43de-a98e-2de3e9e7bdbb": {
+  "answer": "Under the consumption test quoted in the frozen FBE catalogue description - only indigent households who consume less than 150 kWh per month are eligible - 149 kWh would pass the test, because it is strictly below 150, while exactly 150 kWh would not pass, because the test is 'less than 150' and not 'at most 150'. This is a historical rule example from the catalogue text, not a current entitlement decision.",
+  "evidence": [
+   {
+    "source_id": "SRC_e7bcea2ef31f",
+    "locator": "resources[5].description (Annual Free Basic Electricity Claims)",
+    "claim": "only indigent households who consume less than 150 kWh per month are eligible"
+   }
+  ]
+ },
+ "f7150f4c-4be0-4fdd-9a80-3ed1371bf09e": {
+  "answer": "No. The supplied files report kWh sold and purchased, but no price, tariff or revenue field for 2018/2019. One concrete missing input is the sector tariff rate applied to each customer class: the revenue workbook 'EThekwini electricity use and revenue (1996 - 2019)' and the 'EThekwini Electricity Tariff Booklet 2018_2019.pdf' are only named in the catalogue metadata and are not supplied files, so revenue cannot be derived without inventing a price.",
+  "evidence": [
+   {
+    "source_id": "SRC_e7bcea2ef31f",
+    "locator": "resources[2] 'EThekwini electricity use and revenue (1996 - 2019)' and resources[5] 'EThekwini Electricity Tariff Booklet 2018_2019.pdf'",
+    "claim": "revenue and tariff resources exist only as catalogue metadata; they are not among the supplied files"
+   },
+   {
+    "source_id": "SRC_a33bc3a02572",
+    "locator": "SourceGuide.txt, sentence about catalogue metadata",
+    "claim": "a resource mentioned in catalogue metadata is not necessarily a supplied file"
+   },
+   {
+    "source_id": "SRC_2c00a653a45a",
+    "locator": "Sheet1, header row (columns A-J)",
+    "claim": "no revenue, price or tariff column is present"
+   }
+  ]
+ },
+ "4d96b5e9-bd18-4732-b3f0-3df0f60a1324": {
+  "answer": "The orientation field X6 takes the integer codes 2, 3, 4 and 5 in this workbook. The supplied catalogue does not say which code means north: it describes X6 only as 'Orientation' with no units and no code legend, so a compass meaning must not be added.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, column F (X6), rows 2-769",
+    "claim": "the distinct values are 2, 3, 4 and 5"
+   },
+   {
+    "source_id": "SRC_584fe4da9221",
+    "locator": "data.variables[5] name X6",
+    "claim": "description is 'Orientation', units null, no code legend supplied"
+   },
+   {
+    "source_id": "SRC_ef090e9a42da",
+    "locator": "SourceGuide.txt, paragraph on the frozen UCI metadata",
+    "claim": "use supplied codes without adding an unprovided compass legend"
+   }
+  ]
+ },
+ "5681338e-d065-411c-bd8d-819de2da3453": {
+  "answer": "Holding the seven other features fixed and grouping by X6 gives 192 matched groups, and every group has exactly 4 records covering all four orientations 2, 3, 4 and 5. So each design configuration is replicated once per orientation with no gaps.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, rows 2-769",
+    "claim": "grouping on X1..X5, X7, X8 yields 192 groups, each containing X6 = 2, 3, 4, 5 exactly once"
+   }
+  ]
+ },
+ "78c765f9-ce5a-4215-9be0-178278627d02": {
+  "answer": "No, all 24 pairs are not present. Only 16 distinct (X7, X8) pairs occur: the four glazing areas 0, 0.1, 0.25 and 0.4 combined with distributions 1 to 5 give 20 combinations, but the pair (0, 0) also occurs, so the realised grid is 1 + 15 = 16 pairs. Distribution code 0 occurs only when glazing area X7 = 0: all 48 records with X8 = 0 have X7 = 0, and no other X7 value is combined with X8 = 0.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, columns G (X7) and H (X8), rows 2-769",
+    "claim": "16 distinct (X7, X8) pairs; all 48 rows with X8 = 0 have X7 = 0"
+   },
+   {
+    "source_id": "SRC_584fe4da9221",
+    "locator": "data.num_instances and data.variables[6..7]",
+    "claim": "the catalogue reports 768 samples but no complete factorial design"
+   }
+  ]
+ },
+ "9c6c053b-075a-4f49-ae45-eda77edb0423": {
+  "answer": "For worksheet row 2, X4 = 110.25 and X2 = 514.5, so X4 is 21.43 percent of X2. X3 + X4 = 294 + 110.25 = 404.25, which is 110.25 below X2 = 514.5 in the native numeric values (that gap equals X4 itself, consistent with X2 = X3 + 2 x X4).",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, row 2, cells B2 (X2), C2 (X3), D2 (X4)",
+    "claim": "514.5, 294, 110.25; 110.25/514.5 = 21.43% and 514.5 - 404.25 = 110.25"
+   }
+  ]
+ },
+ "a917ea1a-73fa-401d-af5f-dd78aa498f2b": {
+  "answer": "The identity X2 = X3 + 2 x X4 holds in every one of the 768 configurations: zero rows violate it, at native precision and with no rounding tolerance needed.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, columns B, C and D, rows 2-769",
+    "claim": "0 rows where |X2 - (X3 + 2*X4)| > 1e-9"
+   }
+  ]
+ },
+ "b31a0aa5-d8f8-4795-a905-f75bf73f9615": {
+  "answer": "Each compactness value X1 maps to exactly one surface area X2: the 12 X1 values 0.62 to 0.98 correspond one-to-one with the 12 X2 values 808.5 down to 514.5. So the table gives one distinct X2 per X1, and it does not let us vary compactness while holding X2 fixed. Compactness and surface area are perfectly collinear here, so a compactness-only effect cannot be isolated from this data.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, columns A (X1) and B (X2), rows 2-769",
+    "claim": "each of the 12 X1 values appears with exactly one X2 value, giving a 1:1 mapping"
+   }
+  ]
+ },
+ "094b1a00-0341-464e-8bc8-0d46eca99ab5": {
+  "answer": "At X1 = 0.98 and X6 = 2 the mean Y1 is 15.55 for X7 = 0 and 24.38 for X7 = 0.10. This is not a matched comparison on glazing distribution: with X7 = 0 only one distribution is recorded (X8 = 0, a single record), while X7 = 0.10 is averaged over five distributions X8 = 1 to 5, so the glazing-distribution setting is not held constant across the two sides.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, row 2 (X7=0, X8=0) and rows 50/98/146/194/242 (X7=0.1, X8=1..5), column I (Y1)",
+    "claim": "X7=0 gives one record with Y1 = 15.55; X7=0.1 gives five records whose mean is 24.376, i.e. 24.38"
+   }
+  ]
+ },
+ "24e7193a-c829-4015-bb02-c38a492ab016": {
+  "answer": "For X1 = 0.74, X6 = 2 and X7 = 0.40, the smallest Y2 is 16.08 and it is achieved by distribution setting X8 = 3. There are no ties: the other settings give 16.94 (X8=1), 16.43 (X8=2), 16.61 (X8=4) and 16.69 (X8=5).",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, rows 530-674 pattern for X1=0.74/X6=2/X7=0.40, columns H (X8) and J (Y2)",
+    "claim": "Y2 by X8: 1 -> 16.94, 2 -> 16.43, 3 -> 16.08, 4 -> 16.61, 5 -> 16.69; minimum 16.08 at X8 = 3"
+   }
+  ]
+ },
+ "4bae11fa-4bef-4534-a5a5-710394f85ef1": {
+  "answer": "With X1 = 0.74, X6 = 2 and X8 = 1, Y1 is 10.36 when X7 = 0.10 and 14.52 when X7 = 0.40. That is an increase of 4.16, which is 40.15 percent relative to the X7 = 0.10 configuration.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, rows for X1=0.74/X6=2/X8=1 with X7=0.1 and X7=0.4, column I (Y1)",
+    "claim": "Y1 = 10.36 at X7 = 0.10 and 14.52 at X7 = 0.40; +4.16 = +40.15%"
+   }
+  ]
+ },
+ "6c3d4728-148b-44cc-b895-0fb0468bddec": {
+  "answer": "Worksheet row 26 has Y1 = 6.07 and Y2 = 10.90; row 28 has Y1 = 6.01 and Y2 = 10.94. Under the hypothetical score aY1 + (1-a)Y2 with lower preferred, they tie at a = 0.40, where both score 8.97. On the Y2-only side (a = 0) row 26 is preferred at 10.90 versus 10.94, and on the Y1-only side (a = 1) row 28 is preferred at 6.01 versus 6.07.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, rows 26 and 28, columns I (Y1) and J (Y2)",
+    "claim": "row26 Y1=6.07 Y2=10.90; row28 Y1=6.01 Y2=10.94; tie at a = 0.10a = 0.04 -> a = 0.40, score 8.968"
+   }
+  ]
+ },
+ "7d20894b-e4bc-45eb-8b95-4b6bb4d262f4": {
+  "answer": "Only two configurations satisfy Y2 <= 11: worksheet row 26 (Y2 = 10.90) and row 28 (Y2 = 10.94). Among them the smallest Y1 is row 28, with Y1 = 6.01 and Y2 = 10.94.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, column J (Y2) filtered to <= 11, then column I (Y1)",
+    "claim": "two qualifying rows 26 and 28; minimum Y1 = 6.01 at row 28"
+   }
+  ]
+ },
+ "f41b77bf-0b32-4e6b-af44-046948e232d3": {
+  "answer": "Exactly two configurations are Pareto-optimal when minimising both responses: worksheet row 28 with (Y1, Y2) = (6.01, 10.94) for the lowest heating load, and worksheet row 26 with (Y1, Y2) = (6.07, 10.90) for the lowest cooling load. The other 766 rows are all dominated.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, columns I (Y1) and J (Y2), rows 2-769",
+    "claim": "only rows 28 (6.01, 10.94) and 26 (6.07, 10.90) are non-dominated; 766 rows are dominated"
+   }
+  ]
+ },
+ "53989afc-5210-405f-98ae-3e289be5c5d2": {
+  "answer": "For X1 = 0.98, X7 = 0.40 and X8 = 1 the four orientations give Y1 = 32.26 (X6=2), 32.26 (X6=3), 32.49 (X6=4) and 32.53 (X6=5), so the spread between the largest and smallest Y1 is 0.27.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, the four rows with X1=0.98, X7=0.4, X8=1, columns F (X6) and I (Y1)",
+    "claim": "Y1 values 32.26, 32.26, 32.49, 32.53; max - min = 32.53 - 32.26 = 0.27"
+   }
+  ]
+ },
+ "5d8c502c-b3a1-44f8-b688-79c0a144fa72": {
+  "answer": "With S = (Y1 + Y2) / 2 the scores are 32.815 (X6=2), 32.800 (X6=3), 32.660 (X6=4) and 32.785 (X6=5). Orientation code 4 minimises S at 32.66, and there are no ties.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, the four rows with X1=0.98, X7=0.4, X8=1, columns F, I and J",
+    "claim": "S by X6: 2 -> 32.815, 3 -> 32.80, 4 -> 32.66, 5 -> 32.785; unique minimum at X6 = 4"
+   }
+  ]
+ },
+ "70c7007e-b1f6-4bc1-8f1b-d194678c3797": {
+  "answer": "For X1 = 0.74, X7 = 0 and X8 = 0, the lowest Y1 belongs to orientation code 4 with Y1 = 6.01, and the lowest Y2 belongs to orientation code 2 with Y2 = 10.90. These are supplied integer codes, not compass directions.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, rows 26-29, columns F (X6), I (Y1) and J (Y2)",
+    "claim": "Y1 by X6: 2 -> 6.07, 3 -> 6.05, 4 -> 6.01, 5 -> 6.04; Y2 by X6: 2 -> 10.90, 3 -> 11.19, 4 -> 10.94, 5 -> 11.17"
+   }
+  ]
+ },
+ "1dcc2703-7442-4618-9ae2-35d2a178236c": {
+  "answer": "Joining the workbook and the CSV on all eight features matches all 768 feature tuples, so the CSV is complete and one-to-one against the workbook. After that join exactly 1 Y1 cell differs by more than 1e-10, and 0 Y2 cells do.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, columns A-H, rows 2-769",
+    "claim": "768 distinct eight-feature tuples"
+   },
+   {
+    "source_id": "SRC_a08b15340994",
+    "locator": "data.csv, columns X1-X8",
+    "claim": "768 distinct eight-feature tuples; all 768 join to the workbook"
+   },
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, cell I32 and the joined CSV record",
+    "claim": "one Y1 cell differs by more than 1e-10; no Y2 cell does"
+   }
+  ]
+ },
+ "c249ed1f-b670-43f2-8f39-99509c9e9d5c": {
+  "answer": "Worksheet cell I32 holds Y1 = 6.366 at native precision for the feature tuple (0.71, 710.5, 269.5, 220.5, 3.5, 4, 0, 0). The CSV record with the same eight features holds Y1 = 6.37, because the CSV stores two decimals. The two differ by 0.004, and the matching Y2 is 11.29 in both files.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, cell I32 (row 32 = sample 31)",
+    "claim": "Y1 = 6.366 and Y2 = 11.29 for X1=0.71 ... X8=0"
+   },
+   {
+    "source_id": "SRC_a08b15340994",
+    "locator": "data.csv, the row with X1=0.71, X2=710.50, X3=269.50, X4=220.50, X5=3.50, X6=4, X7=0.00, X8=0",
+    "claim": "Y1 = 6.37 and Y2 = 11.29; difference from I32 is 0.004"
+   }
+  ]
+ },
+ "cea935a4-3a8d-44ad-b69e-ab35ab12b091": {
+  "answer": "No. The supplied catalogue gives Y1 as 'Heating Load' and Y2 as 'Cooling Load' with units null for every variable, and the source guide explicitly says not to add an unprovided physical energy or area unit. So an 'annual kWh per square metre' label is not established by these sources; it would have to be brought in from outside literature.",
+  "evidence": [
+   {
+    "source_id": "SRC_584fe4da9221",
+    "locator": "data.variables[8] and data.variables[9] (Y1, Y2)",
+    "claim": "descriptions are Heating Load and Cooling Load with units null"
+   },
+   {
+    "source_id": "SRC_ef090e9a42da",
+    "locator": "SourceGuide.txt, paragraph on field meanings",
+    "claim": "use supplied codes and descriptions without adding an unprovided physical energy/area unit"
+   }
+  ]
+ },
+ "3f9efa94-f7dc-4535-a916-a471b9e420dd": {
+  "answer": "Summing all 768 Y1 values gives 17,131.93, but it cannot be labelled the city's annual heating consumption. Every record is one simulated design alternative for the same residential form family, so the 768 rows are alternative configurations rather than 768 real buildings; they are not a city inventory, no site or address is attached, the responses carry no stated physical energy or area unit, and the same physical form is counted many times across orientations and glazing settings.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, column I (Y1), rows 2-769",
+    "claim": "sum of the 768 Y1 values = 17131.93"
+   },
+   {
+    "source_id": "SRC_584fe4da9221",
+    "locator": "data.additional_info.summary",
+    "claim": "768 samples are simulated building shapes produced with Ecotect, not measured buildings"
+   },
+   {
+    "source_id": "SRC_ef090e9a42da",
+    "locator": "SourceGuide.txt, final data paragraph",
+    "claim": "the data are simulation alternatives, not bills or an addressed municipal inventory"
+   }
+  ]
+ },
+ "ab07606c-d3df-459f-923c-68d87fce8ad4": {
+  "answer": "Mean Y1 is 13.34 for X5 = 3.5 and 31.28 for X5 = 7, and each mean rests on 384 configurations, so the two groups are equally weighted here.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, columns E (X5) and I (Y1), rows 2-769",
+    "claim": "X5 = 3.5: n = 384, mean Y1 = 13.34; X5 = 7: n = 384, mean Y1 = 31.28"
+   }
+  ]
+ },
+ "bdc783c6-9203-4428-ba01-614ebe7c1070": {
+  "answer": "In 100 of the 768 supplied configurations Y1 is larger than Y2, which is 13.02 percent of the sample table.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, columns I (Y1) and J (Y2), rows 2-769",
+    "claim": "100 rows have Y1 > Y2; 100/768 = 13.02%"
+   }
+  ]
+ },
+ "b4bd486a-4813-43d8-a17a-c07ad0ca9757": {
+  "answer": "There are no missing cells in the actual data table A2:J769: all 768 rows x 10 columns are populated. The blank rows below row 769 and the empty columns K and L are outside the data table, so they are formatting extent and must not be counted as missing observations.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, range A2:J769",
+    "claim": "0 empty cells among the 7680 data cells"
+   },
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, sheet extent A1:L1297 and columns K:L",
+    "claim": "rows below 769 and all of columns K:L are empty; no data values present"
+   }
+  ]
+ },
+ "c40b8c03-8bb6-4e5a-bc52-ae6deffd25e3": {
+  "answer": "The data sit on the worksheet named Φύλλο1 (the other two sheets, Φύλλο2 and Φύλλο3, are empty). It contains 768 nonempty samples and 10 data columns, A to J. The formatted extent of A1:L1297 is not the sample count.",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1",
+    "claim": "768 populated data rows (rows 2-769) and 10 populated columns (A-J); sheets Φύλλο2 and Φύλλο3 are empty"
+   },
+   {
+    "source_id": "SRC_584fe4da9221",
+    "locator": "data.num_instances",
+    "claim": "the catalogue reports 768 instances, matching the populated rows"
+   }
+  ]
+ },
+ "f73f91fd-304f-443f-a1bb-34e790d015d5": {
+  "answer": "Grouping by the five geometric features X1 to X5 gives 12 distinct templates, and each template holds exactly 64 configurations (4 orientations x 16 glazing area/distribution pairs = 768 rows).",
+  "evidence": [
+   {
+    "source_id": "SRC_5d3e57420268",
+    "locator": "Sheet Φύλλο1, columns A-E, rows 2-769",
+    "claim": "12 distinct (X1,X2,X3,X4,X5) tuples with counts {64}"
+   }
+  ]
+ },
+ "1677ccc8-6951-44b7-8b13-0139d3ceea54": {
+  "answer": "We have been given the two-year span 1 January 2011 to 31 December 2012. The yr code is 0 for 2011 and 1 for 2012, and day.csv contains 731 daily records (all 365 days of 2011 and all 366 days of 2012, including 29 February).",
+  "evidence": [
+   {
+    "source_id": "SRC_7824dbf4af25",
+    "locator": "day.csv, column dteday rows 2-732 and column yr",
+    "claim": "first date 2011-01-01, last date 2012-12-31, 731 rows"
+   },
+   {
+    "source_id": "SRC_486d9b9703eb",
+    "locator": "Readme.txt, section Dataset characteristics, field yr",
+    "claim": "yr: year (0: 2011, 1:2012)"
+   }
+  ]
+ },
+ "30fe1345-21de-4df6-aa0b-1e739ec1e7db": {
+  "answer": "No. A complete grid of 731 dates x 24 hours would be 17,544 date-hour pairs, and hour.csv holds 17,379, so 165 date-hour pairs are absent and they fall on 76 affected dates. Every date has at least one hourly row, and there are no blank cells in hour.csv, so 'no missing values' means no empty fields, not a complete hourly grid.",
+  "evidence": [
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, columns dteday and hr, 17379 rows",
+    "claim": "731 distinct dates but 165 date-hour combinations missing across 76 dates"
+   },
+   {
+    "source_id": "SRC_7824dbf4af25",
+    "locator": "day.csv, 731 daily records",
+    "claim": "731 dates imply a 17544-cell date-hour grid"
+   },
+   {
+    "source_id": "SRC_2b60cf6d4341",
+    "locator": "data.has_missing_values",
+    "claim": "the catalogue declares no missing values, which refers to empty cells rather than absent rows"
+   }
+  ]
+ },
+ "629669a8-0e9e-4f32-a081-3751a4c9eae7": {
+  "answer": "The catalogue figure of 17,389 hourly records does not match the supplied file: hour.csv contains 17,379 rows, so the two counts are 10 apart. The file is the frozen record of what we actually hold.",
+  "evidence": [
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, all data rows",
+    "claim": "17379 populated rows in the supplied file"
+   },
+   {
+    "source_id": "SRC_2b60cf6d4341",
+    "locator": "data.num_instances",
+    "claim": "the catalogue reports 17389 instances, 10 more than the supplied file"
+   }
+  ]
+ },
+ "befcb93c-26b2-4cb2-8604-9507f2a926ec": {
+  "answer": "No, instant is a per-file record index and cannot be used as a join key. In day.csv instant 2 is the daily aggregate for 2011-01-02, while in hour.csv instant 2 is the single hour 2011-01-01 at hour label 1. The keys run 1 to 731 in day.csv and 1 to 17,379 in hour.csv and refer to different units of observation. To join, aggregate hour.csv to dteday and match on the date.",
+  "evidence": [
+   {
+    "source_id": "SRC_7824dbf4af25",
+    "locator": "day.csv, row with instant = 2",
+    "claim": "instant 2 corresponds to dteday 2011-01-02, a full-day record"
+   },
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, row with instant = 2",
+    "claim": "instant 2 corresponds to dteday 2011-01-01, hr = 1"
+   },
+   {
+    "source_id": "SRC_486d9b9703eb",
+    "locator": "Readme.txt, section Dataset characteristics, field instant",
+    "claim": "instant is described only as a record index"
+   }
+  ]
+ },
+ "50e252e0-68ac-4ac1-a4c6-7b3863e53fde": {
+  "answer": "The first hourly record has temp = 0.24. Under the Readme convention, where the values are divided by the maximum of 41, the temperature is 0.24 x 41 = 9.84 degrees Celsius. Under the current publisher metadata convention, where the ratio is (t - t_min)/(t_max - t_min) with t_min = -8 and t_max = 39, the temperature is 0.24 x 47 - 8 = 3.28 degrees Celsius. The two documents therefore disagree by 6.56 degrees on the same stored value, and neither can be silently preferred.",
+  "evidence": [
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, row 2 (first data record), column temp",
+    "claim": "stored normalised temp = 0.24"
+   },
+   {
+    "source_id": "SRC_486d9b9703eb",
+    "locator": "Readme.txt, section Dataset characteristics, field temp",
+    "claim": "Normalized temperature in Celsius; values divided to 41 (max)"
+   },
+   {
+    "source_id": "SRC_2b60cf6d4341",
+    "locator": "data.variables[10] name temp",
+    "claim": "(t-t_min)/(t_max-t_min) with t_min=-8 and t_max=+39"
+   }
+  ]
+ },
+ "76e8dde8-8a64-45b2-aa67-27a887be01d0": {
+  "answer": "The dashboard should show 81.00 percent, because hum is documented as normalised humidity divided by 100, so 0.81 x 100 = 81 percent.",
+  "evidence": [
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, row 2 (first data record), column hum",
+    "claim": "stored hum = 0.81"
+   },
+   {
+    "source_id": "SRC_486d9b9703eb",
+    "locator": "Readme.txt, section Dataset characteristics, field hum",
+    "claim": "Normalized humidity; the values are divided to 100 (max)"
+   }
+  ]
+ },
+ "a19321b2-0f6a-427a-99cd-83f2b4da5554": {
+  "answer": "The two supplied documents genuinely conflict, so the label cannot be resolved from them. The Readme lists season as 1:springer, 2:summer, 3:fall, 4:winter, while the current publisher metadata lists 1:winter, 2:spring, 3:summer, 4:fall. Code 1 is therefore called spring by one document and winter by the other, and any seasonal label must state which document it follows.",
+  "evidence": [
+   {
+    "source_id": "SRC_486d9b9703eb",
+    "locator": "Readme.txt, section Dataset characteristics, field season",
+    "claim": "season (1:springer, 2:summer, 3:fall, 4:winter)"
+   },
+   {
+    "source_id": "SRC_2b60cf6d4341",
+    "locator": "data.variables[2] name season",
+    "claim": "1:winter, 2:spring, 3:summer, 4:fall"
+   }
+  ]
+ },
+ "0e000229-2b6a-467a-9c84-5f79b7c5a2ce": {
+  "answer": "No, leap day was not dropped: 29 February 2012 is present in hour.csv with 23 hourly rows, and the absent hour label is 4. The daily file also has a full record for that date.",
+  "evidence": [
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, rows where dteday = 2012-02-29, column hr",
+    "claim": "23 rows present with hour labels 0,1,2,3 and 5 through 23; hour label 4 is absent"
+   },
+   {
+    "source_id": "SRC_7824dbf4af25",
+    "locator": "day.csv, row where dteday = 2012-02-29",
+    "claim": "one daily record exists for the leap day with cnt = 1834"
+   }
+  ]
+ },
+ "35422437-71cd-43c8-a266-e8395c04828e": {
+  "answer": "For 30 October 2012 we have 11 hourly rows, covering the hour labels 13 through 23 consecutively; the first recorded hour label is 13 and the last is 23. Labels 0 to 12 are simply not recorded and must not be filled in.",
+  "evidence": [
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, rows where dteday = 2012-10-30, column hr",
+    "claim": "11 rows with hr = 13..23; first 13, last 23"
+   }
+  ]
+ },
+ "7ed885b2-f4f4-43b6-a461-9d6b6dfa71d7": {
+  "answer": "The lowest daily cnt in day.csv is 2012-10-29 with 22 rentals, and that date has exactly 1 hourly row, for hour label 0. The absent hours cannot be read as proof that the service was closed: the export simply does not record them, and the same files show 165 absent date-hour pairs spread over 76 dates, which is an export artefact rather than an operational statement.",
+  "evidence": [
+   {
+    "source_id": "SRC_7824dbf4af25",
+    "locator": "day.csv, row where dteday = 2012-10-29, column cnt",
+    "claim": "cnt = 22, the minimum of the column"
+   },
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, rows where dteday = 2012-10-29",
+    "claim": "only 1 row is present, at hour label 0"
+   },
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, columns dteday and hr",
+    "claim": "165 date-hour pairs are absent overall across 76 dates"
+   }
+  ]
+ },
+ "a34b2f74-b1d5-49a2-8bfc-ede125cbc45f": {
+  "answer": "For 2 January 2011 the absent hour label is 5, leaving 23 recorded rows. The mean normalised temp over the recorded hours is 0.363478, while inserting zero for hour 5 and dividing by 24 gives 0.348333. The recorded-hours mean, 0.363478, is the one that matches the daily temp of 0.363478 in day.csv to six decimals.",
+  "evidence": [
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, rows where dteday = 2011-01-02, columns hr and temp",
+    "claim": "23 rows present, hour label 5 absent; sum of temp / 23 = 0.363478 and / 24 = 0.348333"
+   },
+   {
+    "source_id": "SRC_7824dbf4af25",
+    "locator": "day.csv, row where dteday = 2011-01-02, column temp",
+    "claim": "daily temp = 0.363478"
+   }
+  ]
+ },
+ "25f916dc-8087-4e0f-b415-f3402b9d4598": {
+  "answer": "No. Weather category 4 does not mean there were no rentals: hour.csv contains 3 recorded hourly examples with weathersit = 4 and their cnt values are 36, 164 and 23, giving a mean of 74.33 rentals per hour. The evidence is thin - only 3 of 17,379 hourly records - so it shows that rentals occurred under that category but cannot support a reliable rate or a statement about unrecorded hours.",
+  "evidence": [
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, rows where weathersit = 4, column cnt",
+    "claim": "3 rows with cnt 36, 164 and 23; mean 74.33"
+   },
+   {
+    "source_id": "SRC_486d9b9703eb",
+    "locator": "Readme.txt, section Dataset characteristics, field weathersit",
+    "claim": "4: Heavy Rain + Ice Pallets + Thunderstorm + Mist, Snow + Fog, a weather category not a demand level"
+   }
+  ]
+ },
+ "2d0f79df-75d4-4f3c-9b11-d956696b675e": {
+  "answer": "No. These files contain no station dimension at all: they are city-wide aggregates by hour and by day, with no station identifier, no location, and no per-station inventory. To answer a resident we would additionally need a station table with station IDs and coordinates, dock capacity, and a real-time or historical record of bicycles available per station at 08:00 on the relevant date.",
+  "evidence": [
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, header row",
+    "claim": "columns are instant, dteday, season, yr, mnth, hr, holiday, weekday, workingday, weathersit, temp, atemp, hum, windspeed, casual, registered, cnt - no station field"
+   },
+   {
+    "source_id": "SRC_486d9b9703eb",
+    "locator": "Readme.txt, section Data Set",
+    "claim": "the data are aggregates of the rental log, not a station-level feed"
+   }
+  ]
+ },
+ "3bd94b72-0c92-4770-b2c9-0854e6c1a928": {
+  "answer": "For 29-30 October 2012 the recorded hourly rows give 89 casual and 1,029 registered rentals across the two dates, and both dates have at least one recorded rental. The hypothetical budget is therefore 0.50 x 89 + 0.20 x 1,029 + 15 x 2 = 44.50 + 205.80 + 30.00 = 280.30 credits.",
+  "evidence": [
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, rows where dteday = 2012-10-29 and 2012-10-30, columns casual and registered",
+    "claim": "29 Oct has 1 row (casual 2, registered 20); 30 Oct has 11 rows (casual 87, registered 1009); totals 89 and 1029"
+   },
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, columns dteday",
+    "claim": "both dates appear in the file, so both earn the 15-credit date term"
+   }
+  ]
+ },
+ "ee60e635-6d1b-42d6-a56d-d47a507b2bae": {
+  "answer": "The highest recorded daily demand is 15 September 2012 with 8,714 rentals, of which 3,160 are casual, i.e. 36.26 percent. These are rental counts, not distinct visitors, so the day should be described in rentals.",
+  "evidence": [
+   {
+    "source_id": "SRC_7824dbf4af25",
+    "locator": "day.csv, row where dteday = 2012-09-15, columns cnt and casual",
+    "claim": "cnt = 8714, the column maximum; casual = 3160 = 36.26% of cnt"
+   },
+   {
+    "source_id": "SRC_486d9b9703eb",
+    "locator": "Readme.txt, section Dataset characteristics, field cnt",
+    "claim": "cnt is the count of total rental bikes including both casual and registered, not a count of people"
+   }
+  ]
+ },
+ "20abdd42-06bf-4526-a214-a71727cffccd": {
+  "answer": "Recorded annual rentals were 1,243,103 in 2011 and 2,049,576 in 2012. That is a growth of 806,473 rentals, or 64.88 percent using 2011 as the baseline.",
+  "evidence": [
+   {
+    "source_id": "SRC_7824dbf4af25",
+    "locator": "day.csv, column cnt grouped by yr",
+    "claim": "sum for yr = 0 (2011) is 1243103 and for yr = 1 (2012) is 2049576; growth 806473 = 64.88%"
+   }
+  ]
+ },
+ "29d5566f-c795-4b6c-a2d5-2097b25ccbea": {
+  "answer": "The daily and hourly files reconcile exactly. day.csv totals 3,292,679 rentals and the hourly rows also total 3,292,679, and there are 0 dates on which the summed hourly cnt disagrees with the daily cnt.",
+  "evidence": [
+   {
+    "source_id": "SRC_7824dbf4af25",
+    "locator": "day.csv, column cnt",
+    "claim": "column total = 3292679"
+   },
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, columns dteday and cnt aggregated by date",
+    "claim": "column total = 3292679 and every date total equals the corresponding daily cnt, so 0 disagreements"
+   }
+  ]
+ },
+ "634441d4-dbab-4d2a-8af7-fddc9ca9966d": {
+  "answer": "Yes. cnt equals casual plus registered in every record of both files: there are 0 exceptions among the 731 daily records and 0 among the 17,379 hourly records, not just in the first few rows.",
+  "evidence": [
+   {
+    "source_id": "SRC_7824dbf4af25",
+    "locator": "day.csv, columns casual, registered and cnt, all 731 rows",
+    "claim": "0 rows where cnt != casual + registered"
+   },
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, columns casual, registered and cnt, all 17379 rows",
+    "claim": "0 rows where cnt != casual + registered"
+   }
+  ]
+ },
+ "8bf7bd6f-9118-4127-ba3c-be4948a914bd": {
+  "answer": "The calendar month with the most recorded rentals in 2012 is month 9, September, with 218,573 rentals.",
+  "evidence": [
+   {
+    "source_id": "SRC_7824dbf4af25",
+    "locator": "day.csv, column cnt grouped by yr = 1 and mnth",
+    "claim": "month 9 (September) totals 218573, the largest 2012 month total"
+   }
+  ]
+ },
+ "475a06f0-ccc0-47be-9ef4-7febad339fdb": {
+  "answer": "On working days the hour label with the highest mean cnt is 17, with a mean of 525.29 rentals per recorded hourly row. On other days the highest is hour label 13, with a mean of 372.73. Both averages use only the recorded hourly rows.",
+  "evidence": [
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, rows where workingday = 1, grouped by hr, column cnt",
+    "claim": "hour 17 has the highest mean, 525.29 over 499 recorded rows"
+   },
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, rows where workingday = 0, grouped by hr, column cnt",
+    "claim": "hour 13 has the highest mean, 372.73 over 231 recorded rows"
+   }
+  ]
+ },
+ "4fa4902f-c43a-4276-bbbb-ffa11b703f8d": {
+  "answer": "Using the supplied workingday flag and one observation per date, the average daily cnt is 4,584.82 across the 500 working days and 4,330.17 across the 231 other days.",
+  "evidence": [
+   {
+    "source_id": "SRC_7824dbf4af25",
+    "locator": "day.csv, columns workingday and cnt, one row per date",
+    "claim": "workingday = 1: 500 dates with mean cnt 4584.82; workingday = 0: 231 dates with mean cnt 4330.17"
+   }
+  ]
+ },
+ "77a19e2e-ec71-477e-bee0-8e2794b762e4": {
+  "answer": "No. Christmas Day 2012 is recorded with holiday = 1 and workingday = 0, even though its weekday code is 2 (Tuesday). The supplied rule sets workingday to 1 only when the day is neither a weekend nor a holiday, so a weekday holiday is flagged as not a working day.",
+  "evidence": [
+   {
+    "source_id": "SRC_7824dbf4af25",
+    "locator": "day.csv, row where dteday = 2012-12-25, columns weekday, holiday and workingday",
+    "claim": "weekday = 2, holiday = 1, workingday = 0"
+   },
+   {
+    "source_id": "SRC_486d9b9703eb",
+    "locator": "Readme.txt, section Dataset characteristics, field workingday",
+    "claim": "if day is neither weekend nor holiday is 1, otherwise is 0"
+   }
+  ]
+ },
+ "f35043c9-58dd-4105-88cf-58c7bd546ed5": {
+  "answer": "At hour label 17 on working days the two denominators give different answers. Over the 499 recorded hourly rows the mean cnt is 525.29, while treating an absent hour as zero across all 500 working dates gives 524.24. The first is the correct mean of recorded demand; the second silently converts one missing hour into a zero-rental hour.",
+  "evidence": [
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, rows where workingday = 1 and hr = 17, column cnt",
+    "claim": "499 recorded rows summing to 262,120, mean 525.29"
+   },
+   {
+    "source_id": "SRC_7824dbf4af25",
+    "locator": "day.csv, column workingday",
+    "claim": "500 dates carry workingday = 1, so the zero-filled denominator is 500 and the mean is 524.24"
+   }
+  ]
+ },
+ "d28c224c-5098-4b3d-9107-6f960522aa9e": {
+  "answer": "The last hourly row has windspeed = 0.1343, and undoing the documented division by 67 gives 0.1343 x 67 = 8.9981. The supplied documents do not establish that this is metres per second: the Readme only says the values are divided by 67 (max) and the publisher metadata declares no unit for the field, so the physical unit remains unstated.",
+  "evidence": [
+   {
+    "source_id": "SRC_9653e8986c3b",
+    "locator": "hour.csv, last data row (instant 17379), column windspeed",
+    "claim": "stored windspeed = 0.1343; 0.1343 x 67 = 8.9981"
+   },
+   {
+    "source_id": "SRC_486d9b9703eb",
+    "locator": "Readme.txt, section Dataset characteristics, field windspeed",
+    "claim": "Normalized wind speed; the values are divided to 67 (max); no unit is given"
+   },
+   {
+    "source_id": "SRC_2b60cf6d4341",
+    "locator": "data.variables[13] name windspeed",
+    "claim": "description repeats the division by 67 and units is null"
+   }
+  ]
+ },
+ "0070918e-a309-4412-a57c-5ca340733f06": {
+  "answer": "No. The N30A reaches Terminal One at 08:54 and the N50 leaves at 09:00, which is only 6 minutes, below the 8-minute minimum interchange time in the briefing, so that connection is not valid. The earliest usable onward departures from Terminal One are the N52 at 09:30 arriving Nilai Sentral 10:15, or the N50 at 10:00 arriving 10:45.",
+  "evidence": [
+   {
+    "source_id": "SRC_e4d02c4824ef",
+    "locator": "stop_times.txt, N30A trip northbound to Terminal One, stop TERMINAL ONE",
+    "claim": "arrival 08:54:00 at TERMINAL ONE"
+   },
+   {
+    "source_id": "SRC_625739440a7f",
+    "locator": "stop_times.txt, N50 trip departing TERMINAL ONE",
+    "claim": "departure 09:00:00 from TERMINAL ONE, a 6-minute gap"
+   },
+   {
+    "source_id": "SRC_e4d02c4824ef",
+    "locator": "stop_times.txt, first row of the archive",
+    "claim": "stop_times columns are trip_id, arrival_time, departure_time, stop_id, stop_sequence, pickup_type, drop_off_type; no dwell time is defined beyond the timetable"
+   }
+  ]
+ },
+ "129e782e-be8c-4a6a-91e7-232f69932a7a": {
+  "answer": "Leaving Terminal Port Dickson at 07:25, the earliest scheduled arrival at Nilai Sentral is 09:45. Take the N30B departure at 07:30, which reaches Terminal One at 08:27, then the N50 departure at 09:00, which reaches Nilai Sentral at 09:45. That transfer allows 33 minutes, well over the 8-minute minimum. The N53 departure at 07:30 is also available but only reaches Terminal One at 09:04, which cannot arrive earlier.",
+  "evidence": [
+   {
+    "source_id": "SRC_e4d02c4824ef",
+    "locator": "stop_times.txt, N30B departure from TERMINAL PORT DICKSON at 07:30:00 and arrival at TERMINAL ONE",
+    "claim": "07:30 to 08:27"
+   },
+   {
+    "source_id": "SRC_625739440a7f",
+    "locator": "stop_times.txt, N50 departure from TERMINAL ONE at 09:00:00 and arrival at NILAI SENTRAL",
+    "claim": "09:00 to 09:45"
+   },
+   {
+    "source_id": "SRC_e4d02c4824ef",
+    "locator": "stop_times.txt, N53 departure from TERMINAL PORT DICKSON at 07:30:00 and arrival at TERMINAL ONE",
+    "claim": "07:30 to 09:04, too late to improve on 09:45"
+   }
+  ]
+ },
+ "6bf68aff-e5be-4b75-8cb5-a0c24fbbcff0": {
+  "answer": "Not with that bus. If the 07:30 N50 arrives three minutes late, it reaches Nilai Sentral at 08:18, so the earliest valid onward departure under the 8-minute rule is 08:26, which misses the 08:25 N57 and means catching the 08:45 N57 and reaching KLIA2 at 09:05, after the 08:45 target. Because the delay is known before choosing, the connection to use is the N52 departure at 07:30 from Terminal One, which is a separate trip; it reaches Nilai Sentral at 08:15, allows the 8-minute interchange and takes the 08:25 N57, arriving KLIA2 at 08:45.",
+  "evidence": [
+   {
+    "source_id": "SRC_625739440a7f",
+    "locator": "stop_times.txt, N50 trip departing TERMINAL ONE 07:30:00 and arriving NILAI SENTRAL",
+    "claim": "scheduled arrival 08:15; plus 3 minutes gives 08:18"
+   },
+   {
+    "source_id": "SRC_625739440a7f",
+    "locator": "stop_times.txt, N52 trip departing TERMINAL ONE 07:30:00 and arriving NILAI SENTRAL",
+    "claim": "scheduled arrival 08:15, a different trip that stays on time"
+   },
+   {
+    "source_id": "SRC_625739440a7f",
+    "locator": "stop_times.txt, N57 departures from NILAI SENTRAL",
+    "claim": "N57 departs 08:25 and 08:45, arriving KLIA2 08:45 and 09:05"
+   }
+  ]
+ },
+ "bf42399c-4af5-4083-ab2a-ea48d71b9925": {
+  "answer": "From Terminal One at 07:12 the earliest KLIA2 arrival is 08:45. Take the 07:30 departure to Nilai Sentral, arriving 08:15, then the 08:25 N57, which reaches KLIA2 at 08:45. The 07:30 slot is served by both the N50 trip and the N52 trip with the same 08:15 arrival, so either is acceptable. The 07:00 departures arrive Nilai Sentral at 07:45 but then have to wait for the 08:05 N57, giving the same 08:45 arrival, so nothing earlier exists.",
+  "evidence": [
+   {
+    "source_id": "SRC_625739440a7f",
+    "locator": "stop_times.txt, N50 and N52 trips departing TERMINAL ONE at 07:30:00 and arriving NILAI SENTRAL",
+    "claim": "both arrive NILAI SENTRAL at 08:15"
+   },
+   {
+    "source_id": "SRC_625739440a7f",
+    "locator": "stop_times.txt, N57 departure from NILAI SENTRAL at 08:25:00 and arrival at KLIA2",
+    "claim": "08:25 to 08:45"
+   },
+   {
+    "source_id": "SRC_625739440a7f",
+    "locator": "stop_times.txt, earliest N57 departures from NILAI SENTRAL",
+    "claim": "the first departures that day are 04:45 and then every 20 minutes; the 08:05 trip arrives 08:25 but cannot be caught from a 07:45 arrival plus 8 minutes"
+   }
+  ]
+ },
+ "121f2e2d-e6b2-4545-acda-2237faf3691c": {
+  "answer": "The 2,389 rows represent 2,265 distinct stop IDs, because 966 come from operator A and 1,423 from operator B and 124 IDs are shared across the two archives. That is not a count of physical bus stops: stop IDs are operator-scoped, so the same kerbside can appear under different IDs, and the name column shows only 884 distinct stop names for those 2,389 rows. A physical-stop count would need deduplication by name and coordinates.",
+  "evidence": [
+   {
+    "source_id": "SRC_625739440a7f",
+    "locator": "stops.txt, all rows, column stop_id",
+    "claim": "966 rows with 966 distinct stop_id values"
+   },
+   {
+    "source_id": "SRC_e4d02c4824ef",
+    "locator": "stops.txt, all rows, column stop_id",
+    "claim": "1423 rows with 1423 distinct stop_id values; 124 ids also appear in the other archive"
+   },
+   {
+    "source_id": "SRC_625739440a7f",
+    "locator": "stops.txt, column stop_name across both archives",
+    "claim": "only 884 distinct stop_name values for 2389 rows, showing repeated physical stops"
+   }
+  ]
+ },
+ "1922f8cc-1712-4f2d-b74d-3e1d5ca54b8b": {
+  "answer": "Board at 08:10 and compare the direct N50 and N52 only: both have their next departure at 08:30 and both arrive at Nilai Sentral at 09:15. So the choice makes no difference in this window - take either the 08:30 N50 or the 08:30 N52 - and arrival is 09:15.",
+  "evidence": [
+   {
+    "source_id": "SRC_625739440a7f",
+    "locator": "stop_times.txt, N50 departure from TERMINAL ONE at 08:30:00 and arrival at NILAI SENTRAL",
+    "claim": "08:30 to 09:15"
+   },
+   {
+    "source_id": "SRC_625739440a7f",
+    "locator": "stop_times.txt, N52 departure from TERMINAL ONE at 08:30:00 and arrival at NILAI SENTRAL",
+    "claim": "08:30 to 09:15, identical to the N50"
+   }
+  ]
+ },
+ "35bf771d-aa1c-4454-8370-ca4f34dd067e": {
+  "answer": "No. Operator A alone supplies 11 route IDs (N50, N505, N508, N51, N513, N52, N54, N56, N57, N60A, N60B), and operator B supplies 11 different route IDs (N10A, N10B, N11, N30A, N30B, N31, N32, N34, N53, N70, N71), with none shared. So B contributes 11 additional route IDs and is required for the complete set.",
+  "evidence": [
+   {
+    "source_id": "SRC_625739440a7f",
+    "locator": "routes.txt, all rows",
+    "claim": "11 route_id values, none of which appear in the other archive"
+   },
+   {
+    "source_id": "SRC_e4d02c4824ef",
+    "locator": "routes.txt, all rows",
+    "claim": "11 route_id values, all disjoint from operator A"
+   }
+  ]
+ },
+ "524c7138-8db1-4a99-9267-a3c34deff6c4": {
+  "answer": "There are 6 airport-bound N57 departures from Nilai Sentral in the window from 07:00 up to but not including 09:00: 07:05, 07:25, 07:45, 08:05, 08:25 and 08:45. Only trips that start at Nilai Sentral and run toward KLIA2 are counted, not the N57 arrivals that terminate there.",
+  "evidence": [
+   {
+    "source_id": "SRC_625739440a7f",
+    "locator": "stop_times.txt, N57 trips whose first stop is NILAI SENTRAL, column departure_time",
+    "claim": "departures 07:05, 07:25, 07:45, 08:05, 08:25, 08:45 and no others in the half-open 07:00-09:00 window"
+   }
+  ]
+ },
+ "99786b9c-586f-4219-b7c1-658988f021e9": {
+  "answer": "No. None of the supplied files carries a wheelchair-boarding field: trips.txt has route_id, service_id, trip_id, shape_id and direction_id, and stops.txt and stop_times.txt have no accessibility column either, and there is no additional feed such as a level or pathway file. So the snapshot cannot support a wheelchair-accessible promise for that journey.",
+  "evidence": [
+   {
+    "source_id": "SRC_625739440a7f",
+    "locator": "trips.txt, header row",
+    "claim": "columns route_id, service_id, trip_id, shape_id, direction_id only"
+   },
+   {
+    "source_id": "SRC_e4d02c4824ef",
+    "locator": "stops.txt, header row and stop_times.txt, header row",
+    "claim": "no wheelchair_boarding or accessibility column in either file"
+   }
+  ]
+ },
+ "be6ebdd8-6ead-40ef-a2de-415c6f01b082": {
+  "answer": "The cost cannot be determined from this package. Neither archive contains a fare_attributes.txt or fare_rules.txt, and the route and trip files have no price field, so the fare is unknown. A missing fare file does not mean the journey is free - it only means the feed does not publish fares.",
+  "evidence": [
+   {
+    "source_id": "SRC_625739440a7f",
+    "locator": "archive file list",
+    "claim": "agency, calendar, routes, shapes, stops, stop_times, trips only; no fare files"
+   },
+   {
+    "source_id": "SRC_e4d02c4824ef",
+    "locator": "archive file list",
+    "claim": "agency, calendar, routes, shapes, stops, stop_times, trips only; no fare files"
+   }
+  ]
+ },
+ "ecf3cf0d-7121-41b7-a3eb-dde09d78a388": {
+  "answer": "No. All seven weekday flags are set, but the calendar row has start_date 20261103 and end_date 20261103, so the service is defined only for 3 November 2026, and there is no calendar_dates.txt to extend it. These are a one-day scheduled snapshot, so they must not be presented as tomorrow's timetable.",
+  "evidence": [
+   {
+    "source_id": "SRC_625739440a7f",
+    "locator": "calendar.txt, row for service_id Bas.my",
+    "claim": "monday-sunday all 1, but start_date 20261103 and end_date 20261103"
+   },
+   {
+    "source_id": "SRC_e4d02c4824ef",
+    "locator": "calendar.txt, row for service_id Bas.my",
+    "claim": "same single-day service window 20261103 to 20261103"
+   }
+  ]
+ },
+ "fbb9044e-eacf-45b8-b467-931f7df885af": {
+  "answer": "Counting only trips that leave Nilai Sentral for KLIA2, the first scheduled departure is 04:45 and the last is 23:25, with an arrival at KLIA2 at 05:05 and 23:45 respectively. Departures run every 20 minutes between those two. The N57 trips that begin at KLIA2 and terminate at Nilai Sentral are the opposite direction and are excluded.",
+  "evidence": [
+   {
+    "source_id": "SRC_625739440a7f",
+    "locator": "stop_times.txt, N57 trips whose first stop is NILAI SENTRAL, column departure_time",
+    "claim": "earliest departure 04:45:00 and latest 23:25:00 for the Nilai Sentral to KLIA2 direction"
+   }
+  ]
+ },
+ "6c65faf4-e945-43fd-a168-074c8d017147": {
+  "answer": "No. These are partial API extracts, not a complete inventory. The first page reports numberMatched 60 and numberReturned 3 while its feature array holds only 2 buildings, and it carries a next link for offset 4; the second page reports numberMatched 58 and numberReturned 6 with 3 buildings and a next link for offset 7. The two pages even answer different bounding boxes (85000,446700-85100,446800 and 85000,446800-85100,446900), so the download stops well short of the queried area.",
+  "evidence": [
+   {
+    "source_id": "SRC_535ab8cab643",
+    "locator": "3dbag_page_a.json, top-level numberMatched/numberReturned and links[1] rel=next",
+    "claim": "numberMatched 60, numberReturned 3, 2 features, next link offset=4"
+   },
+   {
+    "source_id": "SRC_a3f4365c0e45",
+    "locator": "3dbag_page_b.json, top-level numberMatched/numberReturned and links[1] rel=next",
+    "claim": "numberMatched 58, numberReturned 6, 3 features, next link offset=7"
+   },
+   {
+    "source_id": "SRC_fba9b1d4b960",
+    "locator": "SourceGuide.md, paragraph beginning 3DBAG",
+    "claim": "pages are partial extracts and page counters are not a substitute for inspecting the feature array"
+   }
+  ]
+ },
+ "812a8e8e-ff16-44fe-a8a8-072933dac94e": {
+  "answer": "Neither. Building 0503100000004561 has b3_h_nok null and b3_n_nok 0, which means no ridge point was detected, so the ridge height is unknown and must stay missing - not zero, because zero would place the ridge at ground level. Nor should the roof be dropped: the building still has 5 roof faces (b3_n_vlakken 5) with b3_opp_dak_plat 74.8 and b3_opp_dak_schuin 13.44 square metres, and usable roof elevations in b3_h_dak_min 8.05, b3_h_dak_50p 9.47, b3_h_dak_70p 9.51 and b3_h_dak_max 9.79 metres.",
+  "evidence": [
+   {
+    "source_id": "SRC_a3f4365c0e45",
+    "locator": "3dbag_page_b.json, CityObject NL.IMBAG.Pand.0503100000004561, attributes b3_h_nok and b3_n_nok",
+    "claim": "b3_h_nok is null and b3_n_nok is 0"
+   },
+   {
+    "source_id": "SRC_a3f4365c0e45",
+    "locator": "3dbag_page_b.json, same CityObject, attributes b3_n_vlakken, b3_opp_dak_plat, b3_opp_dak_schuin, b3_h_dak_max",
+    "claim": "5 roof faces, 74.8 plus 13.44 square metres of roof, maximum roof height 9.794 m"
+   }
+  ]
+ },
+ "ab52bffb-924d-4c5c-b78a-f3a4c88b2a15": {
+  "answer": "Across the two pages we downloaded 4 different buildings: NL.IMBAG.Pand.0503100000004562 and NL.IMBAG.Pand.0503100000004563 from the first page, and NL.IMBAG.Pand.0503100000004561, NL.IMBAG.Pand.0503100000004563 and NL.IMBAG.Pand.0503100000004567 from the second, so 4563 is returned twice. The counters do not agree because numberMatched is the match count for that page's bounding-box query while numberReturned describes the requested page size, and neither equals the number of features actually present in the response.",
+  "evidence": [
+   {
+    "source_id": "SRC_535ab8cab643",
+    "locator": "3dbag_page_a.json, features[].id",
+    "claim": "two features: ...4562 and ...4563"
+   },
+   {
+    "source_id": "SRC_a3f4365c0e45",
+    "locator": "3dbag_page_b.json, features[].id",
+    "claim": "three features: ...4561, ...4563 and ...4567"
+   },
+   {
+    "source_id": "SRC_535ab8cab643",
+    "locator": "3dbag_page_a.json, numberMatched and numberReturned",
+    "claim": "60 matched versus 3 returned, against 2 features present"
+   }
+  ]
+ },
+ "fe1de9b3-8097-41f9-9c42-d796263f620e": {
+  "answer": "The January 2024 date is not a construction date. On building 0503100000004563, tijdstipregistratie is 2024-01-03T09:07:50Z and tijdstipregistratielv is 2024-01-03T09:13:19Z, which are the timestamps of the BAG record version (voorkomenidentificatie 2, documentdatum 2023-12-29, begingeldigheid 2023-12-29). The construction year to use is oorspronkelijkbouwjaar, which is 1928.",
+  "evidence": [
+   {
+    "source_id": "SRC_535ab8cab643",
+    "locator": "3dbag_page_a.json, CityObject NL.IMBAG.Pand.0503100000004563, attributes tijdstipregistratie, documentdatum, begingeldigheid, voorkomenidentificatie",
+    "claim": "registration 2024-01-03, document date and validity start 2023-12-29, version 2"
+   },
+   {
+    "source_id": "SRC_535ab8cab643",
+    "locator": "3dbag_page_a.json, same CityObject, attribute oorspronkelijkbouwjaar",
+    "claim": "oorspronkelijkbouwjaar = 1928"
+   }
+  ]
+ },
+ "c885caff-f37f-4e74-9ae8-e54d6fe7294b": {
+  "answer": "Decoding the LoD 2.2 solid of NL.IMBAG.Pand.0503100000004563 with the response transform and summing the closed shell gives an enclosed volume of 582.1 cubic metres (582.1159 before rounding). The precomputed b3_volume_lod22 field states 582.2177, so the coordinate-derived value is 0.1 cubic metres lower.",
+  "evidence": [
+   {
+    "source_id": "SRC_535ab8cab643",
+    "locator": "3dbag_page_a.json, CityObject NL.IMBAG.Pand.0503100000004563-0, geometry lod 2.2, boundaries shell",
+    "claim": "closed shell of 25 surfaces; divergence-theorem volume 582.1159 m3 after applying scale 0.001 and the translate offsets"
+   },
+   {
+    "source_id": "SRC_535ab8cab643",
+    "locator": "3dbag_page_a.json, same CityObject, attribute b3_volume_lod22",
+    "claim": "precomputed field 582.2177124023438 m3"
+   }
+  ]
+ },
+ "129b49fc-d320-4d8a-b08c-860d597cd936": {
+  "answer": "The decoded LoD 1.2 solid encloses 674.98 cubic metres and the LoD 2.2 solid 582.12 cubic metres, so the detailed solid is 13.8 percent smaller relative to LoD 1.2.",
+  "evidence": [
+   {
+    "source_id": "SRC_535ab8cab643",
+    "locator": "3dbag_page_a.json, CityObject NL.IMBAG.Pand.0503100000004563-0, geometry lod 1.2 and lod 2.2, boundaries shells",
+    "claim": "volumes 674.9807 and 582.1159 m3; (674.9807-582.1159)/674.9807 = 13.7581%"
+   },
+   {
+    "source_id": "SRC_535ab8cab643",
+    "locator": "3dbag_page_a.json, same CityObject, attributes b3_volume_lod12 and b3_volume_lod22",
+    "claim": "precomputed 675.0866 and 582.2177 m3 give 13.7566%, the same 13.8% after rounding"
+   }
+  ]
+ },
+ "adb69e30-5504-492f-a302-4a08df8a09df": {
+  "answer": "The supplied detailed mesh has 4 LoD 2.2 roof faces totalling 85.1 square metres of 3D surface (85.1267 before rounding). Simply adding the published attributes gives b3_opp_dak_plat 0.3 + b3_opp_dak_schuin 90.54 = 90.8 square metres, so the two do not agree: the mesh is 5.7 square metres smaller than the published attribute sum.",
+  "evidence": [
+   {
+    "source_id": "SRC_535ab8cab643",
+    "locator": "3dbag_page_a.json, CityObject NL.IMBAG.Pand.0503100000004563-0, geometry lod 2.2, surfaces with semantics type RoofSurface",
+    "claim": "4 roof faces with vector areas summing to 85.1267 m2"
+   },
+   {
+    "source_id": "SRC_535ab8cab643",
+    "locator": "3dbag_page_a.json, CityObject NL.IMBAG.Pand.0503100000004563, attributes b3_opp_dak_plat and b3_opp_dak_schuin",
+    "claim": "0.3 + 90.54 = 90.84 m2, which is 5.71 m2 more than the mesh"
+   }
+  ]
+ },
+ "62f14f1c-a218-4ad5-8fd2-356fc21de4e6": {
+  "answer": "Using the roof's top-down projected area instead of its true 3D surface would lose 18.9 percent of the roof surface. The 4 LoD 2.2 roof faces measure 85.1 square metres in 3D but only 69.1 square metres when flattened onto the horizontal plane.",
+  "evidence": [
+   {
+    "source_id": "SRC_535ab8cab643",
+    "locator": "3dbag_page_a.json, CityObject NL.IMBAG.Pand.0503100000004563-0, geometry lod 2.2, RoofSurface faces",
+    "claim": "3D vector area 85.1267 m2 versus projected area 69.0591 m2, a 18.8749% shortfall"
+   },
+   {
+    "source_id": "SRC_535ab8cab643",
+    "locator": "3dbag_page_a.json, CityObject NL.IMBAG.Pand.0503100000004563, attribute b3_opp_grond",
+    "claim": "footprint 69.06 m2, matching the projected roof area"
+   }
+  ]
+ },
+ "0658934a-d449-4c6f-a13a-42811b3ec7ea": {
+  "answer": "Across the 4 distinct downloaded buildings, the roof faces that pass the recorded tilt 15 to 50 degrees and azimuth 90 to 180 degrees screen total 107.63 square metres. At 55 percent panel coverage that is 59.20 square metres of panel, and at 200 Wp per square metre the nameplate capacity is 11.84 kWp. The qualifying faces are one on 0503100000004562 (44.74 square metres), one on 0503100000004563 (26.15 square metres) and one on 0503100000004567 (36.74 square metres); 0503100000004561 contributes nothing because its recorded tilts are 1.24 and 50.48 degrees and its azimuths 28.90 and 133.78 degrees.",
+  "evidence": [
+   {
+    "source_id": "SRC_535ab8cab643",
+    "locator": "3dbag_page_a.json, CityObjects ...4562 and ...4563, geometry lod 2.2 semantics surfaces b3_hellingshoek and b3_azimut",
+    "claim": "qualifying roof faces of 44.7364 and 26.1534 m2"
+   },
+   {
+    "source_id": "SRC_a3f4365c0e45",
+    "locator": "3dbag_page_b.json, CityObjects ...4561 and ...4567, geometry lod 2.2 semantics surfaces b3_hellingshoek and b3_azimut",
+    "claim": "4561 has no qualifying face; 4567 contributes 36.7390 m2"
+   },
+   {
+    "source_id": "SRC_535ab8cab643",
+    "locator": "3dbag_page_a.json, CityObject NL.IMBAG.Pand.0503100000004563-0, geometry lod 2.2, boundaries",
+    "claim": "surface areas are computed as exterior-ring vector area minus interior-ring areas from the decoded coordinates"
+   }
+  ]
+ },
+ "080a2f5a-7089-4a17-830c-0b077d7654cb": {
+  "answer": "No. The packet contains no annual yield input: there is no solar irradiance or irradiation series, no module efficiency curve, no inverter or system loss factor, no shading analysis and no tariff, and the tilt/azimuth values are the only orientation information. All that can be derived is the 11.84 kWp nameplate capacity; converting it to annual kWh would require an externally supplied yield figure.",
+  "evidence": [
+   {
+    "source_id": "SRC_535ab8cab643",
+    "locator": "3dbag_page_a.json, CityObject attributes and semantics surfaces",
+    "claim": "the only energy-related fields are geometric: roof areas, heights, tilt and azimuth; no irradiance or yield field"
+   },
+   {
+    "source_id": "SRC_fba9b1d4b960",
+    "locator": "SourceGuide.md, paragraph beginning 3DBAG",
+    "claim": "the supplied snapshots are original API responses with geometry and BAG attributes only"
+   }
+  ]
+ },
+ "235dcbfa-6b38-4c5e-9301-63433546329f": {
+  "answer": "The leg that disproves it is the final one: from the lift node vic:rail:BON_LI2 to platform stop 11229 the source records pathway vic:rail:BON_LI2_11229_elevator_1 with pathway_mode 5, i.e. an elevator, and a traversal_time of 60 seconds. So the return is 36 seconds of walkway to bridge BR1, 66 seconds of walkway from BR1 to LI2, and then 60 seconds in the lift, 162 seconds in total.",
+  "evidence": [
+   {
+    "source_id": "SRC_4777e72e4288",
+    "locator": "pathways.txt, pathway_id = vic:rail:BON_LI2_11229_elevator_1",
+    "claim": "pathway_mode 5 (lift) with traversal_time 60"
+   },
+   {
+    "source_id": "SRC_4777e72e4288",
+    "locator": "pathways.txt, pathway_id = vic:rail:BON_BR1_vic:rail:BON_LI2_walkway_1",
+    "claim": "walkway mode 1, traversal_time 66"
+   },
+   {
+    "source_id": "SRC_4777e72e4288",
+    "locator": "pathways.txt, pathway_id = vic:rail:BON_BR1_vic:rail:BON_EN3_walkway_1",
+    "claim": "walkway mode 1, traversal_time 36"
+   }
+  ]
+ },
+ "b2a95fd3-e76f-41e9-9eb8-552cc40eb3d6": {
+  "answer": "Exactly one source link would be removed: of the 3,847 pathway records, only one has a traversal_time of 0 and none has a blank value. Under the study rule that link must be kept, because the model uses the native traversal seconds including 0, and dropping it would delete a real connection. A recorded 0 does not prove physically instantaneous travel - it only says the timetable publisher assigns no traversal time to that link, so it is an unspecified or rounded value rather than proof of zero-duration movement.",
+  "evidence": [
+   {
+    "source_id": "SRC_4777e72e4288",
+    "locator": "pathways.txt, column traversal_time, all 3847 rows",
+    "claim": "exactly 1 row has traversal_time 0 and 0 rows have a blank value"
+   },
+   {
+    "source_id": "SRC_acc30d17ad8d",
+    "locator": "ReadingGuide.txt, study assumptions sentence",
+    "claim": "the model uses native traversal seconds, including 0, and empty numeric fields are not zero"
+   }
+  ]
+ },
+ "e0f35594-ee5d-485d-af88-bfa9d10ac27a": {
+  "answer": "The correct modelled return from the Station St entrance to platform 2 is 162 seconds. Making every pathway bidirectional shortens it to 36 seconds, because the direct one-way walkway from stop 11229 to vic:rail:BON_EN3 becomes usable in the return direction. The developer therefore understates the return by 126 seconds.",
+  "evidence": [
+   {
+    "source_id": "SRC_4777e72e4288",
+    "locator": "pathways.txt, all Bonbeach records",
+    "claim": "return path is 36 + 66 + 60 = 162 s directed; forcing bidirectionality gives the direct walkway of 36 s"
+   },
+   {
+    "source_id": "SRC_4777e72e4288",
+    "locator": "pathways.txt, pathway_id = 11229_vic:rail:BON_EN3_walkway_0",
+    "claim": "the direct walkway is recorded one-way, so it is not available on the return"
+   }
+  ]
+ },
+ "f0432119-5362-4241-96e2-9e4f81caf9ba": {
+  "answer": "No, the two directions are not the same. Going out from platform 2 to the Station St entrance takes a minimum of 36 seconds over the single direct walkway, but coming back from the Station St entrance to platform 2 takes a minimum of 162 seconds because the route is forced over bridge BR1 (36 s walkway), from BR1 to lift LI2 (66 s walkway) and then down the lift (60 s).",
+  "evidence": [
+   {
+    "source_id": "SRC_4777e72e4288",
+    "locator": "pathways.txt, pathway_id = 11229_vic:rail:BON_EN3_walkway_0",
+    "claim": "one-way walkway with traversal_time 36 gives the 36 s outbound minimum"
+   },
+   {
+    "source_id": "SRC_4777e72e4288",
+    "locator": "pathways.txt, Bonbeach bridge and lift records",
+    "claim": "return uses 36 + 66 + 60 = 162 s; no shorter directed path exists"
+   }
+  ]
+ },
+ "5affc88c-d748-4a5e-a23c-e02dbaf11868": {
+  "answer": "No. La Trobe St entrance vic:rail:FGS_EN2 is declared wheelchair_boarding 1, but the supplied graph offers no stair-free route from it to platform 1 stop 10920: under the modes 1, 5, 6 and 7 model that entrance cannot reach the platform at all. What we can conclude is that the declared flag and the modelled network disagree for this entrance - the flag is a station attribute, not a proof of a step-free path, and the pathway data for this entrance only contains stairs.",
+  "evidence": [
+   {
+    "source_id": "SRC_9d999a4195e2",
+    "locator": "stops.txt, stop_id vic:rail:FGS_EN2",
+    "claim": "wheelchair_boarding 1 for the La Trobe St entrance"
+   },
+   {
+    "source_id": "SRC_4777e72e4288",
+    "locator": "pathways.txt, records touching vic:rail:FGS_EN2",
+    "claim": "the only route to platform 1 uses pathway_mode 2 stairs (102 s unrestricted) and there is no mode 1/5/6/7 alternative"
+   }
+  ]
+ },
+ "9609bdcb-3de5-43bc-ba0f-a52dd0d695e5": {
+  "answer": "Removing all lift links as well leaves no route at all: under modes 1, 6 and 7 neither the Williams St entrance nor the La Trobe St entrance can reach platform 1, because both step-free paths depend on mode 5 lift links. That result alone cannot establish that the real station is closed - it only shows that the reduced model contains no permitted links from the entrances to the platform, which is an artefact of removing the lifts rather than evidence about the physical station.",
+  "evidence": [
+   {
+    "source_id": "SRC_4777e72e4288",
+    "locator": "pathways.txt, records touching vic:rail:FGS_LII",
+    "claim": "the step-free path uses elevator links vic:rail:FGS_LII_vic:rail:FGS_DP1_elevator_1 and vic:rail:FGS_CN1_10920_elevator_1, both mode 5"
+   },
+   {
+    "source_id": "SRC_acc30d17ad8d",
+    "locator": "ReadingGuide.txt, study assumptions sentence",
+    "claim": "the model without stairs excludes all mode 5 links when lifts are removed, and model routes are not physical-accessibility guarantees"
+   }
+  ]
+ },
+ "b97306eb-848e-4d28-8ead-6160374d8654": {
+  "answer": "With the no-stairs model the Williams St entrance to platform 1 takes 330 seconds, and adding the 30-second boarding buffer gives a total budget of 360 seconds, i.e. 6 minutes. For an 08:57:30 departure the latest start at the Williams St entrance is therefore 08:51:30.",
+  "evidence": [
+   {
+    "source_id": "SRC_4777e72e4288",
+    "locator": "pathways.txt, shortest step-free path vic:rail:FGS_EN1 to 10920",
+    "claim": "walkway 26168, walkway to FGS_LII, lift to FGS_DP1, fare gate to FGS_CN1, lift to 10920, total 330 s"
+   },
+   {
+    "source_id": "SRC_4777e72e4288",
+    "locator": "pathways.txt, the five links on that path",
+    "claim": "traversal times sum to 330 s, plus a 30 s boarding buffer gives 360 s before 08:57:30, so 08:51:30"
+   }
+  ]
+ },
+ "efe36c44-78a2-492d-8182-da2d8b11fcf5": {
+  "answer": "From the Williams St entrance vic:rail:FGS_EN1 to platform 1 stop 10920 the unrestricted minimum is 90 seconds, using an escalator (mode 4) to decision point FGS_DP1, a fare gate (mode 6) to the concourse and then stairs (mode 2) to the platform. Under the model without stairs the minimum rises to 330 seconds, via a 26168 walkway to the lift node, the lift to FGS_DP1, the fare gate and a second lift to the platform.",
+  "evidence": [
+   {
+    "source_id": "SRC_4777e72e4288",
+    "locator": "pathways.txt, shortest unrestricted path vic:rail:FGS_EN1 to 10920",
+    "claim": "escalator, fare gate, stairs totalling 90 s"
+   },
+   {
+    "source_id": "SRC_4777e72e4288",
+    "locator": "pathways.txt, shortest step-free path vic:rail:FGS_EN1 to 10920",
+    "claim": "two walkways, two lifts and one fare gate totalling 330 s"
+   }
+  ]
+ },
+ "0e42ae13-4308-4c6f-bac4-7bd52ffb0001": {
+  "answer": "The absolute difference between level index 0 and level index -3 is 3. It cannot be described as a three-metre drop: levels.txt only supplies an ordered level_index, and the reading guide states that level indices order levels and do not measure height, so no vertical distance can be derived from them.",
+  "evidence": [
+   {
+    "source_id": "SRC_5c706a161653",
+    "locator": "levels.txt, rows Level 0 and Level -3",
+    "claim": "level_index 0 and level_index -3, the only numeric content of the file"
+   },
+   {
+    "source_id": "SRC_9d999a4195e2",
+    "locator": "stops.txt, stop_id vic:rail:FGS_EN1 and stop_id 10920, column level_id",
+    "claim": "the entrance is on Level 0 and platform 1 on Level -3, a difference of 3 index steps"
+   },
+   {
+    "source_id": "SRC_acc30d17ad8d",
+    "locator": "ReadingGuide.txt, reading conventions sentence on levels",
+    "claim": "level indices order levels and do not measure height"
+   }
+  ]
+ },
+ "983581ce-6200-466e-8b75-f9f80e440eec": {
+  "answer": "Platform 9 does not exist at Flagstaff: its only platform records are 10920, 10921, 12195 and 12196, i.e. platforms 1 to 4, plus a rail replacement bus stop 26168. Platform code 9 does occur at three other stations, and at Flinders Street (stop 12204) the closest entrance in a straight line is Swanston St vic:rail:FSS_sEN3 at 79.85 metres, with Degraves St vic:rail:FSS_dEN1 second at 89.05 metres.",
+  "evidence": [
+   {
+    "source_id": "SRC_9d999a4195e2",
+    "locator": "stops.txt, rows with parent_station vic:rail:FGS and column platform_code",
+    "claim": "Flagstaff has platform codes 1, 2, 3, 4 and a replacement bus stop, and no platform 9"
+   },
+   {
+    "source_id": "SRC_9d999a4195e2",
+    "locator": "stops.txt, rows with platform_code 9",
+    "claim": "only stops 12204 (Flinders Street), 12261 (Richmond) and 22188 (Southern Cross) carry platform code 9"
+   },
+   {
+    "source_id": "SRC_9d999a4195e2",
+    "locator": "stops.txt, rows parent_station vic:rail:FSS with location_type 2, compared with stop 12204 coordinates",
+    "claim": "WGS84 distances 79.85 m to vic:rail:FSS_sEN3 and 89.05 m to vic:rail:FSS_dEN1"
+   }
+  ]
+ },
+ "a7b050e8-3e29-42ef-9cae-5211b91d5941": {
+  "answer": "Again, Flagstaff has no platform 9, so for that station there is nothing to route to. At Flinders Street, where platform 9 is stop 12204, the fastest modelled route without stairs does not come from the geometrically nearest entrance: it starts at the other Swanston St entrance vic:rail:FSS_sEN2 and takes 204 seconds, whereas the nearest entrance vic:rail:FSS_sEN3 takes 210 seconds on the same mode 1/5/6/7 model. The unrestricted model would give 114 seconds from sEN3 against 150 seconds from sEN2, so the ranking also depends on the mode set.",
+  "evidence": [
+   {
+    "source_id": "SRC_9d999a4195e2",
+    "locator": "stops.txt, stop_id 12204",
+    "claim": "Flinders Street platform 9 record"
+   },
+   {
+    "source_id": "SRC_4777e72e4288",
+    "locator": "pathways.txt, step-free and unrestricted shortest paths from each Flinders Street entrance to stop 12204",
+    "claim": "sEN2 204 s step-free versus sEN3 210 s; unrestricted sEN3 114 s and sEN2 150 s"
+   }
+  ]
+ },
+ "cdfaa432-cabe-4caa-b8ae-76bc16a9ef19": {
+  "answer": "Within 100 metres of Flagstaff platform 1 there are 13 location records in total. Five of them are stop/platform-coded with location_type blank or 0: stops 10920, 10921, 12195, 12196 and the replacement bus stop 26168. Collapsing those five by parent_station leaves a single station key, vic:rail:FGS, because all five have Flagstaff as their parent. The other records within the radius are the station record itself, four generic nodes and three entrances.",
+  "evidence": [
+   {
+    "source_id": "SRC_9d999a4195e2",
+    "locator": "stops.txt, all rows, WGS84 distance from stop 10920",
+    "claim": "13 records within 100 m: 5 with location_type blank/0, 4 with type 3, 3 with type 2 and 1 with type 1"
+   },
+   {
+    "source_id": "SRC_9d999a4195e2",
+    "locator": "stops.txt, column parent_station for stops 10920, 10921, 12195, 12196 and 26168",
+    "claim": "all five name vic:rail:FGS as parent, giving 1 distinct station key"
+   }
+  ]
+ },
+ "1ed6a738-af9b-45ed-a5cb-c6e21b222150": {
+  "answer": "On 4 November 2026 exactly 4 active trips have bikes_allowed 2, i.e. bicycles prohibited. The whole trip table contains 134 records with bikes_allowed 2, but using that count would mix trips from every service pattern in the snapshot, including services that do not run on 4 November; only trips whose service is active that date may be counted. 2,746 trips are active on 4 November out of 36,042 trip records.",
+  "evidence": [
+   {
+    "source_id": "SRC_26d049dc8687",
+    "locator": "trips.txt, columns service_id and bikes_allowed",
+    "claim": "4 trips with bikes_allowed 2 among the 2746 trips whose service is active on 2026-11-04; 134 such trips in the whole table"
+   },
+   {
+    "source_id": "SRC_dd4d119167a0",
+    "locator": "calendar.txt, weekday flags and date windows",
+    "claim": "the only services covering 2026-11-04 with a Wednesday flag are T5, T5+WD04_1 and T5+WD07"
+   }
+  ]
+ },
+ "9d7d21f4-f480-4335-a3ec-4b48d26e390e": {
+  "answer": "After applying the calendar exceptions, 1,992 trip IDs are active on Boxing Day 2026. Ignoring the calendar_dates exceptions and relying only on the ordinary weekday flags would give 3,984, exactly twice as many, because the flagged Saturday services T2_2 and T3_2 (among others) are removed by an exception_type 2 row for 26 December.",
+  "evidence": [
+   {
+    "source_id": "SRC_a499bf6a5ce6",
+    "locator": "calendar_dates.txt, row service_id T6_2 date 20261226 exception_type 2 and the other 20261226 rows",
+    "claim": "26 December 2026 exceptions remove the ordinary Saturday services"
+   },
+   {
+    "source_id": "SRC_dd4d119167a0",
+    "locator": "calendar.txt, saturday flags and end_date",
+    "claim": "the base Saturday services would otherwise count 3984 trips on that date"
+   }
+  ]
+ },
+ "aa6b4cf0-c857-411d-8ec6-071038a94580": {
+  "answer": "The latest end_date in calendar.txt is 20261231, which is 31 December 2026. That does not mean every route runs on every date up to then: each service row also carries its own weekday flags and its own start_date, services are split into dated variants such as T2, T2_1 and T2_2, and calendar_dates removes further dates, so the snapshot defines a date-dependent set of services rather than a continuous all-route timetable.",
+  "evidence": [
+   {
+    "source_id": "SRC_dd4d119167a0",
+    "locator": "calendar.txt, column end_date",
+    "claim": "the maximum end_date is 20261231"
+   },
+   {
+    "source_id": "SRC_dd4d119167a0",
+    "locator": "calendar.txt, weekday flag columns and start_date",
+    "claim": "each service is active only on flagged weekdays inside its own start_date to end_date window"
+   },
+   {
+    "source_id": "SRC_a499bf6a5ce6",
+    "locator": "calendar_dates.txt, all rows",
+    "claim": "exception_type 2 rows remove services on specific dates such as 20261225 and 20261226"
+   }
+  ]
+ },
+ "cee8c4bd-44aa-43ca-8532-9a12d44e760b": {
+  "answer": "28 December 2026 removes T5_2 by an exception_type 2 row, so the only service that remains is UY, which gives 1,992 trips. Taking 28 December as an ordinary Monday would have counted the flagged Monday services as well, T5_2 among them.",
+  "evidence": [
+   {
+    "source_id": "SRC_a499bf6a5ce6",
+    "locator": "calendar_dates.txt, row service_id T5_2 date 20261228 exception_type 2",
+    "claim": "T5_2 is removed on 2026-12-28"
+   },
+   {
+    "source_id": "SRC_dd4d119167a0",
+    "locator": "calendar.txt, rows with a monday flag covering 20261228",
+    "claim": "the flagged services on that date are T5_2 and UY"
+   },
+   {
+    "source_id": "SRC_26d049dc8687",
+    "locator": "trips.txt, column service_id",
+    "claim": "the 1992 trips belong to service UY after the exception is applied"
+   }
+  ]
+ },
+ "3f802599-d758-4899-8a21-c2b185a11a3c": {
+  "answer": "Neither: there is no Blackburn lift record in this snapshot to label. The Blackburn entries in stops.txt are the station record vic:rail:BBN, three platform records 12226, 12227 and 12228, and the rail replacement bus stop 26121, and none of them is a lift. All of those records already carry wheelchair_boarding 1, and the parent record vic:rail:BBN also says 1, so even a child with a blank value should be resolved from that parent rather than assumed inaccessible.",
+  "evidence": [
+   {
+    "source_id": "SRC_9d999a4195e2",
+    "locator": "stops.txt, rows with stop_id or parent_station beginning vic:rail:BBN",
+    "claim": "station, three platforms and a replacement bus stop only; no lift record"
+   },
+   {
+    "source_id": "SRC_9d999a4195e2",
+    "locator": "stops.txt, stop_id vic:rail:BBN",
+    "claim": "the parent station record carries wheelchair_boarding 1"
+   },
+   {
+    "source_id": "SRC_acc30d17ad8d",
+    "locator": "ReadingGuide.txt, reading conventions sentence on inheritance",
+    "claim": "a child blank flag inherits its parent where specified; 2 means no wheelchair boarding"
+   }
+  ]
+ },
+ "6b837e1a-d1a3-40d4-a8db-b4bdbcec7547": {
+  "answer": "No. The station-level flag 0 does not settle access for the stops underneath it. Heyington's two rail platforms 12263 and 12264 both carry wheelchair_boarding 2, which means no wheelchair boarding at those platforms, while the rail replacement bus stop 26194 carries 1 and the Heyington Place entrance vic:rail:HEY_EN1 carries 2. The child values therefore give different answers from the parent and must be reported per stop.",
+  "evidence": [
+   {
+    "source_id": "SRC_9d999a4195e2",
+    "locator": "stops.txt, stop_id vic:rail:HEY",
+    "claim": "station record wheelchair_boarding 0"
+   },
+   {
+    "source_id": "SRC_9d999a4195e2",
+    "locator": "stops.txt, stop_id 12263, 12264, 26194 and vic:rail:HEY_EN1",
+    "claim": "platforms 12263 and 12264 report 2, the replacement bus stop 26194 reports 1 and the entrance reports 2"
+   }
+  ]
+ },
+ "ac12f62b-444e-4c84-ac63-966014eed484": {
+  "answer": "No. agency.txt gives only agency_fare_url, which is a web link to the tickets and myki page, not a fare amount or a pricing table, and the snapshot contains no fare_attributes.txt or fare_rules.txt. So no ticket price can be computed from these files; a URL is a pointer to external information, not a price.",
+  "evidence": [
+   {
+    "source_id": "SRC_179f38e05b94",
+    "locator": "agency.txt, column agency_fare_url",
+    "claim": "the field holds an https URL to transport.vic.gov.au/tickets-and-myki, not a numeric fare"
+   },
+   {
+    "source_id": "SRC_acc30d17ad8d",
+    "locator": "ReadingGuide.txt, source and conventions paragraphs",
+    "claim": "the snapshot is the GTFS schedule extract only, with no fare tables"
+   }
+  ]
+ },
+ "ffb8fe3f-a83d-4243-bc17-19e06adb1ca9": {
+  "answer": "No. This is a static schedule snapshot: it records planned stop times and a static inventory of pathway links with nominal traversal seconds. It contains no real-time vehicle positions, no delay or cancellation feed and no lift status feed, so it cannot confirm that a train arrives at its scheduled time or that the lifts are working when the journey happens.",
+  "evidence": [
+   {
+    "source_id": "SRC_acc30d17ad8d",
+    "locator": "ReadingGuide.txt, study assumptions final sentence",
+    "claim": "model routes are not physical-accessibility or real-time guarantees"
+   },
+   {
+    "source_id": "SRC_4777e72e4288",
+    "locator": "pathways.txt, header row",
+    "claim": "the file records pathway_mode and traversal_time only, with no status or availability field"
+   }
+  ]
+ },
+ "65c108a6-5076-4888-b8cb-e7a16890e87d": {
+  "answer": "The destination row is 27:49 on service day Saturday 7 November 2026, which is 03:49 on 8 November in the agency time zone Australia/Melbourne. Melbourne is on AEDT, UTC+11, in November, so the UTC instant is 2026-11-07 16:49:00 UTC.",
+  "evidence": [
+   {
+    "source_id": "SRC_d06cdc5bef2e",
+    "locator": "stop_times.txt, trip_id 02-BEG--74-T2-3084, last row, arrival_time",
+    "claim": "27:49:00 at stop 11214"
+   },
+   {
+    "source_id": "SRC_179f38e05b94",
+    "locator": "agency.txt, column agency_timezone",
+    "claim": "Australia/Melbourne, which is UTC+11 during November daylight saving"
+   }
+  ]
+ },
+ "ace4ca34-a7a4-4f1c-bc5c-4ad26ee74876": {
+  "answer": "A time of 27:49 is an extended-hour timestamp on the service day, so it means 27 hours 49 minutes after the start of Saturday 7 November 2026. That is 03:49 in the local clock on Sunday 8 November 2026, Australia/Melbourne time.",
+  "evidence": [
+   {
+    "source_id": "SRC_d06cdc5bef2e",
+    "locator": "stop_times.txt, trip_id 02-BEG--74-T2-3084, last row, arrival_time",
+    "claim": "27:49:00"
+   },
+   {
+    "source_id": "SRC_acc30d17ad8d",
+    "locator": "ReadingGuide.txt, reading conventions sentence on hours",
+    "claim": "hours beyond 24 extend the same service day"
+   },
+   {
+    "source_id": "SRC_179f38e05b94",
+    "locator": "agency.txt, column agency_timezone",
+    "claim": "Australia/Melbourne"
+   }
+  ]
+ },
+ "eda74293-9623-40e7-96b5-631566291e4e": {
+  "answer": "They should check the Saturday 7 November 2026 service day, not Sunday. The arrival belongs to the trip that started on 7 November and only runs past midnight as an extended hour (27:49), so the relevant calendar row is the Saturday one. The trip's service_id is T2_1, and yes, T2_1 is active on 2026-11-07 and not active on 2026-11-08.",
+  "evidence": [
+   {
+    "source_id": "SRC_26d049dc8687",
+    "locator": "trips.txt, trip_id 02-BEG--74-T2-3084, column service_id",
+    "claim": "service_id T2_1"
+   },
+   {
+    "source_id": "SRC_dd4d119167a0",
+    "locator": "calendar.txt, row service_id T2_1",
+    "claim": "saturday flag 1, start_date 20261106, end_date 20261112, so active on 2026-11-07"
+   },
+   {
+    "source_id": "SRC_acc30d17ad8d",
+    "locator": "ReadingGuide.txt, reading conventions sentence on hours",
+    "claim": "hours beyond 24 extend the same service day"
+   }
+  ]
+ },
+ "1af4836b-738a-4c81-86c7-59930c609c8d": {
+  "answer": "stops.txt holds 2,868 records: 778 stop/platform rows with location_type blank or 0, 226 stations with location_type 1, 746 entrances with location_type 2 and 1,118 generic nodes with location_type 3. Only the 778 stop/platform rows are boarding locations, and even those include rail replacement bus stops and multiple platform records per station, which is why the file row count cannot be read as a count of boarding platforms.",
+  "evidence": [
+   {
+    "source_id": "SRC_9d999a4195e2",
+    "locator": "stops.txt, column location_type, all 2868 rows",
+    "claim": "778 blank/0, 226 type 1, 746 type 2 and 1118 type 3"
+   },
+   {
+    "source_id": "SRC_acc30d17ad8d",
+    "locator": "ReadingGuide.txt, reading conventions sentence on location types",
+    "claim": "location types 0/blank, 1, 2 and 3 mean stop/platform, station, entrance and generic node"
+   }
+  ]
+ },
+ "4e70ec57-1f46-4342-a8b6-aca5e515927c": {
+  "answer": "The feed is published by Transport Victoria, and its stop times are in the Australia/Melbourne time zone.",
+  "evidence": [
+   {
+    "source_id": "SRC_179f38e05b94",
+    "locator": "agency.txt, columns agency_name and agency_timezone",
+    "claim": "agency_name Transport Victoria and agency_timezone Australia/Melbourne"
+   }
+  ]
+ },
+ "b6d99ebd-f8ad-4de6-b6ff-2bae433c1c64": {
+  "answer": "shapes.txt contains 1,037,143 coordinate records spread over 1,700 distinct shape IDs. Those records are not additional station locations: they are points along vehicle alignments, and every one of the 2,868 authoritative location records lives in stops.txt.",
+  "evidence": [
+   {
+    "source_id": "SRC_d7a61e0acc5f",
+    "locator": "shapes.txt, columns shape_id, shape_pt_lat and shape_pt_lon",
+    "claim": "1,037,143 coordinate rows over 1,700 distinct shape_id values"
+   },
+   {
+    "source_id": "SRC_acc30d17ad8d",
+    "locator": "ReadingGuide.txt, reading conventions sentence on shapes",
+    "claim": "shape points describe vehicle alignments"
+   },
+   {
+    "source_id": "SRC_9d999a4195e2",
+    "locator": "stops.txt, all rows",
+    "claim": "2,868 location records, the only records that describe stations, platforms, entrances and nodes"
+   }
+  ]
+ },
+ "bfeed801-877e-4950-bc4e-49009bb9be09": {
+  "answer": "The trip table holds 36,042 trip IDs, one record each, and 2,746 of them are active on 4 November 2026. The full-file count cannot stand in for that day, because the table covers every service pattern in the snapshot, including Saturday, Sunday, school and exception services that do not run on a Wednesday.",
+  "evidence": [
+   {
+    "source_id": "SRC_26d049dc8687",
+    "locator": "trips.txt, column trip_id",
+    "claim": "36,042 distinct trip_id values"
+   },
+   {
+    "source_id": "SRC_dd4d119167a0",
+    "locator": "calendar.txt and calendar_dates.txt",
+    "claim": "applying the 2026-11-04 weekday flags and exceptions selects the services T5, T5+WD04_1 and T5+WD07, giving 2,746 active trips"
+   }
+  ]
+ },
+ "01f0de00-a6da-4738-9a38-2fbb02f35f88": {
+  "answer": "No, bicycles are not allowed on the selected replacement trip: 02-WER-R-73-T5_WD07-BW0001 has bikes_allowed 2, which prohibits bicycles, while its wheelchair_accessible flag is 1, meaning the vehicle is wheelchair accessible.",
+  "evidence": [
+   {
+    "source_id": "SRC_26d049dc8687",
+    "locator": "trips.txt, trip_id 02-WER-R-73-T5_WD07-BW0001, columns bikes_allowed and wheelchair_accessible",
+    "claim": "bikes_allowed 2 and wheelchair_accessible 1"
+   },
+   {
+    "source_id": "SRC_acc30d17ad8d",
+    "locator": "ReadingGuide.txt, reading conventions sentence on flags",
+    "claim": "trip bike flag 2 prohibits bikes; wheelchair vehicle flag 1 indicates accommodation"
+   }
+  ]
+ },
+ "1d545a2a-0164-4267-b383-c765415ae5b2": {
+  "answer": "Yes. transfers.txt contains an explicit trip-specific record from 02-ALM--73-T5-2212 to 02-BEG--73-T5-3613 at stop 11214 with transfer_type 4, which is the in-seat continuation type, so the feed does allow the rider to remain on board. The incoming trip arrives at Flinders Street at 15:40 and the onward trip departs at 15:44, so the scheduled separation is 4 minutes, i.e. 240 seconds.",
+  "evidence": [
+   {
+    "source_id": "SRC_98d8b66003b6",
+    "locator": "transfers.txt, row from_trip_id 02-ALM--73-T5-2212 to_trip_id 02-BEG--73-T5-3613",
+    "claim": "transfer_type 4 at from_stop_id and to_stop_id 11214"
+   },
+   {
+    "source_id": "SRC_d06cdc5bef2e",
+    "locator": "stop_times.txt, trip_id 02-ALM--73-T5-2212 at stop 11214 and trip_id 02-BEG--73-T5-3613 at stop 11214",
+    "claim": "arrival 15:40:00 and departure 15:44:00, 240 seconds apart"
+   },
+   {
+    "source_id": "SRC_acc30d17ad8d",
+    "locator": "ReadingGuide.txt, reading conventions sentence on transfers",
+    "claim": "a trip-specific type 4 transfer permits an in-seat continuation"
+   }
+  ]
+ },
+ "cba0c12d-9d72-4340-bbbb-0791999a7ef0": {
+  "answer": "No. The empty min_transfer_time is an unpopulated field, not a declared zero: the reading guide states that empty numeric fields are not zero, so nothing is asserted about walking time. All 988 transfer records at Flinders Street stop 11214 have an empty min_transfer_time, and all 14,302 transfer records in the file are transfer_type 4, the in-seat continuation type, which describes staying on the same vehicle rather than a walking connection.",
+  "evidence": [
+   {
+    "source_id": "SRC_98d8b66003b6",
+    "locator": "transfers.txt, all rows with from_stop_id or to_stop_id 11214",
+    "claim": "988 records, all with an empty min_transfer_time"
+   },
+   {
+    "source_id": "SRC_98d8b66003b6",
+    "locator": "transfers.txt, column transfer_type, all 14302 rows",
+    "claim": "every record has transfer_type 4"
+   },
+   {
+    "source_id": "SRC_acc30d17ad8d",
+    "locator": "ReadingGuide.txt, reading conventions sentence on empty fields",
+    "claim": "empty numeric fields are not zero"
+   }
+  ]
+ },
+ "d223b33d-8094-4d71-b5e2-be018599dc4f": {
+  "answer": "No. Every route record in the snapshot has route_type 400, all 34 of them, and that includes the 17 records whose route_short_name is 'Replacement Bus'. So a route_type=400 filter removes none of them: all 17 replacement-bus route records slip through, and the replacement services must be excluded by route_short_name or route_id instead.",
+  "evidence": [
+   {
+    "source_id": "SRC_e461db035eba",
+    "locator": "routes.txt, column route_type, all 34 rows",
+    "claim": "every row has route_type 400"
+   },
+   {
+    "source_id": "SRC_e461db035eba",
+    "locator": "routes.txt, column route_short_name",
+    "claim": "17 rows are labelled Replacement Bus, all with route_type 400"
+   }
+  ]
+ },
+ "4dbd5921-8a62-4012-ba55-4cf64d8acba2": {
+  "answer": "No, the two clients do not agree with the blanket statement. At the label 2012-03-25 01:15 MT_162 is 0.00 kW, consistent with the zeroed spring-forward hour, but MT_003 reports 1.74 kW at that same label, so the claim that all points are zero between 01:00 and 02:00 does not hold for every series in this file.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, row timestamp 2012-03-25 01:15:00, columns MT_003 and MT_162",
+    "claim": "MT_003 = 1,73761946133797 and MT_162 = 0"
+   },
+   {
+    "source_id": "SRC_320634154ffe",
+    "locator": "data.additional_info.summary",
+    "claim": "publisher states values between 1:00 am and 2:00 am are zero for all points on the March time-change day"
+   }
+  ]
+ },
+ "9485d254-000a-4ec5-8325-e8f7e217cadc": {
+  "answer": "MT_162 has 8 zero rows on 25 March 2012, but they are not confined to 01:00 up to 02:00: the zero labels are 01:00, 01:15, 01:30, 01:45, 02:00, 02:15, 02:30 and 02:45, so four of the eight zeros fall after 02:00 and the zero block actually spans 01:00 to 02:45.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, rows with timestamp starting 2012-03-25, column MT_162",
+    "claim": "8 rows equal to 0 at labels 01:00, 01:15, 01:30, 01:45, 02:00, 02:15, 02:30, 02:45"
+   }
+  ]
+ },
+ "a56ab945-6a82-4c3a-af50-da8b31cee26a": {
+  "answer": "The publisher says the October time-change day has 25 hours and that the values between 1:00 am and 2:00 am aggregate the consumption of two hours. So the repeated hour was merged into a single aggregated value rather than being recorded twice, and duplicating the supplied rows cannot recover two separate observed hour profiles: the split between the two hours is already lost, and duplication would only double-count the same aggregate.",
+  "evidence": [
+   {
+    "source_id": "SRC_320634154ffe",
+    "locator": "data.additional_info.summary",
+    "claim": "October time-change day has 25 hours and values between 1:00 and 2:00 aggregate the consumption of two hours"
+   }
+  ]
+ },
+ "ae4e61f8-cbce-49f3-a3ea-c2670203d989": {
+  "answer": "No. Both dates carry 96 rows because the publisher keeps 96 measures per day (24*4), but that is a row-count convention, not 24 physical hours. On 25 March the spring change day has only 23 real hours and the 01:00-02:00 block is zero-filled, while on 28 October the day has 25 real hours and the 01:00-02:00 block holds two hours merged together, so the mapping from rows to elapsed quarter-hours is not one-to-one on either day.",
+  "evidence": [
+   {
+    "source_id": "SRC_320634154ffe",
+    "locator": "data.additional_info.summary",
+    "claim": "all days present 96 measures (24*4) while the March day has 23 hours and the October day 25 hours"
+   },
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, rows with timestamp starting 2012-03-25 and 2012-10-28",
+    "claim": "both dates contain exactly 96 rows from 00:00 to 23:45"
+   }
+  ]
+ },
+ "2c2bb10d-2a8e-490a-b2f0-585e9705eb39": {
+  "answer": "For MT_162 on 25 March 2012 the mean of all 96 reported values is 164.34 kW, while the mean after dropping every zero is 179.28 kW over the 88 remaining rows. They do not measure the same thing: the first is the mean of the reported series including eight zero-filled or zero observations, the second is the conditional mean of the non-zero readings, and the 3944.06 kWh daily energy follows from the full 96-value sum divided by 4.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, rows with timestamp starting 2012-03-25, column MT_162",
+    "claim": "96 values summing to 15776.246 kW giving 3944.06 kWh; mean 164.34 kW and mean of the 88 non-zero values 179.28 kW"
+   }
+  ]
+ },
+ "4e8a831e-db7e-4c5f-ba2a-38c43fff3c52": {
+  "answer": "No. A lower total on the rows labelled 18 June 2013 than on 18 June 2012 is a comparison of two single days and cannot prove that a retrofit caused the change: the file has no intervention record, no weather or occupancy control, and the labels aggregate two different 15-minute hours on the October day only, not on June. A single pair of days can be moved by temperature, occupancy, holidays or reporting changes, so the most it supports is a hypothesis to test over a longer matched period.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, rows labelled 2012-06-18 and 2013-06-18, column MT_162",
+    "claim": "one day each, with no intervention or covariate fields"
+   },
+   {
+    "source_id": "SRC_320634154ffe",
+    "locator": "data.additional_info.summary",
+    "claim": "the metadata describes only kW readings and the daylight-saving convention, and names no retrofit or explanatory variable"
+   }
+  ]
+ },
+ "75a152e3-5bb3-4cb1-af98-e702161c6cfb": {
+  "answer": "MT_162 uses 7,531.02 kWh on the rows labelled 18 June 2012 and 6,812.83 kWh on the rows labelled 18 June 2013, a change of -9.54 percent relative to the 2012 value.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, rows labelled 2012-06-18 and 2013-06-18, column MT_162",
+    "claim": "sums of 30124.07211 and 27251.325557 kW, i.e. 7531.02 and 6812.83 kWh after dividing by 4; change -9.54%"
+   },
+   {
+    "source_id": "SRC_320634154ffe",
+    "locator": "data.additional_info.summary",
+    "claim": "values are in kW for each 15 minutes and must be divided by 4 to obtain kWh"
+   }
+  ]
+ },
+ "1b5c617d-c179-4340-b0b6-fc2d616c3c39": {
+  "answer": "Our teaching CSV holds 8 client series: MT_003, MT_057, MT_125, MT_162, MT_200, MT_279, MT_347 and MT_370. The original dataset it is projected from describes 370 points or clients, so this file is a narrow eight-column extract, not the full dataset.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, header row",
+    "claim": "8 value columns after the timestamp column"
+   },
+   {
+    "source_id": "SRC_320634154ffe",
+    "locator": "data.num_instances and data.abstract",
+    "claim": "the original dataset contains electricity consumption of 370 points/clients and num_instances is 370"
+   }
+  ]
+ },
+ "54bf8891-5067-4f8a-931c-b2e0af56d50e": {
+  "answer": "35,136 rows carry a 2012 timestamp. That is larger than a 365-day year at 96 readings per day, which would be 35,040, but it is not evidence of duplicate readings: 2012 is a leap year, so 366 days x 96 = 35,136 exactly. The surplus is the extra leap day, not repetition.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, timestamps starting 2012",
+    "claim": "35136 rows, exactly 366 x 96"
+   },
+   {
+    "source_id": "SRC_320634154ffe",
+    "locator": "data.additional_info.summary",
+    "claim": "all days present 96 measures (24*4)"
+   }
+  ]
+ },
+ "cd9a942f-200a-401b-b758-1199c1f0159f": {
+  "answer": "No, 96 readings per day is not literally true for every date label in the supplied file, including the endpoints. 1,460 dates carry 96 rows, but 2011-01-01 carries only 95 rows because the file starts at 00:15 rather than 00:00, and 2015-01-01 carries a single row at 00:00.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, first and last rows",
+    "claim": "first timestamp 2011-01-01 00:15:00 and last timestamp 2015-01-01 00:00:00"
+   },
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, grouped by date label",
+    "claim": "1460 dates with 96 rows, one date with 95 rows and one date with 1 row"
+   }
+  ]
+ },
+ "f622b025-c963-4750-bd59-080f3e41a6bd": {
+  "answer": "No. The actual first timestamp is 2011-01-01 00:15:00 and the last is 2015-01-01 00:00:00. The only 2015 row is that single instant at the very end of the extraction, so it is a boundary timestamp rather than a year of 2015 consumption, and the year label misleads because the coverage stops at the first quarter-hour of 2015.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, last data row",
+    "claim": "timestamp 2015-01-01 00:00:00, the only row whose label starts with 2015"
+   },
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, first data row",
+    "claim": "timestamp 2011-01-01 00:15:00"
+   }
+  ]
+ },
+ "43979b89-70e6-433d-bca3-201f6a7144c9": {
+  "answer": "MT_162 reaches its highest reported load on 16 January 2012 at the label 2012-01-16 09:30:00, where it reports 622.48 kW.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, rows labelled 2012-01-16, column MT_162",
+    "claim": "maximum value 622.481442205726 kW at timestamp 2012-01-16 09:30:00"
+   },
+   {
+    "source_id": "SRC_320634154ffe",
+    "locator": "data.additional_info.summary",
+    "claim": "values are in kW, so the reported figure is a power, not an energy"
+   }
+  ]
+ },
+ "828abd00-8f62-4644-9e4c-eae906cee74c": {
+  "answer": "The 96 rows labelled 16 January 2012 sum to 37,568.398727 kW, and because each value covers 15 minutes the energy is that sum divided by 4, i.e. 9,392.10 kWh. The plain sum of the power column would overstate the energy four times over.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, rows labelled 2012-01-16, column MT_162",
+    "claim": "sum 37568.398727; divided by 4 gives 9392.10 kWh"
+   },
+   {
+    "source_id": "SRC_320634154ffe",
+    "locator": "data.additional_info.summary",
+    "claim": "values are in kW of each 15 min and must be divided by 4 to obtain kWh"
+   }
+  ]
+ },
+ "cc0f0c5f-c5de-4013-9484-06776912fa48": {
+  "answer": "The mean of the reported MT_162 power values for 16 January 2012 is 391.34 kW. Dividing the daily energy total by 96 gives 97.83, which is the mean kWh per 15-minute interval, not the mean power, so the colleague's figure is a different quantity and is 293.50 kW lower than the mean power.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, rows labelled 2012-01-16, column MT_162",
+    "claim": "96 values summing to 37568.398727 kW, so the mean power is 391.34 kW while 9392.10/96 = 97.83"
+   },
+   {
+    "source_id": "SRC_320634154ffe",
+    "locator": "data.additional_info.summary",
+    "claim": "each value is a kW reading for a 15-minute interval"
+   }
+  ]
+ },
+ "d8839dcf-cf61-4820-9ad6-b87c0b1d816e": {
+  "answer": "No, it is not a six-figure load. The file uses a semicolon separator and a Portuguese decimal comma, so 158,006362672322 is 158.006362672322 kW. The field measures average power in kW over the 15-minute interval, which is why three decimals appear and why the value must be divided by 4 to become kWh.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, row timestamp 2011-01-01 00:15:00, column MT_162",
+    "claim": "stored text 158,006362672322 with a decimal comma"
+   },
+   {
+    "source_id": "SRC_320634154ffe",
+    "locator": "data.additional_info.variable_info and summary",
+    "claim": "the file is semicolon-separated with float values in kW for each 15 minutes"
+   }
+  ]
+ },
+ "12a9ebdb-ea69-446c-897e-41aefba64d56": {
+  "answer": "For MT_162 on 16 January 2012 the labels before 07:00 carry 1,575.29 kWh and the remaining labels 7,816.81 kWh. At EUR 0.12 and EUR 0.25 per kWh respectively the total is EUR 2,143.24, before tax and fixed charges and without moving any timestamp.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, rows labelled 2012-01-16, column MT_162",
+    "claim": "1575.291622 kWh before 07:00 and 7816.808059 kWh from 07:00, giving 189.03 + 1954.20 = 2143.24"
+   },
+   {
+    "source_id": "SRC_320634154ffe",
+    "locator": "data.additional_info.summary",
+    "claim": "kW values are divided by 4 to obtain kWh"
+   }
+  ]
+ },
+ "178eba84-14c0-4ac7-9f1b-6e38e6fb578d": {
+  "answer": "For 16 January 2012 the highest simultaneous reported total for MT_125, MT_162 and MT_200 is 1,605.64 kW, at the label 2012-01-16 18:45:00. Adding the three separate maxima gives 1,682.72 kW, so the coincident peak is 77.08 kW lower than the sum of the individual peaks because the three clients do not peak at the same time.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, rows labelled 2012-01-16, columns MT_125, MT_162 and MT_200",
+    "claim": "maximum of the row-wise sum is 1605.639458 at 18:45; separate maxima sum to 1682.719015"
+   }
+  ]
+ },
+ "62cce95b-4bf8-4c8d-bce4-4310a6faabd2": {
+  "answer": "No, a 1600 kW cap would not cover every label. The combined reported power exceeds it once, at 2012-01-16 18:45:00, where the total is 1,605.64 kW, so the largest excess is 5.64 kW at that label. All other 95 labels on that date stay at or below 1600 kW.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, rows labelled 2012-01-16, columns MT_125, MT_162 and MT_200",
+    "claim": "one label above 1600 kW with excess 5.639458, the rest at or below the cap"
+   }
+  ]
+ },
+ "7d5799b2-65da-41ce-87fc-b23eebe85767": {
+  "answer": "Capping the combined reported power of MT_125, MT_162 and MT_200 at 1250 kW at each label on 16 January 2012 removes 2,888.41 kWh of energy. 61 of the 96 labels exceed the cap, and the sum of the per-label reductions divided by 4 gives the removed energy, with no rebound added later.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, rows labelled 2012-01-16, columns MT_125, MT_162 and MT_200",
+    "claim": "61 labels above 1250 kW; sum of reductions 11553.6536 kW, i.e. 2888.41 kWh after dividing by 4"
+   },
+   {
+    "source_id": "SRC_320634154ffe",
+    "locator": "data.additional_info.summary",
+    "claim": "the quarter-hour conversion divides kW by 4 to obtain kWh"
+   }
+  ]
+ },
+ "1e95c9f4-c419-4e37-8ad5-2169b2d6b674": {
+  "answer": "No. MT_370 is zero for every label in 2011 and 2012, but the publisher states that clients created after 2011 had their earlier consumption recorded as zero, so the run of zeros means the series did not exist rather than that the customer used no electricity. Its first positive value is at 2013-01-01 00:15:00.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, column MT_370",
+    "claim": "zero for all 2011 and 2012 rows and first positive value at timestamp 2013-01-01 00:15:00"
+   },
+   {
+    "source_id": "SRC_320634154ffe",
+    "locator": "data.additional_info.summary",
+    "claim": "some clients were created after 2011 and in these cases consumption was considered zero"
+   }
+  ]
+ },
+ "f187afa6-914f-4bb7-9ec8-c59858e18ba0": {
+  "answer": "No. The file contains only a timestamp column and eight anonymous client codes MT_003 to MT_370; there is no building name, address, customer class, ward or geography field, and the publisher metadata exposes no dictionary linking the codes to premises. Any office or ward mapping would have to come from outside this packet.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, header row",
+    "claim": "one timestamp column and eight anonymised MT_ client columns, with no descriptive fields"
+   },
+   {
+    "source_id": "SRC_320634154ffe",
+    "locator": "data.additional_info",
+    "claim": "the metadata describes 370 points/clients and the kW convention, with no client names or locations"
+   }
+  ]
+ },
+ "f5de2d14-45f9-4aab-92f6-aa963cbe2c0f": {
+  "answer": "The last positive MT_347 timestamp is 2014-12-18 12:45:00, followed by 1,293 zero rows. That cannot be called a confirmed closure date: the series simply stops reporting load, which may be a closure, a metering or export change, or the same zero-filling the publisher uses for periods without data, and the packet contains no cessation or status field.",
+  "evidence": [
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, column MT_347",
+    "claim": "last value greater than zero at timestamp 2014-12-18 12:45:00, with 1293 zero rows after it"
+   },
+   {
+    "source_id": "SRC_320634154ffe",
+    "locator": "data.additional_info.summary",
+    "claim": "the metadata declares no missing values and no status or cessation field, so a zero cannot be distinguished from an absent client"
+   }
+  ]
+ },
+ "fdad4079-fa70-40d3-96af-74e2a70a3483": {
+  "answer": "No. The publisher's statement that the data set has no missing values means no empty cells, so every cell carries a number - it does not mean every zero is an observed zero load. The same metadata says clients created after 2011 had their earlier consumption recorded as zero, and the March time-change hour is zero-filled for all points, so zeros in this file mix genuine zero demand with structural placeholders.",
+  "evidence": [
+   {
+    "source_id": "SRC_320634154ffe",
+    "locator": "data.has_missing_values and data.additional_info.summary",
+    "claim": "no missing values is declared, while clients created after 2011 were given zero consumption and the March 1:00-2:00 values are zero for all points"
+   },
+   {
+    "source_id": "SRC_c895480d4a54",
+    "locator": "EightClients_CompletePeriod.csv, column MT_370",
+    "claim": "zeros for all of 2011 and 2012 followed by positive values from 2013, showing structural rather than observed zeros"
    }
   ]
  }
