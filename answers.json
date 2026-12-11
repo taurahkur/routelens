@@ -2758,5 +2758,1220 @@
     "claim": "zeros for all of 2011 and 2012 followed by positive values from 2013, showing structural rather than observed zeros"
    }
   ]
+ },
+ "18983a50-4abf-437f-8869-6f52830e7391": {
+  "answer": "No. The DCC export has no coordinate columns at all: its fields are _id, ID, Age, Condition, Proximity, BuildingNumber, Street, Area, StemDiameter, Spread, Height and Species, with no X, Y, latitude, longitude, easting or northing field. Before any mapping attempt, 1,241 of the 15,962 records have Street recorded as null.",
+  "evidence": [
+   {
+    "source_id": "SRC_a9426f7d7b10",
+    "locator": "DCC.json, keys of every record",
+    "claim": "record fields are _id, ID, Age, Condition, Proximity, BuildingNumber, Street, Area, StemDiameter, Spread, Height, Species; no coordinate field exists"
+   },
+   {
+    "source_id": "SRC_a9426f7d7b10",
+    "locator": "DCC.json, field Street, all 15962 records",
+    "claim": "1241 records have Street null"
+   }
+  ]
+ },
+ "302f2280-31c8-4193-8679-c544e862c4e1": {
+  "answer": "61 DCC rows are labelled Suitable Planting Location. Two of those 61 also carry a Fair condition, recorded as 'Fair (Reduced Vitality/Some Defects)'. That still would not make them confirmed existing trees: the Species field value 'Suitable Planting Location' marks a planting site rather than a surveyed tree, and the supplied export is a historic inventory resource, not an asserted current census.",
+  "evidence": [
+   {
+    "source_id": "SRC_a9426f7d7b10",
+    "locator": "DCC.json, field Species, value 'Suitable Planting Location'",
+    "claim": "61 records carry that Species label"
+   },
+   {
+    "source_id": "SRC_a9426f7d7b10",
+    "locator": "DCC.json, those 61 records, field Condition",
+    "claim": "2 records have Condition 'Fair (Reduced Vitality/Some Defects)', 58 null, 1 Stump"
+   },
+   {
+    "source_id": "SRC_36c9e32d5795",
+    "locator": "Analysis.md, first paragraph",
+    "claim": "the files are complete selected historic inventory resources, not an asserted current census of all living trees"
+   }
+  ]
+ },
+ "70c29c7b-c86a-4f17-994a-4c9296016a36": {
+  "answer": "The DCC export holds 15,962 rows carrying 15,824 distinct ID values. 22 ID values occur more than once, and an ID-only deduplication would discard 138 rows, leaving 15,824 records.",
+  "evidence": [
+   {
+    "source_id": "SRC_a9426f7d7b10",
+    "locator": "DCC.json, array length and distinct values of field ID",
+    "claim": "15962 rows, 15824 distinct IDs, 22 IDs repeated, 15962 - 15824 = 138 rows discarded"
+   }
+  ]
+ },
+ "99ca2ec3-9369-4cc9-9fd7-24b5dcb0263e": {
+  "answer": "There are 518 distinct non-null Species labels in DCC, and 152 rows have no label at all. The distinct-label count is not a count of biological species: the labels mix taxa with site and status descriptions such as 'Suitable Planting Location' and with spelling variants, so several labels can refer to one species and one label can span many.",
+  "evidence": [
+   {
+    "source_id": "SRC_a9426f7d7b10",
+    "locator": "DCC.json, field Species, distinct non-null values",
+    "claim": "518 distinct non-null labels"
+   },
+   {
+    "source_id": "SRC_a9426f7d7b10",
+    "locator": "DCC.json, field Species, null or blank records",
+    "claim": "152 rows carry no Species label"
+   },
+   {
+    "source_id": "SRC_a9426f7d7b10",
+    "locator": "DCC.json, sample Species values",
+    "claim": "values include 'Suitable Planting Location', a site description rather than a taxon"
+   }
+  ]
+ },
+ "c487c2b9-d057-43a2-b573-9a5d10ecdbd8": {
+  "answer": "110 DCC rows carry the exact string '0.00E+00' in the ID field. It must not be converted to the number zero and collapsed into one confirmed tree: it is a literal source identifier repeated across 110 separate records that each describe their own position in the export, so collapsing them would delete 109 real records.",
+  "evidence": [
+   {
+    "source_id": "SRC_a9426f7d7b10",
+    "locator": "DCC.json, field ID, exact string '0.00E+00'",
+    "claim": "110 rows match that exact string, and no row stores it as the numeric value 0"
+   },
+   {
+    "source_id": "SRC_36c9e32d5795",
+    "locator": "Analysis.md, first paragraph",
+    "claim": "preserve literal IDs, JSON nulls and source categories"
+   }
+  ]
+ },
+ "e321b7aa-0731-4147-a121-e851c3f1ed78": {
+  "answer": "No. The DCC export has no per-record observation or survey date field: its fields are _id, ID, Age, Condition, Proximity, BuildingNumber, Street, Area, StemDiameter, Spread, Height and Species. The portal file-update date is dataset-level metadata (issued 2024-04-30, updated 2024-05-01) and describes when the resource was published, not when any individual tree was inspected, so it cannot confirm a condition in November 2026.",
+  "evidence": [
+   {
+    "source_id": "SRC_a9426f7d7b10",
+    "locator": "DCC.json, keys of every record",
+    "claim": "no date, year, timestamp or survey field in the record schema"
+   },
+   {
+    "source_id": "SRC_9478c20ac637",
+    "locator": "DCC_metadata.json, result.issued, result.updated and result.metadata_modified",
+    "claim": "dataset-level dates 2024-04-30 and 2024-05-01 only"
+   }
+  ]
+ },
+ "2bbd6309-d3ca-4458-b22d-11e2702ad6b4": {
+  "answer": "After trimming spaces, 6,060 DLR records have nonblank Location text, which is 37.33 percent of the 16,235-record export. The remaining 10,175 records hold only whitespace.",
+  "evidence": [
+   {
+    "source_id": "SRC_3670aa7c7878",
+    "locator": "DLR.json, field Location, all 16235 records, trimmed",
+    "claim": "6060 records nonblank after trim, 10175 blank, i.e. 37.33% nonblank"
+   }
+  ]
+ },
+ "5b0c8179-f6af-4637-8085-4a13eb1d98aa": {
+  "answer": "The two fields are not always missing together. Among the 10,175 DLR rows with blank Location text, 32 still carry a nonblank Site_name and 10,143 have blank Site_name as well.",
+  "evidence": [
+   {
+    "source_id": "SRC_3670aa7c7878",
+    "locator": "DLR.json, rows where Location is blank after trim, field Site_name",
+    "claim": "32 rows have nonblank Site_name and 10143 have blank Site_name"
+   }
+  ]
+ },
+ "7357a6a2-b1cc-407e-a4ab-381869d4bd2e": {
+  "answer": "Yes, a trim-aware check finds missing Site_name text that a null check reports as complete. The null count for Site_name is 0 in all 16,235 DLR records, but after removing ordinary leading and trailing spaces 10,143 records have blank Site_name text.",
+  "evidence": [
+   {
+    "source_id": "SRC_3670aa7c7878",
+    "locator": "DLR.json, field Site_name, JSON null count",
+    "claim": "0 records have Site_name null"
+   },
+   {
+    "source_id": "SRC_3670aa7c7878",
+    "locator": "DLR.json, field Site_name, blank after trim",
+    "claim": "10143 records are empty after trimming"
+   },
+   {
+    "source_id": "SRC_36c9e32d5795",
+    "locator": "Analysis.md, first paragraph",
+    "claim": "a null-only check differs from a trim-aware missing-text check, and blank text means empty after removing ordinary leading/trailing spaces"
+   }
+  ]
+ },
+ "823836bf-9f47-41d5-8f07-5331ee0e3a6c": {
+  "answer": "The maximum Act_height is 89 and two DLR records reach it. Both have blank location text: Location is a single space and Site_name is a single space, and they are recorded as 'Small-leaved Lime' with Spread 2 and 'Lime spp' with Spread 3. So we cannot place them reliably on a map from this export, because it carries no coordinate fields and no usable place name for these two records.",
+  "evidence": [
+   {
+    "source_id": "SRC_3670aa7c7878",
+    "locator": "DLR.json, field Act_height, maximum value and matching records",
+    "claim": "maximum 89 with 2 records, both with Location ' ' and Site_name ' '"
+   },
+   {
+    "source_id": "SRC_3670aa7c7878",
+    "locator": "DLR.json, record schema",
+    "claim": "fields are FID, Tree_code, Tree_locn, Common_nam, Site_name, Location, Act_height, Height, Act_spread, Spread, Trunk, Age; no coordinates"
+   }
+  ]
+ },
+ "536d820d-99e2-4282-9878-c362e849295d": {
+  "answer": "A 6 to 9 metre crown diameter gives radii of 3 to 4.5 metres, so the circular area range is 28.27 to 63.62 square metres at 2 decimals. 4,456 DCC records carry that band, recorded as '6-9m (Diameter)'. Adding those circles would not give measured canopy cover: the calculation assumes a perfect circle from a banded diameter, the band is an interval rather than a measurement, and crowns overlap so the circles would double-count ground area.",
+  "evidence": [
+   {
+    "source_id": "SRC_a9426f7d7b10",
+    "locator": "DCC.json, field Spread, value '6-9m (Diameter)'",
+    "claim": "4456 records carry that band"
+   },
+   {
+    "source_id": "SRC_36c9e32d5795",
+    "locator": "Analysis.md, circular-crown sentence",
+    "claim": "the exercise explicitly assumes a circle and uses the supplied diameter interval; it does not create observed canopy geometry"
+   }
+  ]
+ },
+ "dd3d19ec-456f-441c-b097-b428b9d82180": {
+  "answer": "1,029 DCC records have no Height value, which is 6.45 percent of all 15,962 records.",
+  "evidence": [
+   {
+    "source_id": "SRC_a9426f7d7b10",
+    "locator": "DCC.json, field Height, null records",
+    "claim": "1029 of 15962 records, i.e. 6.45%"
+   }
+  ]
+ },
+ "dddf2c7b-42f8-4e51-86ea-b083553083a8": {
+  "answer": "14,933 DCC records carry one of the six supplied height bands, and averaging the bands' lower edges over those records gives 8.98 metres. The same bands cannot give a finite upper bound, because the top band is 'Over 25m' and is unbounded above, and they cannot give an exact observed mean, because each band is an interval rather than a measured height.",
+  "evidence": [
+   {
+    "source_id": "SRC_a9426f7d7b10",
+    "locator": "DCC.json, field Height, the six band values",
+    "claim": "14933 records fall in the six bands; lower edges 0, 5, 10, 15, 20, 25 give a mean of 8.98 m"
+   },
+   {
+    "source_id": "SRC_36c9e32d5795",
+    "locator": "Analysis.md, lower-edge height paragraph",
+    "claim": "use 0, 5, 10, 15, 20, 25 metres for the six bands and average only records with a supplied band; this is a conservative band-bound calculation"
+   },
+   {
+    "source_id": "SRC_a9426f7d7b10",
+    "locator": "DCC.json, field Height, value 'Over 25m'",
+    "claim": "209 records sit in the open-ended top band, so no finite upper bound exists"
+   }
+  ]
+ },
+ "0af88b7d-e542-4268-8b1a-faf2bfbbbf36": {
+  "answer": "For Foxrock-Carrickmines the raw mean Act_height is 8.72 metres; keeping only strictly positive values gives 8.83 metres and removes 30 values. That does not identify the removed values as bad measurements: the reading guide states that raw summaries include zero unless a positive-only filter is asked for, and the explicit DLR exclusion screen targets the Common_nam values 'Stump', 'Vacant tree pit' and 'Unknown - Dead'. A zero can therefore be a stumped or vacant position rather than a broken measurement, and the export carries no quality flag to distinguish them.",
+  "evidence": [
+   {
+    "source_id": "SRC_3670aa7c7878",
+    "locator": "DLR.json, records where Location = Foxrock-Carrickmines, field Act_height",
+    "claim": "2483 numeric values, raw mean 8.72 m; 30 zeros removed gives a 2453-value mean of 8.83 m"
+   },
+   {
+    "source_id": "SRC_36c9e32d5795",
+    "locator": "Analysis.md, DLR raw summary and exclusion-screen sentences",
+    "claim": "raw Act_height summaries include zero; the exclusion screen removes only Stump, Vacant tree pit and Unknown - Dead"
+   }
+  ]
+ },
+ "289a8f13-c14b-488c-a596-9304a5e0253e": {
+  "answer": "Foxrock-Carrickmines has 2,483 DLR records with a raw mean Act_height of 8.72 metres, and Ballinteer-Marley has 823 records with a raw mean of 9.24 metres. Foxrock-Carrickmines has more records, while Ballinteer-Marley has the higher mean.",
+  "evidence": [
+   {
+    "source_id": "SRC_3670aa7c7878",
+    "locator": "DLR.json, records where Location = Foxrock-Carrickmines",
+    "claim": "2483 records, raw mean Act_height 8.72"
+   },
+   {
+    "source_id": "SRC_3670aa7c7878",
+    "locator": "DLR.json, records where Location = Ballinteer-Marley",
+    "claim": "823 records, raw mean Act_height 9.24"
+   }
+  ]
+ },
+ "4e41abc3-3226-41de-b439-fac8b9f02480": {
+  "answer": "Weston Park is not a Location value in this export, but it is a Site_name value, and 341 DLR records carry it. Using every matching record, the mean recorded Act_height is 7.54 metres.",
+  "evidence": [
+   {
+    "source_id": "SRC_3670aa7c7878",
+    "locator": "DLR.json, field Site_name, value 'Weston Park'",
+    "claim": "341 records, all with Location Dundrum-Sweetmount; mean Act_height 7.54 m"
+   },
+   {
+    "source_id": "SRC_3670aa7c7878",
+    "locator": "DLR.json, field Location, distinct values",
+    "claim": "no Location value equals Weston Park, so the match is on Site_name"
+   }
+  ]
+ },
+ "953f38f1-f263-4aec-a6e7-38cc9885f292": {
+  "answer": "Applying the Poor-and-tall screen gives 173 DCC records. Under the 550-credit cap the best pair is bushy park together with fairview park: 440 + 110 = 550 credits, covering 33 + 17 = 50 screening records. The next best pair is griffith avenue with herbert park at 530 credits covering 45 records.",
+  "evidence": [
+   {
+    "source_id": "SRC_a9426f7d7b10",
+    "locator": "DCC.json, Poor-and-tall screen over fields Condition, Height and Species, grouped by Street",
+    "claim": "173 screening records; bushy park 33, griffith avenue 25, herbert park 20, fairview park 17"
+   },
+   {
+    "source_id": "SRC_5f982faa8874",
+    "locator": "InspectionCosts.csv, all six rows",
+    "claim": "bushy park 440, fairview park 110 sums to exactly 550 credits; griffith avenue 280 plus herbert park 250 is 530"
+   },
+   {
+    "source_id": "SRC_36c9e32d5795",
+    "locator": "Analysis.md, inspection-allocation paragraph",
+    "claim": "choose exactly two distinct street names under a 550-credit cap to maximise Poor-and-tall rows covered"
+   }
+  ]
+ },
+ "00805c1a-1788-4690-a5e5-6bcb182447d9": {
+  "answer": "Tilia is the most common Latin genus across both layers, with 438 records, which is 35.52 percent of all 1,233 returned trees (838 park records plus 395 street records). The next most common are Acer with 214 and Aesculus with 165.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, field gattung, all 838 records",
+    "claim": "Tilia appears 264 times in the park layer"
+   },
+   {
+    "source_id": "SRC_3b4b65dd8e3d",
+    "locator": "strassenbaeume.gml, field gattung, all 395 records",
+    "claim": "Tilia appears 174 times in the street layer, giving 438 of 1233 records = 35.52%"
+   }
+  ]
+ },
+ "0df244bf-c3f1-41e6-ab44-56cfe5df630c": {
+  "answer": "No, Tilia is not equally common in the two layers. It accounts for 264 of the 838 park records, i.e. 31.50 percent of that layer, but 174 of the 395 street records, i.e. 44.05 percent of the street layer.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, field gattung, all 838 records",
+    "claim": "264 Tilia records out of 838 = 31.50%"
+   },
+   {
+    "source_id": "SRC_3b4b65dd8e3d",
+    "locator": "strassenbaeume.gml, field gattung, all 395 records",
+    "claim": "174 Tilia records out of 395 = 44.05%"
+   }
+  ]
+ },
+ "2e6b0310-f051-44c2-bfc8-6950df0cff75": {
+  "answer": "Across the two layers there are 94 distinct art_bot labels and 36 distinct gattung labels. The art_bot label count cannot be presented as a count of biological species: the field is a botanical name string whose granularity varies - several labels are cultivar or aggregate forms of the same species, and the label set depends on how the register's editors recorded each entry - so 94 labels are 94 recorded names, not 94 species.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml and strassenbaeume.gml, field art_bot, distinct non-null values",
+    "claim": "94 distinct art_bot labels across both layers"
+   },
+   {
+    "source_id": "SRC_3b4b65dd8e3d",
+    "locator": "strassenbaeume.gml, field gattung, distinct non-null values",
+    "claim": "36 distinct gattung labels across both layers"
+   },
+   {
+    "source_id": "SRC_bcdbe3f3adae",
+    "locator": "anlagenbaeume.schema.xsd, annotation for art_bot",
+    "claim": "the field is documented only as Baumart (Botanisch), a recorded name label"
+   }
+  ]
+ },
+ "4440035f-dba6-4aa4-a40a-64da859133b5": {
+  "answer": "No, that average is not the correct overall share. Pooling both layers gives 438 of 1,233 records, i.e. 35.52 percent. Averaging the two layer percentages gives 37.78 percent, which is wrong because it weights the 395 street records equally with the 838 park records; the pooled figure weights each tree once and the park layer carries more than twice as many records.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, 838 records with 264 Tilia",
+    "claim": "park share 31.50%"
+   },
+   {
+    "source_id": "SRC_3b4b65dd8e3d",
+    "locator": "strassenbaeume.gml, 395 records with 174 Tilia",
+    "claim": "street share 44.05%; pooled 438/1233 = 35.52% versus the unweighted mean of 37.78%"
+   }
+  ]
+ },
+ "4b3ce667-6def-49fa-af78-1792f43e0ad4": {
+  "answer": "One record falls outside the box: street tree gisid 00008100_00150580 at easting 391270.01759996 and northing 5820500.38479967. It crosses the northern edge, northing 5820500, by 0.38 metres; its easting is well inside the 391000 to 392000 range.",
+  "evidence": [
+   {
+    "source_id": "SRC_3b4b65dd8e3d",
+    "locator": "strassenbaeume.gml, gml:pos of gisid 00008100_00150580",
+    "claim": "easting 391270.01759996 and northing 5820500.38479967, i.e. 0.38479967 m above 5820500"
+   },
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, all gml:pos values",
+    "claim": "all 838 park records lie inside the box"
+   },
+   {
+    "source_id": "SRC_19438b79f2d9",
+    "locator": "SourceGuide.txt, WFS query sentence",
+    "claim": "the frozen query requested bbox 391000,5819500,392000,5820500 in EPSG:25833"
+   }
+  ]
+ },
+ "92a82540-a8ca-427f-980b-517453b015f4": {
+  "answer": "Applying the inclusive box 391000 <= easting <= 392000 and 5819500 <= northing <= 5820500 leaves 838 park records and 394 street records, so 1,232 records remain and exactly 1 record is removed, because every park point and all but one street point are already inside the box.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, all gml:pos values tested against the box",
+    "claim": "838 of 838 park records inside, 0 removed"
+   },
+   {
+    "source_id": "SRC_3b4b65dd8e3d",
+    "locator": "strassenbaeume.gml, all gml:pos values tested against the box",
+    "claim": "394 of 395 street records inside, 1 removed (gisid 00008100_00150580)"
+   },
+   {
+    "source_id": "SRC_19438b79f2d9",
+    "locator": "SourceGuide.txt, strict point-in-rectangle sentence",
+    "claim": "a strict point-in-rectangle calculation must apply its stated coordinate bounds rather than treating a response count as geometric proof"
+   }
+  ]
+ },
+ "b32503dd-7eca-49b9-b530-bd6094570ea0": {
+  "answer": "No. The declared service scope covers street trees and only part of the park-tree inventory, and this extract is a single frozen WFS window of bbox 391000,5819500 to 392000,5820500 in EPSG:25833 with count 5000, which returned 838 park and 395 street records. Forests and the remainder of the parks are not in scope, so the extract supports statements about these 1,233 returned records inside that window, not a complete count of every tree in Berlin.",
+  "evidence": [
+   {
+    "source_id": "SRC_19438b79f2d9",
+    "locator": "SourceGuide.txt, service scope sentence",
+    "claim": "the declared service scope is street trees and part of the park-tree inventory, and the selected window is not city-wide coverage"
+   },
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, all returned records",
+    "claim": "838 park records returned"
+   },
+   {
+    "source_id": "SRC_3b4b65dd8e3d",
+    "locator": "strassenbaeume.gml, all returned records",
+    "claim": "395 street records returned"
+   }
+  ]
+ },
+ "df8a0d48-bb57-404e-9085-c1d51c255fac": {
+  "answer": "There are 1,233 distinct registered trees: 838 in the park layer and 395 in the street layer, and all 1,233 gisid values are distinct across the two layers. The GML, GeoJSON and GeoPackage downloads are three representations of those same records, so counting each format would triple the total without adding a single tree.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, field gisid",
+    "claim": "838 records, all with distinct gisid values"
+   },
+   {
+    "source_id": "SRC_3b4b65dd8e3d",
+    "locator": "strassenbaeume.gml, field gisid",
+    "claim": "395 records, distinct from the park gisid values, giving 1233 distinct ids"
+   },
+   {
+    "source_id": "SRC_532eef0afda1",
+    "locator": "anlagenbaeume.geojson, totalFeatures and numberReturned",
+    "claim": "same records re-expressed as GeoJSON, not additional sampled trees"
+   },
+   {
+    "source_id": "SRC_19438b79f2d9",
+    "locator": "SourceGuide.txt, multiple representations sentence",
+    "claim": "native GML, GeoJSON and GeoPackage responses are multiple representations, not additional sampled trees"
+   }
+  ]
+ },
+ "1ae0ebbd-e58a-4b76-8d0b-ca3981eea2c0": {
+  "answer": "Both crowns have a recorded diameter of 22.0 metres, so each circle has an area of 380.13 square metres and their centres are 8.92 metres apart. The two circles overlap over 189.39 square metres.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, gisid 00008100_0029b9f2 and 00008100_0029b9f6, fields kronedurch and gml:pos",
+    "claim": "both kronedurch 22.0 m with centres 8.921071 m apart; circle intersection area 189.388985 m2"
+   },
+   {
+    "source_id": "SRC_bcdbe3f3adae",
+    "locator": "anlagenbaeume.schema.xsd, annotation for kronedurch",
+    "claim": "Krone Durchmesser in m, so the recorded value is a diameter in metres"
+   }
+  ]
+ },
+ "7ebfcde9-f954-44b1-bcc0-6890102a40c3": {
+  "answer": "Treating the crown of park tree 00008100_0014f10e as a circle with its recorded diameter of 7.0 metres gives a disc area of 38.48 square metres.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, gisid 00008100_0014f10e, field kronedurch",
+    "claim": "kronedurch 7.0 m, so pi x 3.5^2 = 38.484510 m2"
+   },
+   {
+    "source_id": "SRC_bcdbe3f3adae",
+    "locator": "anlagenbaeume.schema.xsd, annotation for kronedurch",
+    "claim": "Krone Durchmesser in m"
+   }
+  ]
+ },
+ "d91eaaf6-a65d-4245-a5eb-92e0f1b0bdde": {
+  "answer": "The two 22.0 metre circles together cover 570.88 square metres of ground: 380.13 square metres each minus the 189.39 square metres they share, so the shared area is counted once.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, gisid 00008100_0029b9f2 and 00008100_0029b9f6, fields kronedurch and gml:pos",
+    "claim": "two circles of 380.132711 m2 each with 189.388985 m2 of overlap, union 570.876437 m2"
+   }
+  ]
+ },
+ "f27784c0-7359-4cbc-8975-f580db5b978e": {
+  "answer": "No. The supplied geometries are point locations for each registered tree, and kronedurch is a recorded crown diameter in metres, not a mapped canopy polygon. A circle built from that diameter is an explicit hypothetical approximation, so it cannot be presented as measured shaded ground area at noon, which would require sun angle, canopy shape and actual crown geometry.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, geometry of every record",
+    "claim": "each record carries a single gml:pos point, with no polygon geometry"
+   },
+   {
+    "source_id": "SRC_bcdbe3f3adae",
+    "locator": "anlagenbaeume.schema.xsd, annotation for kronedurch",
+    "claim": "the field is a crown diameter in metres, a measurement, not a canopy outline"
+   },
+   {
+    "source_id": "SRC_19438b79f2d9",
+    "locator": "SourceGuide.txt, final sentence",
+    "claim": "question-defined circles are explicit hypothetical calculations, not actual canopy polygons or measured shade"
+   }
+  ]
+ },
+ "4e909e0b-34a7-4046-bc25-8e55cf2f88f7": {
+  "answer": "Approximating the trunk of park tree 00008100_0014f10e as a perfect circle, a recorded circumference of 100 cm gives a diameter of 31.83 cm, since 100 / pi = 31.831.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, gisid 00008100_0014f10e, field stammumfg",
+    "claim": "stammumfg 100, documented as trunk circumference in centimetres, so diameter = 100/pi = 31.83 cm"
+   },
+   {
+    "source_id": "SRC_bcdbe3f3adae",
+    "locator": "anlagenbaeume.schema.xsd, annotation for stammumfg",
+    "claim": "Stamm Umfang in cm"
+   }
+  ]
+ },
+ "b087f245-515f-40f9-97d6-c93cb4384426": {
+  "answer": "stammumfg is the trunk circumference, documented in the native schema as Stamm Umfang in cm, so 100 means a circumference of 100 centimetres. That is 1.00 metre of circumference, not a diameter in metres; the corresponding diameter would be 0.32 metres.",
+  "evidence": [
+   {
+    "source_id": "SRC_bcdbe3f3adae",
+    "locator": "anlagenbaeume.schema.xsd, annotation for stammumfg",
+    "claim": "Stamm Umfang in cm, i.e. trunk circumference in centimetres"
+   },
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, gisid 00008100_0014f10e, field stammumfg",
+    "claim": "stored value 100, which is 100 cm or 1.00 m of circumference"
+   }
+  ]
+ },
+ "d27370df-bd30-4577-89ee-eb86fd0487f0": {
+  "answer": "None disagree: across the 1,200 records that carry both fields, 2026 minus pflanzjahr equals the stored standalter in every case, so there are 0 disagreements. That agreement does not tell us when each tree was measured - standalter is documented as a standing age value in years, and the export carries no per-record measurement date, so agreement only shows the age and planting-year fields are internally consistent.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml and strassenbaeume.gml, fields standalter and pflanzjahr",
+    "claim": "1200 records carry both fields and 0 disagree when standalter is compared with 2026 - pflanzjahr"
+   },
+   {
+    "source_id": "SRC_bcdbe3f3adae",
+    "locator": "anlagenbaeume.schema.xsd, annotation for standalter",
+    "claim": "the field is documented as Standalter, a standing age, with no measurement date"
+   }
+  ]
+ },
+ "fe8da8d5-69d4-4083-8393-fba82b976649": {
+  "answer": "Of the 1,200 records with a known planting year, 57 fall in 2020 through 2025 inclusive, which is 4.75 percent.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml and strassenbaeume.gml, field pflanzjahr",
+    "claim": "1200 records have a non-null pflanzjahr and 57 of them are between 2020 and 2025, i.e. 4.75%"
+   }
+  ]
+ },
+ "0193ab0c-74a8-402c-9ade-314c7b6d27ea": {
+  "answer": "Nine streets meet the screen of at least ten returned street-tree records and a Tilia share no higher than 50 percent. The highest Tilia share among them belongs to Am Zwirngraben, with 7 Tilia out of 16 records, i.e. 43.75 percent. It has no tie: the next highest are Hinter der Katholischen Kirche with 7 of 19, 36.84 percent, and Oranienburger Strasse with 4 of 12, 33.33 percent.",
+  "evidence": [
+   {
+    "source_id": "SRC_3b4b65dd8e3d",
+    "locator": "strassenbaeume.gml, fields strname and gattung, records grouped by street",
+    "claim": "14 streets have at least 10 records; 9 of them have a Tilia share at or below 50%; Am Zwirngraben has 7 of 16 = 43.75%"
+   },
+   {
+    "source_id": "SRC_19438b79f2d9",
+    "locator": "SourceGuide.txt, hypothetical-rules sentence",
+    "claim": "question-defined selection rules are hypothetical calculations"
+   }
+  ]
+ },
+ "38845aa6-21e5-40ac-848b-7713c8fe646f": {
+  "answer": "The publisher metadata attaches the Datenlizenz Deutschland - Zero - Version 2.0 (Data Licence Germany - Zero - Version 2.0) to this tree-register service, with the licence link https://www.govdata.de/dl-de/zero-2-0. It is stated as a service-level constraint, not a licence of any map background or software package.",
+  "evidence": [
+   {
+    "source_id": "SRC_154de5e9512c",
+    "locator": "publisher_csw.xml, gmd:otherConstraints gco:CharacterString",
+    "claim": "Fur die Nutzung der Daten ist die Datenlizenz Deutschland - Zero - Version 2.0 anzuwenden, abrufbar uber https://www.govdata.de/dl-de/zero-2-0"
+   },
+   {
+    "source_id": "SRC_50064e431b16",
+    "locator": "capabilities.xml, ows:Fees element",
+    "claim": "the same Datenlizenz Deutschland - Zero - Version 2.0 statement with the govdata licence link"
+   }
+  ]
+ },
+ "41f0526b-765c-4914-8059-b8c09d1561f6": {
+  "answer": "Spandauer Strasse has the most street-tree records in this extract, with 55. It is not a whole-street Berlin inventory total: the extract is a single frozen WFS window of bbox 391000,5819500 to 392000,5820500, so only the part of the street inside that box is represented, and 30 street names appear in total.",
+  "evidence": [
+   {
+    "source_id": "SRC_3b4b65dd8e3d",
+    "locator": "strassenbaeume.gml, field strname, record counts",
+    "claim": "Spandauer Strasse 55 records, Breite Strasse 46, Monbijouplatz 31; 30 distinct street names"
+   },
+   {
+    "source_id": "SRC_19438b79f2d9",
+    "locator": "SourceGuide.txt, WFS query and scope sentences",
+    "claim": "the extract is one frozen bbox query and the selected window is not city-wide coverage"
+   }
+  ]
+ },
+ "90267fa9-7b1f-4c84-b5d3-37986bb3fd53": {
+  "answer": "Yes, the native record still identifies the Latin genus: for gisid 00008100_0022a4bf the German genus field gattung_deutsch is null, but the gattung field holds Prunus. The German species name art_dtsch is Pflaume and the botanical name art_bot is Prunus domestica, so the Latin genus is Prunus.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, gisid 00008100_0022a4bf, fields gattung_deutsch, gattung, art_dtsch and art_bot",
+    "claim": "gattung_deutsch null, gattung Prunus, art_dtsch Pflaume, art_bot Prunus domestica"
+   }
+  ]
+ },
+ "3f951fa1-cc97-46b1-8f3f-21b4eaeaec31": {
+  "answer": "The register records the owner label 'Land Berlin' for all 1,233 returned trees, i.e. every park and street record carries that value in the eigentuemer field. This is the register field as recorded and not a separate legal ownership determination.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, field eigentuemer, all 838 records",
+    "claim": "eigentuemer Land Berlin for every record"
+   },
+   {
+    "source_id": "SRC_3b4b65dd8e3d",
+    "locator": "strassenbaeume.gml, field eigentuemer, all 395 records",
+    "claim": "eigentuemer Land Berlin for every record"
+   },
+   {
+    "source_id": "SRC_bcdbe3f3adae",
+    "locator": "anlagenbaeume.schema.xsd, annotation for eigentuemer",
+    "claim": "the field is documented as Eigentuemer, the register's owner label"
+   }
+  ]
+ },
+ "4283d79d-c385-4c7d-8837-e5e72a14db36": {
+  "answer": "They are not an hour apart; they are the same instant expressed in two zones. The GML timestamp 2026-11-04T13:02:07.609+01:00 equals 12:02:07.609Z, and the GeoJSON timestamp is 12:02:07.655Z, so their actual separation is 0.046 seconds, which is a serialisation difference rather than a clock offset.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, root attribute timeStamp",
+    "claim": "2026-11-04T13:02:07.609+01:00"
+   },
+   {
+    "source_id": "SRC_532eef0afda1",
+    "locator": "anlagenbaeume.geojson, top-level timeStamp",
+    "claim": "2026-11-04T12:02:07.655Z, i.e. 0.046 s later than the GML instant"
+   }
+  ]
+ },
+ "d649ef35-58ef-4115-b2e7-40e86462cf5d": {
+  "answer": "395 fid values occur in both GeoPackage layers, because each table numbers its rows from 1 and the park table has 838 rows while the street table has 395. Those matches do not identify the same trees: fid is a per-table row counter, and the same fid carries a different gisid in each layer, so the technical key gisid is the field that identifies a tree.",
+  "evidence": [
+   {
+    "source_id": "SRC_9f709e2c940e",
+    "locator": "anlagenbaeume.gpkg, table anlagenbaeume, column fid",
+    "claim": "838 rows numbered from 1"
+   },
+   {
+    "source_id": "SRC_9ca54b6f58c8",
+    "locator": "strassenbaeume.gpkg, table strassenbaeume, column fid",
+    "claim": "395 rows numbered from 1, so all 395 values are shared with the park table"
+   },
+   {
+    "source_id": "SRC_bcdbe3f3adae",
+    "locator": "anlagenbaeume.schema.xsd, annotation for gisid",
+    "claim": "gisid is documented as Technischer Schlussel, the technical key"
+   }
+  ]
+ },
+ "e84cd432-4729-4742-8034-cc081527d6ff": {
+  "answer": "No, standortnr is not sufficient to identify a record. Nine park records carry the exact value '7' in standortnr, so that value cannot serve as a key. The documented technical key is gisid, annotated in the native schema as Technischer Schlussel.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, field standortnr, value '7'",
+    "claim": "9 park records share the value 7, for example gisid 00008100_0014f134 and 00008100_0014fcec"
+   },
+   {
+    "source_id": "SRC_bcdbe3f3adae",
+    "locator": "anlagenbaeume.schema.xsd, annotations for standortnr and gisid",
+    "claim": "standortnr is Baum Nr. (tree number) while gisid is Technischer Schlussel, the technical key"
+   }
+  ]
+ },
+ "43f6db7e-701c-4a06-9b90-34becebb1cdd": {
+  "answer": "18 records have a null German genus label gattung_deutsch, and 0 records have a null Latin genus field gattung. So the dashboard would be flagging 18 records as unknown genus even though every one of them still carries a Latin genus value.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml and strassenbaeume.gml, field gattung_deutsch",
+    "claim": "18 null values across the 1233 records"
+   },
+   {
+    "source_id": "SRC_3b4b65dd8e3d",
+    "locator": "strassenbaeume.gml, field gattung",
+    "claim": "0 null values across the 1233 records, so the Latin genus is always populated"
+   }
+  ]
+ },
+ "585a7a0d-238a-44eb-bd98-155733aa2f78": {
+  "answer": "The record is park tree gisid 00008100_00229f65, which stores both kronedurch and baumhoehe as 0.0. Those two fields alone do not establish that the tree was removed: the reading guide states that zero measurements must not be reinterpreted as a removal event, and the export has no removal or status field to support that conclusion.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, gisid 00008100_00229f65, fields kronedurch and baumhoehe",
+    "claim": "both stored as 0.0"
+   },
+   {
+    "source_id": "SRC_19438b79f2d9",
+    "locator": "SourceGuide.txt, final sentence",
+    "claim": "do not silently fill nulls or reinterpret zero measurements as a removal event"
+   }
+  ]
+ },
+ "ae027518-96d1-4db0-b370-6ace78f4a9bf": {
+  "answer": "33 records have no planting year and 29 have no stored age, counted as null fields across the complete returned records rather than by how they look in a viewer.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml and strassenbaeume.gml, field pflanzjahr",
+    "claim": "33 null values across 1233 records"
+   },
+   {
+    "source_id": "SRC_3b4b65dd8e3d",
+    "locator": "strassenbaeume.gml, field standalter",
+    "claim": "29 null values across 1233 records"
+   }
+  ]
+ },
+ "e6c6b765-b2f8-4f8c-98e7-81d848e73596": {
+  "answer": "Four records have no planting year but do carry a stored age: gisid 00008100_002a3fce, 00008100_003847e0, 00008100_003847e2 and 00008100_003847e3, all with standalter 0.0. The presence of a stored age does not make their native planting-year field known - pflanzjahr stays null, and an age of 0.0 is not a usable substitute for a planting year.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, records with pflanzjahr null and standalter present",
+    "claim": "4 records, all with standalter 0.0 and pflanzjahr null"
+   },
+   {
+    "source_id": "SRC_19438b79f2d9",
+    "locator": "SourceGuide.txt, final sentence",
+    "claim": "do not silently fill nulls"
+   }
+  ]
+ },
+ "2d756935-26c9-4eca-9350-06fd05f9c543": {
+  "answer": "Eight returned tree points lie within 20 metres of park tree 00008100_0014f10e, including the centre tree itself. All eight are park records and none is a street record; the nearest neighbours are 00008100_0014f134 at 5.67 m and 00008100_0014fbed at 5.81 m.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, all gml:pos values, planar distance to gisid 00008100_0014f10e",
+    "claim": "8 records at or within 20 m, 0 of them in the street layer"
+   },
+   {
+    "source_id": "SRC_3b4b65dd8e3d",
+    "locator": "strassenbaeume.gml, all gml:pos values",
+    "claim": "no street record falls within 20 m of that point"
+   }
+  ]
+ },
+ "a964c39a-7142-40e8-9064-a6a6f4353fad": {
+  "answer": "The circles do not overlap. Park tree 00008100_00229d31 has a recorded crown diameter of 3.5 metres and street tree 00008100_0015058f one of 6.0 metres, and their centres are 6.72 metres apart, which is more than the 4.75 metre sum of the radii, so there is a gap of 1.97 metres between the nearest edges.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, gisid 00008100_00229d31, fields kronedurch and gml:pos",
+    "claim": "kronedurch 3.5 m, radius 1.75 m"
+   },
+   {
+    "source_id": "SRC_3b4b65dd8e3d",
+    "locator": "strassenbaeume.gml, gisid 00008100_0015058f, fields kronedurch and gml:pos",
+    "claim": "kronedurch 6.0 m, radius 3.0 m; centre distance 6.718538 m, so the circles are disjoint with a 1.968538 m gap"
+   }
+  ]
+ },
+ "c13d0d1b-150b-42cb-9cbe-e496116e36f3": {
+  "answer": "Among records with a positive crown diameter the closest park-street pair is park tree 00008100_00229d31 and street tree 00008100_0015058f, whose centres are 6.72 metres apart. 837 park records and 395 street records carry a positive crown diameter.",
+  "evidence": [
+   {
+    "source_id": "SRC_05a9394d05c7",
+    "locator": "anlagenbaeume.gml, records with kronedurch > 0",
+    "claim": "837 records qualify"
+   },
+   {
+    "source_id": "SRC_3b4b65dd8e3d",
+    "locator": "strassenbaeume.gml, records with kronedurch > 0",
+    "claim": "395 records qualify; the minimum planar centre-to-centre distance over the cross-layer pairs is 6.718538 m"
+   }
+  ]
+ },
+ "cf900a74-9cb5-4fb4-86ef-812b8c1f32fc": {
+  "answer": "The native GeoJSON declares the CRS urn:ogc:def:crs:EPSG::25833, i.e. EPSG:25833 ETRS89 / UTM zone 33N, and its coordinates are stored in metres. Converting the recorded point of park tree 00008100_0014f10e (391969.38079996, 5820205.05289967) to geographic coordinates gives longitude 13.407758 and latitude 52.521232 to six decimals.",
+  "evidence": [
+   {
+    "source_id": "SRC_532eef0afda1",
+    "locator": "anlagenbaeume.geojson, top-level crs object and feature gisid 00008100_0014f10e geometry",
+    "claim": "crs urn:ogc:def:crs:EPSG::25833 with coordinates [391969.38079996, 5820205.05289967]"
+   },
+   {
+    "source_id": "SRC_19438b79f2d9",
+    "locator": "SourceGuide.txt, CRS sentence",
+    "claim": "read native CRS declarations for coordinates; planar calculations use the declared projected CRS"
+   }
+  ]
+ },
+ "5c65005b-1ba0-46f1-b7ac-31b241392bba": {
+  "answer": "No. The Kenya study models gridded travel time from each 100 m cell to the nearest urban centre across seven mode scenarios; it contains no street network, pavement, kerb, crossing or step-free information, and no left/right side-of-street dimension. It can say how long a journey is modelled to take, not whether either side of a street offers a safe step-free route.",
+  "evidence": [
+   {
+    "source_id": "SRC_4a8d9f329087",
+    "locator": "Methods, travel-scenario description",
+    "claim": "the analysis applies seven mode combinations to a modelled travel-time surface rather than observing street infrastructure"
+   }
+  ]
+ },
+ "70257725-5800-42d0-a7bd-4333572bee3e": {
+  "answer": "No, they were not both measured in 2019. The table of correlated SDG indicators dates electricity connectivity to 2019 but the under-five mortality rate to 2014. The non-significant correlation was under-five mortality, with p = 0.0834, while all the other nine indicators were significant at p < 0.05.",
+  "evidence": [
+   {
+    "source_id": "SRC_4a8d9f329087",
+    "locator": "Table 2, SDG indicators and Year column",
+    "claim": "electricity connectivity 2019 and under mortality rate 2014"
+   },
+   {
+    "source_id": "SRC_4a8d9f329087",
+    "locator": "Results, correlation with SDG indicators paragraph",
+    "claim": "all significant at p < 0.05 except for the under-five mortality (p = 0.0834)"
+   }
+  ]
+ },
+ "83d428f2-313f-4787-83e2-9b6d1a57e477": {
+  "answer": "The printed claim and the two counts do not agree. 79 of 307 is 25.73 percent, so calling 79 urban areas 29 percent of 307 is arithmetically inconsistent. The counts themselves are usable, but the percentage attached to them in that sentence is not; the sentence is summarising the nine counties that contain those 79 urban areas and over 70 percent of Kenya's urban population, not a 29 percent share of the 307 centres.",
+  "evidence": [
+   {
+    "source_id": "SRC_4a8d9f329087",
+    "locator": "Results, nine counties sentence",
+    "claim": "nine counties contained 79 (29%) urban areas and over 70% of Kenya's urban population"
+   },
+   {
+    "source_id": "SRC_4a8d9f329087",
+    "locator": "Results, first sentence of the same section",
+    "claim": "a total of 307 urban centres were digitised; 79/307 = 25.73%"
+   }
+  ]
+ },
+ "8902580b-6dfc-4166-a9a0-51590c7e7d57": {
+  "answer": "No. The model assigns a travel time to the nearest urban centre; being inside the one-hour zone says nothing about whether a household can afford the trip or whether the services it needs are available there. The paper is explicit that it measures physical accessibility and that the correlation with SDG outcomes does not establish causality.",
+  "evidence": [
+   {
+    "source_id": "SRC_4a8d9f329087",
+    "locator": "Results, pragmatic-scenario paragraph",
+    "claim": "the share within 1-hour is a modelled travel-time share"
+   },
+   {
+    "source_id": "SRC_4a8d9f329087",
+    "locator": "Discussion, correlation paragraph",
+    "claim": "the authors state that they do not infer causality between poor spatial access and poor coverage of some SDG indicators"
+   }
+  ]
+ },
+ "36603af3-1907-40d1-8824-3a2326f19b1a": {
+  "answer": "Using the detailed results, the national mean travel time is 270.4 minutes for walking only and 87.4 minutes for the pragmatic scenario. The pragmatic scenario is 183.0 minutes shorter, which is a 67.67 percent reduction relative to the walking-only mean of 270.4 minutes.",
+  "evidence": [
+   {
+    "source_id": "SRC_4a8d9f329087",
+    "locator": "Results, national mean travel time paragraph",
+    "claim": "270.4 minutes for walking only and 87.4 minutes for the pragmatic scenario; difference 183.0 minutes = 67.67%"
+   }
+  ]
+ },
+ "3d73a427-58f6-42ec-acb0-19b0b1f455fe": {
+  "answer": "For the pragmatic scenario the figures to quote are 41.6 million people, or 87.4 percent [range 84.4 to 89.2], within one hour, and 3.2 million people, or 6.7 percent, outside two hours. They are not complementary groups: one is measured against a one-hour threshold and the other against a two-hour threshold, so the 6.7 percent sits inside the complement of the 87.4 percent and the population between one and two hours - about 5.9 percent - is covered by neither figure.",
+  "evidence": [
+   {
+    "source_id": "SRC_4a8d9f329087",
+    "locator": "Results, population within 1-hour paragraph",
+    "claim": "41.6 million or 87.4% [84.4-89.2] within 1-hour for the most pragmatic scenario, and 3.2 million or 6.7% with travel times of more than 2-hours"
+   }
+  ]
+ },
+ "e9d24cbb-2e8c-409e-b4c7-4d9a94d35a25": {
+  "answer": "Use scenario 7, described as walking followed by motorcycle and then vehicle transport, which the authors call the most pragmatic scenario. It represents a journey in which a person first walks from home, then uses a motorcycle, then a vehicle, to reach the nearest urban centre.",
+  "evidence": [
+   {
+    "source_id": "SRC_4a8d9f329087",
+    "locator": "Methods, scenario list and pragmatic-scenario sentence",
+    "claim": "scenario 7 is walking followed by motorcycle and then vehicle transport, and is considered the most pragmatic scenario"
+   },
+   {
+    "source_id": "SRC_4a8d9f329087",
+    "locator": "Abstract, results sentence",
+    "claim": "the walking-motorcycle-vehicle scenario is labelled the most pragmatic"
+   }
+  ]
+ },
+ "076e61fe-9035-4074-8fb9-0859237cf23f": {
+  "answer": "Wajir is lower on both measures. Total transport-asset ownership is 10.7 percent in Wajir against 14.5 percent in Garissa, and the pragmatic scenario-7 one-hour access share is 24.21 percent in Wajir against 35.35 percent in Garissa. The ownership total and the access share are different measures and should not be substituted for one another.",
+  "evidence": [
+   {
+    "source_id": "SRC_4a8d9f329087",
+    "locator": "Table 1, total column for Garissa and Wajir",
+    "claim": "total ownership 14.5 for Garissa and 10.7 for Wajir"
+   },
+   {
+    "source_id": "SRC_4a8d9f329087",
+    "locator": "Table 3, Scenario 7 column for Garissa and Wajir",
+    "claim": "scenario 7 one-hour share 35.35 [30.32-37.52] for Garissa and 24.21 [21.47-27.23] for Wajir"
+   }
+  ]
+ },
+ "470ed480-8c9e-4639-94dc-bcf5892ee7f8": {
+  "answer": "Only Wajir qualifies. Even at the upper end of its published range its scenario-7 one-hour share is 27.23 percent, below the 30 percent ceiling, whereas Garissa reaches 37.52 percent and Mandera 45.67 percent at the upper end and therefore fail the test.",
+  "evidence": [
+   {
+    "source_id": "SRC_4a8d9f329087",
+    "locator": "Table 3, Scenario 7 column, upper bound of the range",
+    "claim": "Wajir upper bound 27.23, Garissa 37.52, Mandera 45.67"
+   }
+  ]
+ },
+ "63004a12-c16e-4a51-843a-b913e418c071": {
+  "answer": "Ranked by the largest share of population outside the one-hour zone under scenario 7, the order is Wajir at 75.79 percent, Garissa at 64.65 percent and Mandera at 59.28 percent.",
+  "evidence": [
+   {
+    "source_id": "SRC_4a8d9f329087",
+    "locator": "Table 3, Scenario 7 column for the three counties",
+    "claim": "within 1-hour shares 24.21 (Wajir), 35.35 (Garissa) and 40.72 (Mandera), so the outside shares are 75.79, 64.65 and 59.28 percent"
+   }
+  ]
+ },
+ "748e2730-e33b-400b-8134-546047cdf1b8": {
+  "answer": "For Wajir under scenario 7, 75.79 percent of the population is outside the one-hour zone. Carrying the table's own range through the complement gives a range of 72.77 to 78.53 percent, because the published within-one-hour interval is 21.47 to 27.23 percent. That bracketed range is the paper's uncertainty range for the estimate and is not relabelled as a 95% confidence interval here.",
+  "evidence": [
+   {
+    "source_id": "SRC_4a8d9f329087",
+    "locator": "Table 3, Scenario 7 column for Wajir",
+    "claim": "24.21 [21.47-27.23], so the complement is 75.79 [72.77-78.53] percent"
+   }
+  ]
+ },
+ "d05d2011-49c7-4da1-8e38-6276bd84fdfb": {
+  "answer": "Three counties join the list: Samburu, Mandera and West Pokot. Under vehicle only the more-than-two-hour group is Marsabit, Tana River, Turkana, Isiolo, Garissa, Wajir, Lamu and Kitui; the pragmatic scenario adds Samburu, Mandera and West Pokot.",
+  "evidence": [
+   {
+    "source_id": "SRC_4a8d9f329087",
+    "locator": "Results, most marginalised counties paragraph",
+    "claim": "vehicle-only list of eight counties, and the pragmatic scenario also identified Samburu, Mandera and West Pokot as having an average travel time of more than 120 minutes"
+   }
+  ]
+ },
+ "11a6a660-a758-4433-acb6-f394237db28b": {
+  "answer": "Of the green-space users, 3 said their physical health had improved and 54 said it had not, i.e. 5.3 percent against 94.7 percent of the 57 respondents.",
+  "evidence": [
+   {
+    "source_id": "SRC_f2859e17ab7b",
+    "locator": "Table 4, Improvement in physical health from use of green spaces",
+    "claim": "Yes 3 (5.3) and No 54 (94.7)"
+   }
+  ]
+ },
+ "18a9e136-04af-40c8-87e1-5508ab351834": {
+  "answer": "No single exact count is possible. The distance bands are <50 m with 13 respondents, 50 to 99 m with 4, 100 to 199 m with 10, 200 to 399 m with 12 and 400 m or more with 18. Everyone in the first two bands is certainly under 150 m, giving a minimum of 17, and adding the whole 100 to 199 m band gives the tightest possible maximum of 27, because that band straddles the 150 m cut.",
+  "evidence": [
+   {
+    "source_id": "SRC_f2859e17ab7b",
+    "locator": "Table 3, Proximity of house to preferred green space (n = 57)",
+    "claim": "13, 4, 10, 12 and 18 respondents in the five bands, so at least 17 and at most 27 are under 150 m"
+   }
+  ]
+ },
+ "839480ab-e2cb-40e9-bd84-6cd484eebee9": {
+  "answer": "145 respondents selected not suitable for children to play as their reason for not using a local green space, which is 26.7 percent of the 543 non-users. All 145 would fit inside a 150-person outreach pilot, with 5 places to spare.",
+  "evidence": [
+   {
+    "source_id": "SRC_f2859e17ab7b",
+    "locator": "Table 3, reasons for not using green spaces, and the use-of-green-spaces row",
+    "claim": "not suitable for children to play 145 (26.7) against 543 non-users"
+   }
+  ]
+ },
+ "93b6b84e-860b-4431-9f28-7d22767d6cde": {
+  "answer": "For the whole Accra household sample the headline figure is 9.50 percent: 57 of the 600 household heads reported using a community green space. That 9.5 percent in the table is computed on the full sample of 600, so it is not a share of the 31 percent who said green spaces were available in their area - against that narrower base of about 186 respondents the same 57 people would be 30.65 percent.",
+  "evidence": [
+   {
+    "source_id": "SRC_f2859e17ab7b",
+    "locator": "Table 3, Use of green spaces in community/neighbourhood (n = 600)",
+    "claim": "Yes 57 (9.5) and No 543 (90.5)"
+   },
+   {
+    "source_id": "SRC_f2859e17ab7b",
+    "locator": "Results, availability paragraph",
+    "claim": "about 31% of household heads indicated that green spaces were available, so 57 of roughly 186 is 30.65%"
+   }
+  ]
+ },
+ "de08df4b-65a6-42ac-a35f-55b7b7cae391": {
+  "answer": "Among the 57 green-space users, 37 said they went at least once a week: 8 daily, 14 once a week, 13 two to three times a week and 2 four to five times a week. That is 64.91 percent, and it excludes the 2 monthly, 1 twice-monthly and 17 occasional or public-holiday visitors.",
+  "evidence": [
+   {
+    "source_id": "SRC_f2859e17ab7b",
+    "locator": "Table 3, Frequency of green space use (n = 57)",
+    "claim": "Daily 8, 1x/Week 14, 2-3x/Week 13, 4-5x/Week 2, Once/Month 2, Twice/Month 1, Occasionally/Public Holidays 17; the weekly-or-more total is 37 = 64.91%"
+   }
+  ]
+ },
+ "0f0bc4fc-0b6f-4977-b12d-6566baaf2438": {
+  "answer": "The male and female rows sum to 921 + 907 = 1,828, so 86 gender responses out of the stated 1,914 are unaccounted for - they sit in the Missing row, which carries no number. A denominator of 1,828 is consistent with the printed figures, since 921/1828 = 50.38 percent, which rounds to the printed 50.4 percent male.",
+  "evidence": [
+   {
+    "source_id": "SRC_f2859e17ab7b",
+    "locator": "Table 2, Gender rows",
+    "claim": "N = 1914 in the title, Male 921 (50.4), Female 907 (49.6) and an empty Missing row; 1914 - 1828 = 86 unaccounted"
+   }
+  ]
+ },
+ "79b9a1c9-14ff-460c-bfb8-e3b4666b3f32": {
+  "answer": "The household interviews took place in January 2022, with the sampling procedure based on the 2021 frame. The latest NDVI image is from 13 August 2020, derived from Landsat 8. Neither should be labelled as 2023 observations; the paper itself was published in 2023.",
+  "evidence": [
+   {
+    "source_id": "SRC_f2859e17ab7b",
+    "locator": "Methods, data collection sentence",
+    "claim": "data collection took place in January, 2022"
+   },
+   {
+    "source_id": "SRC_f2859e17ab7b",
+    "locator": "Methods, NDVI generation paragraph",
+    "claim": "NDVI dates are 2000/02/12 from Landsat 7, 2015-01-01 and 2020-08-13 from Landsat 8"
+   }
+  ]
+ },
+ "7c4fff15-32d3-44a6-aa13-6659f186e5b4": {
+  "answer": "Not in that form. The 6.92 is the adjusted odds ratio for female household heads (95% CI 3.13 to 15.26) from the multivariable model, while the crude odds ratio is 5.91 (2.83 to 12.35). It is also an odds ratio, not a probability, so the finding should be stated as about 6.92 times higher odds of using green spaces among female-headed households after adjustment.",
+  "evidence": [
+   {
+    "source_id": "SRC_f2859e17ab7b",
+    "locator": "Table 6, Gender rows",
+    "claim": "Female crude 5.91 (2.83, 12.35) and adjusted 6.92 (3.13, 15.26)"
+   },
+   {
+    "source_id": "SRC_f2859e17ab7b",
+    "locator": "Results, odds-ratio sentence",
+    "claim": "had 6.9 times higher odds (OR = 6.92; 95% CI: 3.13, 15.26) of using green spaces"
+   }
+  ]
+ },
+ "e14504f8-a74a-416f-92a4-11452a9b7ae4": {
+  "answer": "With Landsat 8 band 5 as near-infrared and band 4 as red, the paper's formula gives (0.42 - 0.18) / (0.42 + 0.18) = 0.24 / 0.60 = 0.400. Those band numbers must not be reused for the Landsat 7 image: for Landsat 7 the near-infrared range is band 4 and the red range is band 3.",
+  "evidence": [
+   {
+    "source_id": "SRC_f2859e17ab7b",
+    "locator": "Methods, NDVI generation paragraph",
+    "claim": "for Landsat 8 the NIR range is band 5 and red range is band 4, whereas for Landsat 7 the NIR range is band 4 and red range is band 3"
+   }
+  ]
+ },
+ "65723dc8-1570-43a3-9105-d0fe5fdb0400": {
+  "answer": "No, they measure different things on different bases. The 83.8 percent is 503 of the 600 household heads surveyed about green spaces answering that the identified green spaces have lost or are losing their greenness. The 33.6 percent is 643 of all 1,914 household heads saying they felt green spaces in their neighbourhood or community were depleting. One is a judgement about greenness loss on a 600-respondent base, the other a judgement about depletion on the full 1,914 base, so they cannot be placed side by side as two estimates of the same neighbourhood loss rate.",
+  "evidence": [
+   {
+    "source_id": "SRC_f2859e17ab7b",
+    "locator": "Table 3, Green spaces lost/losing its greenness (n = 600)",
+    "claim": "Yes 503 (83.8) and No 97 (16.2)"
+   },
+   {
+    "source_id": "SRC_f2859e17ab7b",
+    "locator": "Table 5, Feeling of green spaces depleting in neighbourhood/community (n = 1914)",
+    "claim": "Yes 643 (33.6) and No 1271 (66.4)"
+   }
+  ]
+ },
+ "851c36d1-e79e-4a51-953c-18d52af14a5e": {
+  "answer": "No, the clear difference does not survive adjustment. For high-income districts the crude odds ratio for developing green spaces at home is 0.27 with a 95% interval of 0.18 to 0.41, which is clearly below 1, but the adjusted odds ratio is 0.97 with an interval of 0.63 to 1.50, which includes 1. After adjustment the estimate therefore no longer shows a clear reduction.",
+  "evidence": [
+   {
+    "source_id": "SRC_f2859e17ab7b",
+    "locator": "Table 8, Income level of district rows",
+    "claim": "Middle-income crude 0.42 (0.30, 0.59) adjusted 1.26 (0.85, 1.86); High-income crude 0.27 (0.18, 0.41) adjusted 0.97 (0.63, 1.50)"
+   }
+  ]
+ },
+ "e8127164-224f-4f19-a3c5-f7d217e87d86": {
+  "answer": "The five type rows do not add up exactly to the stated total. Table 5 reports 406 households with green space at home, but the five type rows give 315 + 13 + 61 + 7 + 9 = 405, so one household is unaccounted for. The gap should be flagged as missing or unclassified rather than absorbed into an invented sixth category.",
+  "evidence": [
+   {
+    "source_id": "SRC_f2859e17ab7b",
+    "locator": "Table 5, Availability of green space in house and Type of green spaces in house",
+    "claim": "406 (21.2) households with green space at home against type rows summing to 405"
+   }
+  ]
+ },
+ "54cc3f4c-8d6f-43db-ba47-dc649495464b": {
+  "answer": "There are 12 critical and 11 non-critical requirements. The critical set splits into 5 about reaching the stop (CA.1 to CA.5) and 7 about the stop itself (CS.1 to CS.7). The non-critical set splits into 2 about reaching the stop (NCA.1 and NCA.2) and 9 about the stop itself (NCS.1 to NCS.9).",
+  "evidence": [
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Table 3, requirements analysed Bus",
+    "claim": "CA.1-CA.5 critical access, CS.1-CS.7 critical stop, NCA.1-NCA.2 non-critical access and NCS.1-NCS.9 non-critical stop"
+   },
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Results, requirement classification paragraph",
+    "claim": "a total of 12 critical requirements and 11 non-critical requirements were approved"
+   }
+  ]
+ },
+ "59c283d8-8fbe-47f9-bba2-02dcdbb7ab1d": {
+  "answer": "No. The checklist prints the item as a seat height clearance of 0.45 cm with a tolerance of plus or minus 2 cm (NCS.7), which cannot be a workable construction specification, since a tolerance larger than the value itself would allow negative heights. The paper also reports that this requirement is already met in 98.71 percent of cases, so it is describing an existing measured condition rather than prescribing a build tolerance. Treat the printed unit as a transcription or units error and do not import it as a specification.",
+  "evidence": [
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Table 3, requirement NCS.7",
+    "claim": "0.45 cm seat height clearance from ground +/- 2 cm in the shelter"
+   },
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Results, non-critical requirements paragraph",
+    "claim": "the seat height requirement (NCS7) is met in the majority of cases (98.71%)"
+   }
+  ]
+ },
+ "d8a4bdae-c519-464c-a460-d65218c68567": {
+  "answer": "Against the paper's own thresholds: the 1.60 m pavement passes CA.4, which requires pavements at least 1.50 metres wide; the 90 m step-free crossing passes CA.5, which the focus groups set at a distance under 100 metres; and the 0.85 m shelter entrance fails CS.3, which requires a minimum step access of 0.90 metres. CA.1, CA.2, CS.1, CS.2 and CS.4 cannot be judged from the three figures given, and CA.3 is about sidewalk slope rather than width, so it is not the item the 1.60 m figure addresses.",
+  "evidence": [
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Table 3, requirements CA.4, CA.5 and CS.3",
+    "claim": "CA.4 pavements at least 1.50 m wide, CA.5 step-free crossing at a distance less than 100 m, CS.3 minimum step access 0.90 m"
+   },
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Results, pavement width and lowered kerb paragraphs",
+    "claim": "pavements must be at least 1.50 metres wide and 100 metres is the reasonable distance to a lowered kerb"
+   }
+  ]
+ },
+ "ef3377fa-d65a-4382-adaf-c18ee8247cf2": {
+  "answer": "No, the paper reports very different conditions for the two. 94.32 percent of stops have manhole covers, grilles and gratings flush with the pavement (NCA.1), but a significant share of tree surrounds, 38.2 percent, are either not covered or not flush with the pavement (NCA.2). So the manhole item is largely met while the tree-surround item is frequently failed.",
+  "evidence": [
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Results, non-critical requirements paragraph",
+    "claim": "94.32% of the stops have manhole covers, grilles, and gratings that are flush with the pavement, while 38.2% of tree surrounds are either not covered or not flush"
+   }
+  ]
+ },
+ "39bbd4e0-719c-4cfe-abf0-b5cc4d6d3136": {
+  "answer": "No. The 68.91 percent refers only to the critical requirements for access to the bus stop (the CA group); it is not a full-accessibility figure. Indeed, the paper states that none of the 431 stops met all seven critical stop requirements (CS), so describing almost 69 percent of stops as fully accessible would misstate the result.",
+  "evidence": [
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Results, critical requirements paragraph",
+    "claim": "68.91% of the bus stops meet all critical requirements for access to the bus stop (CA)"
+   },
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Results, critical stop requirements paragraph",
+    "claim": "none of the 431 bus stops met all seven requirements"
+   }
+  ]
+ },
+ "4955ecfb-703f-4b66-bc8c-d620413d0c46": {
+  "answer": "Of the 431 stops assessed, 405 received the full checklist. The 26 stops that lacked any form of identification such as a shelter, signage or information display were not excluded from the analysis; instead the presence of a line post and/or a shelter was assessed for them, with both elements classified as No.",
+  "evidence": [
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Results, first paragraph",
+    "claim": "431 bus stops assessed, 26 lacked any form of identification, and for the remaining 405 stops all requirements were reviewed"
+   }
+  ]
+ },
+ "4c061b01-0e8a-4db6-a47e-5a9b650af020": {
+  "answer": "No. The authors state explicitly that the presence of a bus shelter (CS.2) at each stop is not a legislative requirement, though it improves comfort and weather protection. They treated shelter presence as desirable but conditional: 34.11 percent of stops had a shelter, and where a shelter exists it must meet the specific requirements CS.3, CS.4 and CS.6.",
+  "evidence": [
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Results, bus shelter paragraph",
+    "claim": "the presence of a bus shelter (CS2) at each stop is not a legislative requirement, but if a stop has one it must meet specific requirements; 34.11% of the stops had a bus shelter"
+   }
+  ]
+ },
+ "a7e846be-4821-4b7a-bf39-d1a522718c47": {
+  "answer": "No, it is not a 2025 survey. The paper was received in January 2025, accepted in March 2025 and published on 29 April 2025, but the observations were conducted between January and June 2022, and the focus-group participants took part between 1 January and 30 June 2022.",
+  "evidence": [
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Abstract and article history",
+    "claim": "received 20 January 2025, accepted 15 March 2025, published 29 April 2025"
+   },
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Introduction/Conclusion",
+    "claim": "conducted between January and June 2022"
+   },
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Ethic statement",
+    "claim": "participants were recruited and participated between 1 January 2022 and 30 June 2022"
+   }
+  ]
+ },
+ "de16b9dc-cf59-4338-9a34-6a763a01d802": {
+  "answer": "The single whole-number count consistent with both printed percentages is 297 stops. 297 of 431 is 68.91 percent, and 297 of 405 is 73.33 percent, so the two denominators are 431, all assessed stops, and 405, the stops that had an identification element and could be reviewed against every requirement.",
+  "evidence": [
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Results, critical requirements paragraph",
+    "claim": "68.91% and 73.33% after excluding stops that lacked identification"
+   },
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Results, first paragraph",
+    "claim": "431 stops assessed and 405 stops reviewed; 297/431 = 68.91% and 297/405 = 73.33%"
+   }
+  ]
+ },
+ "568f28d2-0503-4299-8c04-739e4cbaef2f": {
+  "answer": "Because the requirement is not about having many stripes. CS.5 asks for two horizontal bands in a contrasting colour, each 5 to 10 cm wide, positioned at between 0.70 and 0.80 m and between 1.40 and 1.70 m from floor level, made of brightly coloured material. The authors report that the shelters in Burgos carry five horizontal bands of smaller width than required, so the number, the width and the specified heights all fail the item.",
+  "evidence": [
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Table 3, requirement CS.5",
+    "claim": "signalled with 2 horizontal stripes of 5-10 cm in width at heights of 0.70 to 0.80 m and 1.40-1.70 m, made of brightly coloured material"
+   },
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Results, bus shelter paragraph",
+    "claim": "none of the installed bus shelters meet CS5; the current bus shelters have five horizontal bands of smaller width than required"
+   }
+  ]
+ },
+ "a9aa8b52-0d5c-4d48-be42-3e1077a1707b": {
+  "answer": "Neither. The paper defines non-critical requirements as important according to regulations but manageable by people with physical disabilities without significantly affecting their autonomy and safety, so Braille and audio information are still regulatory requirements. They are not optional, and calling them non-critical is a statement about the size of the impact on autonomous use, not about importance.",
+  "evidence": [
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Results, requirement classification paragraph",
+    "claim": "non-critical requirements, while important according to regulations, can be managed by people with physical disabilities without significantly affecting their autonomy and safety"
+   }
+  ]
+ },
+ "c27d5b4e-15a5-4f89-a257-460146c89d4e": {
+  "answer": "Sixty-seven stops, 15.55 percent, were equipped with bus information displays (NCS.8), and none of those stops had an audible announcement system (NCS.9) for visually impaired users.",
+  "evidence": [
+   {
+    "source_id": "SRC_4007ccef1d66",
+    "locator": "Results, non-critical requirements paragraph",
+    "claim": "sixty-seven bus stops (15.55%) are equipped with bus information displays (NCS8); none of these stops have an audible announcement system (NCS9)"
+   }
+  ]
  }
 }
