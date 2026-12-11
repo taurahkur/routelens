@@ -5068,5 +5068,120 @@
     "claim": "382.371 km2 of 2044.209 km2 = 18.71%, with class 80 water included in the denominator"
    }
   ]
+ },
+ "0109ed59-5bcf-4936-a18b-0d8147675910": {
+  "answer": "No. There are no blank DHP values in the 7,683 Outremont rows, but a non-blank field is not a positive measurement: 3 rows carry a DHP value of zero or below, and the recorded minimum is 0.0 against a maximum of 146.0. So every row has a value, and 7,680 of them are strictly positive.",
+  "evidence": [
+   {
+    "source_id": "SRC_18ad7d6486a3",
+    "locator": "outremont.csv, column DHP, all 7683 data rows",
+    "claim": "0 blank values, 3 values at or below zero, minimum 0.0 and maximum 146.0"
+   }
+  ]
+ },
+ "42b16149-2be3-4d9f-99aa-bd3d340c10b4": {
+  "answer": "The file is not UTF-8 in its body. Decoding as UTF-8 fails on byte 0xF4 at position 408, while the file decodes cleanly as cp1252, so it should be read as CP1252 (or as latin-1) to keep the accents: the text decodes to 'sur le cote facade' with the accents on o, e and c. The value 11,00 uses a comma as the decimal separator, so it is 11.00, not 1,100; reading the comma as a thousands separator would inflate every diameter a hundredfold.",
+  "evidence": [
+   {
+    "source_id": "SRC_18ad7d6486a3",
+    "locator": "outremont.csv, byte 408 and the Emplacement value on the first data row",
+    "claim": "byte 0xF4 breaks UTF-8 but decodes as CP1252 to the accented text 'sur le cote facade'"
+   },
+   {
+    "source_id": "SRC_18ad7d6486a3",
+    "locator": "outremont.csv, column DHP, first data row",
+    "claim": "stored as 11,00, i.e. a French decimal comma meaning 11.00"
+   },
+   {
+    "source_id": "SRC_18ad7d6486a3",
+    "locator": "outremont.csv, columns Coord X and Coord Y of the first data row",
+    "claim": "stored as 295649,90 and 5041556,82, confirming the comma decimal convention throughout"
+   }
+  ]
+ },
+ "73c301d2-20f9-4828-9f3a-56aafd6f5a8f": {
+  "answer": "It cannot be done from this file. INV_TYPE is empty in all 7,683 Outremont rows, so there is no street-versus-off-street classification recorded, even though 7,682 rows carry a street name in Rue and the address column No_civique is populated.",
+  "evidence": [
+   {
+    "source_id": "SRC_18ad7d6486a3",
+    "locator": "outremont.csv, column INV_TYPE, all 7683 data rows",
+    "claim": "every value is empty, so no split can be derived"
+   },
+   {
+    "source_id": "SRC_18ad7d6486a3",
+    "locator": "outremont.csv, columns Rue and No_civique",
+    "claim": "7682 rows carry a street name and the address field is populated, so the addresses exist but the type flag does not"
+   }
+  ]
+ },
+ "c937a180-04c7-4688-99ae-5893afa8fe8e": {
+  "answer": "Yes, projected coordinates are still available. Zero rows have a complete Latitude/Longitude pair, while 7,679 of the 7,683 rows have complete Coord_X/Coord_Y values, so the map should be built from the projected coordinate pair instead of the empty geographic fields.",
+  "evidence": [
+   {
+    "source_id": "SRC_18ad7d6486a3",
+    "locator": "outremont.csv, columns Latitude and Longitude, all 7683 data rows",
+    "claim": "no row has both fields populated"
+   },
+   {
+    "source_id": "SRC_18ad7d6486a3",
+    "locator": "outremont.csv, columns Coord_X and Coord_Y",
+    "claim": "7679 rows have both values populated, e.g. 295649,90 and 5041556,82"
+   }
+  ]
+ },
+ "238b8e38-405e-4c37-85ba-0d6ad910cc3f": {
+  "answer": "No. There are 155 distinct Essence_Latin labels in Montreal-Nord, but the label set is not a species list: SANS REMPLACEMENT appears on 600 rows and means no replacement rather than a taxon, and labels also include cultivar forms such as ACER PLATANOIDES 'DRUMMONDII'. A species count would need the labels cleaned of these non-taxonomic and infraspecific values.",
+  "evidence": [
+   {
+    "source_id": "SRC_ed743ed98277",
+    "locator": "north.csv, column Essence_Latin, distinct values",
+    "claim": "155 distinct non-blank labels"
+   },
+   {
+    "source_id": "SRC_ed743ed98277",
+    "locator": "north.csv, column Essence_Latin, value SANS REMPLACEMENT",
+    "claim": "600 rows carry that label, which is not a species"
+   },
+   {
+    "source_id": "SRC_ed743ed98277",
+    "locator": "north.csv, column Essence_Latin, example value",
+    "claim": "ACER PLATANOIDES 'DRUMMONDII' is a cultivar form of the species"
+   }
+  ]
+ },
+ "458438b2-6ab8-4519-aee1-fe4db5ecdb88": {
+  "answer": "Montreal-Nord has 11,158 data rows but only 11,009 distinct Arrond/Invent/No_empl combinations, so counting rows would overcount the recorded keys. 129 combinations occur more than once and those repeated combinations account for 278 rows, so row count exceeds the distinct key count by 149.",
+  "evidence": [
+   {
+    "source_id": "SRC_ed743ed98277",
+    "locator": "north.csv, columns Arrond, Invent and No_empl, all 11158 rows",
+    "claim": "11158 rows and 11009 distinct combinations, with 129 combinations repeated across 278 rows"
+   }
+  ]
+ },
+ "4997f6a7-22f1-4bc1-9977-1587701bafb0": {
+  "answer": "2,320 Montreal-Nord rows have a blank DHP value. Among the 8,838 rows that do carry a value, 150 are zero or negative, leaving 8,688 strictly positive measurements.",
+  "evidence": [
+   {
+    "source_id": "SRC_ed743ed98277",
+    "locator": "north.csv, column DHP, all 11158 rows",
+    "claim": "2320 blank values, 150 values at or below zero and 8688 strictly positive"
+   }
+  ]
+ },
+ "7278acdc-d691-4adc-88fc-7019be3bd9a4": {
+  "answer": "No. The Montreal-Nord file supplies no usable coordinates: the X and Y columns are empty in all 11,158 rows, and the file contains no bus-stop reference or transit data at all. Nearest-stop assignment would need a coordinate pair for each tree and a separate stop layer.",
+  "evidence": [
+   {
+    "source_id": "SRC_ed743ed98277",
+    "locator": "north.csv, columns X and Y, all 11158 rows",
+    "claim": "no row has X or Y populated"
+   },
+   {
+    "source_id": "SRC_ed743ed98277",
+    "locator": "north.csv, header row",
+    "claim": "the columns are Invent, Arrond, Nom_arrond, Rue, Cote, No_Civiq, No_empl, Type_empl, X, Y, Sigle, Essence_Latin and related descriptive fields, with no stop identifier"
+   }
+  ]
  }
 }
