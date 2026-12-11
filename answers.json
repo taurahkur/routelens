@@ -5183,5 +5183,500 @@
     "claim": "the columns are Invent, Arrond, Nom_arrond, Rue, Cote, No_Civiq, No_empl, Type_empl, X, Y, Sigle, Essence_Latin and related descriptive fields, with no stop identifier"
    }
   ]
+ },
+ "05ac854c-6230-4fba-a949-52a328d4e3d6": {
+  "answer": "The register holds 81,142 point records and the inventory 150,129, a difference of 68,987 records. That difference cannot be described as trees planted since the older dataset: the two are different products with different scopes, the inventory combines the GSZ tree cadastre with swisstopo's TLM3D landscape model while the register is the cadastre alone, and the supplied dates do not establish that one precedes the other as a planting history.",
+  "evidence": [
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, feature count",
+    "claim": "81142 point records"
+   },
+   {
+    "source_id": "SRC_2af3e1e5670c",
+    "locator": "inventory.geojson, feature count",
+    "claim": "150129 point records, a difference of 68987"
+   },
+   {
+    "source_id": "SRC_9695810b87c3",
+    "locator": "inventory-metadata.json, result.notes",
+    "claim": "the inventory is based on the GSZ tree cadastre and the swisstopo TLM3D landscape model, so it is a derived composite rather than a later planting list"
+   }
+  ]
+ },
+ "4aae90b2-3a8c-46ef-aea4-fdb4f98f2e16": {
+  "answer": "No. The register is the city tree cadastre, classified as Parkbaum 57,878 and Strassenbaum 23,264 records, and the inventory adds TLM3D single trees; neither is a census of every tree in Zürich, and private gardens and woodland are not covered by these records. The supplied files document municipal and model-derived trees, not all vegetation in the city.",
+  "evidence": [
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, column kategorie",
+    "claim": "57878 Parkbaum and 23264 Strassenbaum records"
+   },
+   {
+    "source_id": "SRC_9695810b87c3",
+    "locator": "inventory-metadata.json, result.notes",
+    "claim": "the inventory is a city-wide tree inventory based on the GSZ tree cadastre and the swisstopo TLM3D landscape model"
+   },
+   {
+    "source_id": "SRC_d4e2d2d292c6",
+    "locator": "ReadingGuide.txt, scope and provenance",
+    "claim": "the point files are complete frozen responses to their own products, which is not the same as covering every tree in the city"
+   }
+  ]
+ },
+ "5a7896d5-f097-438b-b9ee-7f8fb2775283": {
+  "answer": "No. Downloading the files today does not make their content a 2026 observation: the datenstand field in both the register and the inventory is 202212151503, i.e. 15 December 2022, and the inventory metadata records dateLastUpdated 15.12.2022. The years to mention are the 2022 data stand for the tree records, with the swisstopo TLM3D landscape model as an upstream input.",
+  "evidence": [
+   {
+    "source_id": "SRC_2af3e1e5670c",
+    "locator": "inventory.geojson, property datenstand",
+    "claim": "202212151503 on every record"
+   },
+   {
+    "source_id": "SRC_3f651df50a11",
+    "locator": "tree-parts-view.geojson, property datenstand",
+    "claim": "202212151503 on every record"
+   },
+   {
+    "source_id": "SRC_9695810b87c3",
+    "locator": "inventory-metadata.json, result.dateLastUpdated",
+    "claim": "15.12.2022"
+   }
+  ]
+ },
+ "e6b7d302-4e3e-4d09-b719-61467e4d4a99": {
+  "answer": "Start with the current register. It is the cadastre product and carries a pflanzjahr on 72,834 of its 81,142 records, so planting years are recorded there, whereas assuming the derived inventory is newer because it is larger inverts the logic: the inventory is larger because it merges the cadastre with TLM3D model trees, not because it is a later survey.",
+  "evidence": [
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, column pflanzjahr",
+    "claim": "8308 of 81142 records have no planting year, so 72834 carry one"
+   },
+   {
+    "source_id": "SRC_2af3e1e5670c",
+    "locator": "inventory.geojson, column pflanzjahr",
+    "claim": "87139 of 150129 records have no planting year"
+   },
+   {
+    "source_id": "SRC_9695810b87c3",
+    "locator": "inventory-metadata.json, result.notes",
+    "claim": "the inventory is a derived composite of the cadastre and the TLM3D landscape model"
+   }
+  ]
+ },
+ "3347be93-12d5-44fa-9a3c-e5ed45d80f83": {
+  "answer": "Stripping the leading BK_ from the 77,229 inventory BK_ identifiers gives 77,229 keys of which 70,908 also occur as register baumnummer values. 6,321 keys occur only in the inventory and 10,234 occur only in the register, so the two keyspaces overlap substantially but are not identical.",
+  "evidence": [
+   {
+    "source_id": "SRC_2af3e1e5670c",
+    "locator": "inventory.geojson, column baumnummer, entries starting BK_",
+    "claim": "77229 identifiers, stripped to 77229 distinct keys"
+   },
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, column baumnummer",
+    "claim": "70908 of those keys also appear, leaving 10234 register-only keys"
+   },
+   {
+    "source_id": "SRC_d4e2d2d292c6",
+    "locator": "ReadingGuide.txt, scope and provenance",
+    "claim": "German field values and identifiers are unchanged, so the strings must be compared as recorded"
+   }
+  ]
+ },
+ "35914c48-64ca-42e0-bf62-33ba1f71c6eb": {
+  "answer": "No, objectid 1 is not a valid match. In the crown drawing objectid 1 is baumnummer SE-5521 with objid 100001, while in the register objectid 1 is baumnummer nn-1851, a Juglans regia walnut outside the city area. The field to inspect instead is baumnummer, which both products carry as the tree identifier.",
+  "evidence": [
+   {
+    "source_id": "SRC_abecc73b3d4f",
+    "locator": "crown-drawing-view.geojson, feature with objectid 1",
+    "claim": "baumnummer SE-5521 and objid 100001"
+   },
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, feature with objectid 1",
+    "claim": "baumnummer nn-1851, a Juglans regia record in quartier ausserhalb Stadtgebiet"
+   },
+   {
+    "source_id": "SRC_d4e2d2d292c6",
+    "locator": "ReadingGuide.txt, scope and provenance",
+    "claim": "identifiers are unchanged, so baumnummer is the shared tree key rather than a per-file row counter"
+   }
+  ]
+ },
+ "4561842e-c691-4087-ac83-b548f8da3c28": {
+  "answer": "The inventory splits into 77,229 identifiers with the BK_ namespace and 72,900 with the TLM3D_ namespace. They are not interchangeable labels for one input source: BK_ identifiers carry the tree cadastre numbers and also carry a uuid_tlm3d that is exactly the field left empty on those rows, while TLM3D_ identifiers carry the swisstopo landscape-model UUID instead.",
+  "evidence": [
+   {
+    "source_id": "SRC_2af3e1e5670c",
+    "locator": "inventory.geojson, column baumnummer, prefix counts",
+    "claim": "77229 records prefixed BK_ and 72900 prefixed TLM3D_"
+   },
+   {
+    "source_id": "SRC_2af3e1e5670c",
+    "locator": "inventory.geojson, columns baumnummer and uuid_tlm3d",
+    "claim": "the uuid_tlm3d field is empty on exactly the 77229 BK_ records"
+   },
+   {
+    "source_id": "SRC_9695810b87c3",
+    "locator": "inventory-metadata.json, result.notes",
+    "claim": "the inventory merges the GSZ cadastre and the swisstopo TLM3D landscape model, two distinct inputs"
+   }
+  ]
+ },
+ "842e0d30-d1b2-46f9-ac00-73268ad39981": {
+  "answer": "Stripping only the leading BK_ from the inventory identifiers leaves 70,908 keys that also occur as register baumnummer values.",
+  "evidence": [
+   {
+    "source_id": "SRC_2af3e1e5670c",
+    "locator": "inventory.geojson, column baumnummer with the leading BK_ removed",
+    "claim": "70908 distinct keys match"
+   },
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, column baumnummer",
+    "claim": "those 70908 values exist as register tree numbers"
+   }
+  ]
+ },
+ "69b883f7-9a9a-41ce-a1d3-b7ba86f6619f": {
+  "answer": "One polygon fails validation: WD-13735, a ring self-intersection at approximately easting 2680698.55 and northing 1247600.92 in EPSG:2056. It should not be silently dropped, because a dropped row changes the denominator and hides a source defect; the row should be reported and the geometry repaired explicitly, if repairs are permitted at all.",
+  "evidence": [
+   {
+    "source_id": "SRC_abecc73b3d4f",
+    "locator": "crown-drawing-view.geojson, geometry of baumnummer WD-13735",
+    "claim": "invalid polygon, ring self-intersection near 2680698.55, 1247600.92 in EPSG:2056"
+   },
+   {
+    "source_id": "SRC_d4e2d2d292c6",
+    "locator": "ReadingGuide.txt, scope and provenance",
+    "claim": "do not silently repair geometric defects or drop them"
+   }
+  ]
+ },
+ "a2173b58-9992-4aeb-ac54-c0550ac0a2fe": {
+  "answer": "WD-6294 has the largest crown footprint of the three, at 139.83 square metres in EPSG:2056. WO-5718 is 73.93 square metres and SE-5521 is 41.64 square metres.",
+  "evidence": [
+   {
+    "source_id": "SRC_abecc73b3d4f",
+    "locator": "crown-drawing-view.geojson, planar areas in EPSG:2056",
+    "claim": "SE-5521 41.64196197, WO-5718 73.93310698 and WD-6294 139.83174095 square metres, so WD-6294 is the largest"
+   }
+  ]
+ },
+ "ae2a9995-6f36-4665-9521-c93c16d40738": {
+  "answer": "WD-6294's supplied crown footprint is 98.19 square metres larger than SE-5521's, computed from the unrounded planar areas of 139.83174095 and 41.64196197 square metres.",
+  "evidence": [
+   {
+    "source_id": "SRC_abecc73b3d4f",
+    "locator": "crown-drawing-view.geojson, planar areas in EPSG:2056",
+    "claim": "139.83174095 minus 41.64196197 gives 98.18977898 square metres"
+   }
+  ]
+ },
+ "e6e3b713-90db-4343-87a0-9943d2766acc": {
+  "answer": "No. The drawing contains 200 features, a bounded native subset rather than the whole city, and their summed planar area is 18,277.81 square metres. Reporting that as the city's total canopy cover would extrapolate a bounded view to the full service, which the reading guide explicitly forbids, and it would also count drawn crown footprints rather than measured canopy.",
+  "evidence": [
+   {
+    "source_id": "SRC_abecc73b3d4f",
+    "locator": "crown-drawing-view.geojson, feature count and summed area in EPSG:2056",
+    "claim": "200 features totalling 18277.81 square metres"
+   },
+   {
+    "source_id": "SRC_d4e2d2d292c6",
+    "locator": "ReadingGuide.txt, scope and provenance",
+    "claim": "the crown, position-symbol and 3D part collections are bounded native requests, not complete or random samples, and a service-wide bbox does not override that scope"
+   }
+  ]
+ },
+ "af51e25c-8fc2-4a59-9523-269ce38400ec": {
+  "answer": "No locations have been lost. The geometrie_gdo field is null on all 81,142 register records, but the coordinates are carried in the GeoJSON point geometry of each feature, so the field being empty describes a not-populated attribute column rather than missing positions.",
+  "evidence": [
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, column geometrie_gdo",
+    "claim": "null on all 81142 records"
+   },
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, feature geometry",
+    "claim": "every record carries a Point geometry with longitude and latitude"
+   },
+   {
+    "source_id": "SRC_d4e2d2d292c6",
+    "locator": "ReadingGuide.txt, scope and provenance",
+    "claim": "use native nulls without filling them"
+   }
+  ]
+ },
+ "e55bfe8f-0e84-4b72-8b15-97cd53d43fd1": {
+  "answer": "4,162 register records are marked Unbekannte Qualität. That label does not justify treating them as accurately surveyed points: it explicitly states the quality is unknown, and it sits in a field whose other values distinguish Bildschirmeingabe (46,654), Eingemessen (29,510), Digitalisierung oder ELTA2 (677) and Luftbild (128), so the categories are grades of provenance that must be reported as recorded.",
+  "evidence": [
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, column genauigkeit",
+    "claim": "4162 records marked Unbekannte Qualitat, against 46654 Bildschirmeingabe, 29510 Eingemessen, 677 Digitalisierung oder ELTA2 and 128 Luftbild"
+   }
+  ]
+ },
+ "eaa5b884-3b36-418f-bbdc-aee93646a5df": {
+  "answer": "The circles are position symbols, not trunks. Measuring the drawn rings in EPSG:2056 gives radii of roughly 0.07 to 0.19 metres, with a median maximum radius of 0.17 metres, which is a cartographic marker size rather than a measured trunk radius, and the position drawing is a bounded 200-feature view in any case.",
+  "evidence": [
+   {
+    "source_id": "SRC_277c7db645d0",
+    "locator": "position-symbol-view.geojson, rings of the 200 features in EPSG:2056",
+    "claim": "radii between about 0.07 and 0.19 m with a median maximum around 0.17 m"
+   },
+   {
+    "source_id": "SRC_d4e2d2d292c6",
+    "locator": "ReadingGuide.txt, scope and provenance",
+    "claim": "the position-symbol collection is a bounded native request, and model or drawing results are not verified physical measurements"
+   }
+  ]
+ },
+ "f317182a-b479-45d6-b7e0-88ac0f5e8600": {
+  "answer": "No. An eight-metre crown diameter in the supplied data is the recorded or modelled kronendurchmesser attribute, not evidence that someone measured that crown. The register records kronendurchmesser for all 81,142 rows, which is a populated attribute column, and the guide states that model and drawing results are not verified present-day physical measurements.",
+  "evidence": [
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, column kronendurchmesser",
+    "claim": "populated on all 81142 records, so the value is a recorded attribute rather than a one-off field measurement"
+   },
+   {
+    "source_id": "SRC_d4e2d2d292c6",
+    "locator": "ReadingGuide.txt, scope and provenance",
+    "claim": "model/drawing results are not verified present-day physical measurements"
+   }
+  ]
+ },
+ "19c14448-43f4-4a17-9571-c544b1cdb88b": {
+  "answer": "No, the two must not be mixed. The inventory x and y fields are already projected coordinates in metres, around 2,683,783.95 and 1,252,015.69, while the GeoJSON coordinates are longitude and latitude around 8.55 and 47.41 degrees. A 75-metre Euclidean calculation requires both points transformed to EPSG:2056 first, not a mixture of the two spaces.",
+  "evidence": [
+   {
+    "source_id": "SRC_2af3e1e5670c",
+    "locator": "inventory.geojson, properties x and y",
+    "claim": "x 2683783.95 and y 1252015.69, i.e. projected metres"
+   },
+   {
+    "source_id": "SRC_2af3e1e5670c",
+    "locator": "inventory.geojson, feature geometry",
+    "claim": "longitude 8.548822 and latitude 47.413622 in EPSG:4326"
+   },
+   {
+    "source_id": "SRC_d4e2d2d292c6",
+    "locator": "ReadingGuide.txt, planar measure convention",
+    "claim": "transform native GeoJSON longitude/latitude from EPSG:4326 to EPSG:2056 with x/y order and use Euclidean metres"
+   }
+  ]
+ },
+ "1d1103b2-a67f-4a14-b22f-993a3dad5ea9": {
+  "answer": "12 register records fall within 75 metres of WD-10651, including the anchor record itself. All 12 carry status Grünanlage.",
+  "evidence": [
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, all records within 75 m of WD-10651 in EPSG:2056",
+    "claim": "12 records including the anchor, all with status Grunanalage"
+   }
+  ]
+ },
+ "538aff5b-c39d-4c0a-923b-04ef1a564ba3": {
+  "answer": "4 of the 12 records in that circle have a planting year of 2000 or later, which is 33.33 percent of the selected entries.",
+  "evidence": [
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, records within 75 m of WD-10651 with pflanzjahr >= 2000",
+    "claim": "4 of 12 records, i.e. 33.33%"
+   }
+  ]
+ },
+ "dab8e25e-5ac1-4d8a-9c83-cce908ed0339": {
+  "answer": "The nearest other register entry is WD-10650, at 4.93 metres in the EPSG:2056 plane.",
+  "evidence": [
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, planar distances from WD-10651 in EPSG:2056",
+    "claim": "WD-10650 at 4.93 m is the minimum excluding the anchor itself"
+   }
+  ]
+ },
+ "10441392-e0d0-4f31-8387-759905d7eb5f": {
+  "answer": "Among the 2,045 register records with strasse exactly Uni Irchel, Winterthurerstr. 190, the most common native genus is Quercus with 323 entries, ahead of Acer with 299 and Betula with 292.",
+  "evidence": [
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, column baumgattunglat filtered to strasse = 'Uni Irchel, Winterthurerstr. 190'",
+    "claim": "Quercus 323, Acer 299, Betula 292 of 2045 records"
+   }
+  ]
+ },
+ "b3951964-e40a-43f5-a64b-003da56af129": {
+  "answer": "Of the 2,032 Irchel records with a known planting year, 629 were planted in 2000 or later, which is 30.95 percent.",
+  "evidence": [
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, Irchel records with pflanzjahr present",
+    "claim": "2032 records, of which 629 have pflanzjahr >= 2000, i.e. 30.95%"
+   }
+  ]
+ },
+ "c63a9596-b88e-4245-a1f6-2d3b2584091d": {
+  "answer": "No. pflanzjahr records the planting year of the individual tree, so it cannot be turned into a biological age without knowing whether the record refers to the planted specimen or a grafted cultivar, and filling missing years with zero would assert a planting year of year zero. 13 of the 2,045 Irchel records have no planting year and must stay null.",
+  "evidence": [
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, Irchel records, column pflanzjahr",
+    "claim": "13 of 2045 records have no planting year"
+   },
+   {
+    "source_id": "SRC_d4e2d2d292c6",
+    "locator": "ReadingGuide.txt, scope and provenance",
+    "claim": "use native nulls without filling them and do not invent missing field values"
+   }
+  ]
+ },
+ "e92d0290-d7b3-4887-a971-15eba8df3de0": {
+  "answer": "Uni Irchel, Winterthurerstr. 190 has 2,045 register records, of which 13 have no planting year.",
+  "evidence": [
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, strasse = 'Uni Irchel, Winterthurerstr. 190'",
+    "claim": "2045 records, 13 with pflanzjahr null"
+   }
+  ]
+ },
+ "0296d851-01f1-4ee4-8355-c54a9239419a": {
+  "answer": "No. The 77,229 inventory rows with an empty uuid_tlm3d are exactly the rows whose baumnummer starts with BK_, i.e. the cadastre-derived trees that have no swisstopo landscape-model counterpart. The empty field is a provenance marker, not a validity flag, and those rows are still valid inventory entries.",
+  "evidence": [
+   {
+    "source_id": "SRC_2af3e1e5670c",
+    "locator": "inventory.geojson, column uuid_tlm3d",
+    "claim": "empty on 77229 of 150129 records"
+   },
+   {
+    "source_id": "SRC_2af3e1e5670c",
+    "locator": "inventory.geojson, columns baumnummer and uuid_tlm3d",
+    "claim": "the 77229 BK_ records are exactly the ones with an empty uuid_tlm3d"
+   }
+  ]
+ },
+ "5fe569fc-5b53-4f0f-a1e3-0f608a945aea": {
+  "answer": "Excluding rows labelled ausserhalb Stadtgebiet removes 1,568 register records and leaves 79,574. That is not a substitute for a boundary overlay: the label is a recorded quartier value from the source, not a geometric clip, so records inside the municipality with a different quartier label are retained and any record whose label is wrong would be mishandled.",
+  "evidence": [
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, column quartier",
+    "claim": "1568 records carry ausserhalb Stadtgebiet, leaving 79574 of 81142"
+   },
+   {
+    "source_id": "SRC_d4e2d2d292c6",
+    "locator": "ReadingGuide.txt, scope and provenance",
+    "claim": "German field values are unchanged and are recorded attributes rather than geometric operations"
+   }
+  ]
+ },
+ "be0c72a6-b65e-4aec-a8ff-9b5ef952b983": {
+  "answer": "The two fields give different counts because they are different classifications. kategorie yields 23,264 Strassenbaum records, while status yields 23,257 with the value Strassenbaum plus 7 with the value Strassenbaum (A). The 7 extra records are street trees recorded under a variant status label rather than missing from kategorie.",
+  "evidence": [
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, column kategorie",
+    "claim": "23264 Strassenbaum records"
+   },
+   {
+    "source_id": "SRC_6d18ee871a91",
+    "locator": "register.geojson, column status",
+    "claim": "23257 Strassenbaum plus 7 Strassenbaum (A), and 57878 Parkbaum records carry other status values such as Grunanlage"
+   }
+  ]
+ },
+ "fed2222d-b0c1-48e5-848a-475ab4457404": {
+  "answer": "87,139 of the 150,129 inventory entries have no planting year. An unknown planting year does not mean the tree was newly planted: the null records the absence of a recorded year, and the inventory explicitly mixes cadastre records with TLM3D model trees that never carried a planting year.",
+  "evidence": [
+   {
+    "source_id": "SRC_2af3e1e5670c",
+    "locator": "inventory.geojson, column pflanzjahr",
+    "claim": "87139 of 150129 records are null"
+   },
+   {
+    "source_id": "SRC_d4e2d2d292c6",
+    "locator": "ReadingGuide.txt, scope and provenance",
+    "claim": "use native nulls without filling them; a null is not a zero or a planting event"
+   }
+  ]
+ },
+ "0b24a2ac-60dd-4a17-bbf0-da7128b24bb3": {
+  "answer": "All 200 features of the supplied 3D view carry baumteil = Stamm, which shows only that this bounded extract contains stem parts. It does not show that the full service has no crown models, because the view is a bounded native request rather than the whole service.",
+  "evidence": [
+   {
+    "source_id": "SRC_3f651df50a11",
+    "locator": "tree-parts-view.geojson, column baumteil",
+    "claim": "Stamm on all 200 features"
+   },
+   {
+    "source_id": "SRC_d4e2d2d292c6",
+    "locator": "ReadingGuide.txt, scope and provenance",
+    "claim": "the 3D part collection preserves a bounded native request and must not be extrapolated to the full service"
+   }
+  ]
+ },
+ "52e3a554-e897-4d68-872f-0dd978231482": {
+  "answer": "No. A width taken from a 3D crown model is a modelled representation, not a measured canopy width, so it cannot support a clearance decision. The reading guide also warns that the 3D parts are drawing and model results rather than verified present-day physical measurements, and the supplied view contains only stems in any case.",
+  "evidence": [
+   {
+    "source_id": "SRC_3f651df50a11",
+    "locator": "tree-parts-view.geojson, column baumteil",
+    "claim": "all 200 features are Stamm, with no crown part in the extract"
+   },
+   {
+    "source_id": "SRC_d4e2d2d292c6",
+    "locator": "ReadingGuide.txt, scope and provenance",
+    "claim": "model/drawing results are not verified present-day physical measurements"
+   }
+  ]
+ },
+ "6a3f0926-6fb3-4d59-98be-db5c8bad264e": {
+  "answer": "For BK_WD-10651 the supplied Stamm geometry spans 4.5 metres vertically, from z 426.9168 to 431.4168 in the native coordinates, against a whole-tree height attribute hoehe_baum_total of 20.0 metres. The two measure different things: the 4.5 m is the vertical extent of the supplied stem part only, not the whole-tree height nor a datum-corrected height.",
+  "evidence": [
+   {
+    "source_id": "SRC_3f651df50a11",
+    "locator": "tree-parts-view.geojson, BK_WD-10651, z values of the Stamm geometry",
+    "claim": "z from 426.9168 to 431.4168, an extent of 4.5 m"
+   },
+   {
+    "source_id": "SRC_3f651df50a11",
+    "locator": "tree-parts-view.geojson, BK_WD-10651, property hoehe_baum_total",
+    "claim": "20.0"
+   },
+   {
+    "source_id": "SRC_d4e2d2d292c6",
+    "locator": "ReadingGuide.txt, height extent convention",
+    "claim": "height extents are max(Z) minus min(Z) within the specified native 3D part and are not automatically whole-tree height"
+   }
+  ]
+ },
+ "d2df0ea3-2a39-4e34-b892-ca54cdd0a6ff": {
+  "answer": "No. The 300,258 figure is the publisher's feature count for the 3D tree-parts service, and one tree can be represented by more than one part feature, so comparing it with the 150,129 inventory points does not show twice as many trees. The count is also a publisher hits response rather than a computed census.",
+  "evidence": [
+   {
+    "source_id": "SRC_48dbc4d94819",
+    "locator": "tree-parts-count.xml, numberOfFeatures",
+    "claim": "300258, a publisher WFS response count"
+   },
+   {
+    "source_id": "SRC_2af3e1e5670c",
+    "locator": "inventory.geojson, feature count",
+    "claim": "150129 inventory points"
+   },
+   {
+    "source_id": "SRC_3f651df50a11",
+    "locator": "tree-parts-view.geojson, column baumteil",
+    "claim": "features represent parts such as Stamm, so a tree can appear as several features"
+   },
+   {
+    "source_id": "SRC_d4e2d2d292c6",
+    "locator": "ReadingGuide.txt, scope and provenance",
+    "claim": "tree-parts-count.xml is an unchanged publisher hits response, not a computed tree census"
+   }
+  ]
  }
 }
