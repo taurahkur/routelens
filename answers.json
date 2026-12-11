@@ -3973,5 +3973,470 @@
     "claim": "sixty-seven bus stops (15.55%) are equipped with bus information displays (NCS8); none of these stops have an audible announcement system (NCS9)"
    }
   ]
+ },
+ "185c14fc-4d8b-452b-a630-dce2fe7729a7": {
+  "answer": "For the 2024 England-and-Wales gas sample the mean is 11,191.4 kWh and the median is 10,012.3 kWh across 18,942,019 dwellings. The mean sits 11.78 percent above the median, so typical use is best described by the median and the mean is pulled up by high-consumption homes.",
+  "evidence": [
+   {
+    "source_id": "SRC_7b50b79b250d",
+    "locator": "Table_5, Table 5b and Table 5c, row Year = 2024, column All dwellings",
+    "claim": "mean 11191.38595410471 kWh, median 10012.25327364865 kWh, sample 18942019"
+   },
+   {
+    "source_id": "SRC_7b50b79b250d",
+    "locator": "Table_5, Table 5a, row Year = 2024, column All dwellings",
+    "claim": "18,942,019 dwellings in the 2024 gas sample"
+   }
+  ]
+ },
+ "1d6a4082-81b1-4681-a180-6c133921a3b3": {
+  "answer": "Detached houses used 15,295.8 kWh on average against 6,591.3 kWh for purpose-built flats, so detached homes used 8,704.6 kWh more, which is 2.32 times the flat figure.",
+  "evidence": [
+   {
+    "source_id": "SRC_7b50b79b250d",
+    "locator": "Table_5, Table 5b, row Year = 2024, columns Detached and Purpose built flat",
+    "claim": "15295.81350122108 and 6591.263109249981 kWh; difference 8704.55 kWh and ratio 2.3206"
+   }
+  ]
+ },
+ "3127a6d0-73b5-4748-a1fe-54fabd44bba2": {
+  "answer": "Multiplying the matched 2024 gas sample of 18,942,019 dwellings by its mean of 11,191.4 kWh gives about 2.12e11 kWh, i.e. roughly 211.99 TWh. That is an estimate for the matched sample only, not for all dwellings in England and Wales.",
+  "evidence": [
+   {
+    "source_id": "SRC_7b50b79b250d",
+    "locator": "Table_5, Table 5a and Table 5b, row Year = 2024, column All dwellings",
+    "claim": "18942019 dwellings x 11191.38595410471 kWh = 2.119874e11 kWh = 211.99 TWh"
+   },
+   {
+    "source_id": "SRC_68eec9486ea6",
+    "locator": "SourceGuide.txt, first paragraph",
+    "claim": "retain sample definitions; the matched sample is the scope of these tables"
+   }
+  ]
+ },
+ "45ef6630-1e6f-44e5-ac09-e047fff788e0": {
+  "answer": "80 detached homes at 15,295.8 kWh plus 120 purpose-built flats at 6,591.3 kWh gives a baseline of 2,014,616.7 kWh. A 12 percent fall is 241,754.0 kWh, i.e. 241.75 MWh, which at GBP 0.07 per kWh is GBP 16,922.78 ignoring other charges.",
+  "evidence": [
+   {
+    "source_id": "SRC_7b50b79b250d",
+    "locator": "Table_5, Table 5b, row Year = 2024, columns Detached and Purpose built flat",
+    "claim": "15295.81350122108 and 6591.263109249981 kWh, giving 2014616.6532 kWh for 200 homes"
+   },
+   {
+    "source_id": "SRC_7b50b79b250d",
+    "locator": "Table_5, Table 5b, row Year = 2024",
+    "claim": "12% of the baseline is 241753.9984 kWh = 241.75 MWh, and x GBP 0.07 = GBP 16922.78"
+   }
+  ]
+ },
+ "5a6fdc12-8fa7-4a11-bd5d-f69cbeadfbb0": {
+  "answer": "Neither series is a calendar year. From 2018 onwards the gas year runs mid-May to mid-May, so gas year 2024 covers mid-May 2024 to mid-May 2025; earlier gas years are different windows again (October to September up to 2015, mid-July 2016 to mid-July 2017 for 2016, mid-June 2017 to mid-June 2018 for 2017). The electricity year runs February to January, so electricity year 2024 covers February 2024 to January 2025. Both labels need the period attached before being called calendar-year 2024.",
+  "evidence": [
+   {
+    "source_id": "SRC_7b50b79b250d",
+    "locator": "Cover sheet, gas years and electricity years paragraphs",
+    "claim": "gas years from 2018 onwards are mid-May to mid-May and the electricity years cover February to January"
+   },
+   {
+    "source_id": "SRC_7b50b79b250d",
+    "locator": "Cover sheet, earlier gas years bullet list",
+    "claim": "2014 and 2015 are October to September, 2016 is mid-July 2016 to mid-July 2017 and 2017 is mid-June 2017 to mid-June 2018"
+   }
+  ]
+ },
+ "95a0bbc8-35d7-48f3-91d7-66bf3044bd78": {
+  "answer": "No. The 201 to 250 square metre column is suppressed as no data in 2024, and Note 1 records that the 201 to 250 and Over 250 bands were combined from 2011 because of small sample sizes. So the Over 200 column is a combined category covering everything above 200 square metres, and it is not a mean for the 201 to 250 band alone.",
+  "evidence": [
+   {
+    "source_id": "SRC_7b50b79b250d",
+    "locator": "Table_1, Table 1b, row Year = 2024, columns 201 - 250 and Over 250",
+    "claim": "both cells read [no data], while Over 200 reports 23589.75289845687 kWh"
+   },
+   {
+    "source_id": "SRC_7b50b79b250d",
+    "locator": "Notes, Note 1",
+    "claim": "properties over 200 square metres were split into 201 to 250 and Over 250, but due to small sample sizes these two categories have been combined from 2011"
+   }
+  ]
+ },
+ "9ee9edec-5d11-4273-be24-1beda194895a": {
+  "answer": "The 2024 electricity sample is larger by 4,542,606 dwellings: 23,484,625 against 18,942,019 for gas. That difference does not tell us how many homes have no gas, because the two samples are built by independently matching gas and electricity meters to the property frame, so the shortfall mixes homes without a gas connection with homes whose gas meter did not match or whose consumption fell outside the 100 to 50,000 kWh inclusion range.",
+  "evidence": [
+   {
+    "source_id": "SRC_7b50b79b250d",
+    "locator": "Table_6, Table 6a, row Year = 2024, column All dwellings",
+    "claim": "23484625 dwellings in the 2024 electricity sample"
+   },
+   {
+    "source_id": "SRC_7b50b79b250d",
+    "locator": "Table_5, Table 5a, row Year = 2024, column All dwellings",
+    "claim": "18942019 dwellings in the 2024 gas sample, a difference of 4542606"
+   },
+   {
+    "source_id": "SRC_7b50b79b250d",
+    "locator": "Cover sheet, methodology and inclusion-range paragraph",
+    "claim": "only properties to which meters were successfully matched are included, and gas is restricted to 100 to 50,000 kWh"
+   }
+  ]
+ },
+ "b8a01e53-6f3e-44ad-a93b-2a4d2cc118ac": {
+  "answer": "For detached homes the 2024 gas-sample mean is 16,615.5 kWh in Scotland against 15,295.8 kWh in England and Wales, so Scotland is 8.63 percent higher.",
+  "evidence": [
+   {
+    "source_id": "SRC_86a14458ffab",
+    "locator": "Table_3, Table 3b, row Year = 2024, column Detached",
+    "claim": "16615.4520685985 kWh"
+   },
+   {
+    "source_id": "SRC_7b50b79b250d",
+    "locator": "Table_5, Table 5b, row Year = 2024, column Detached",
+    "claim": "15295.81350122108 kWh, so the Scottish figure is 8.63% higher"
+   }
+  ]
+ },
+ "bc6e84f3-a200-4941-ac1c-dbe9ed99f502": {
+  "answer": "The actual 2024 gas-sample total is 18,942,019 dwellings. The property-type columns are nested: All houses 16,492,207 plus All flats 2,449,812 equals exactly 18,942,019, so the individual type columns sit underneath those two subtotals and adding every column together double counts the sample.",
+  "evidence": [
+   {
+    "source_id": "SRC_7b50b79b250d",
+    "locator": "Table_5, Table 5a, row Year = 2024",
+    "claim": "All houses 16492207, All flats 2449812 and All dwellings 18942019, with 16492207 + 2449812 = 18942019"
+   }
+  ]
+ },
+ "d649ff0a-ec75-45ff-9289-47d00b2f7c4c": {
+  "answer": "No, they cannot be shown at the same precision. Consumption values up to 2019 are rounded to the nearest 100 kWh, while values from 2020 onwards are published unrounded, and sample sizes were rounded to the nearest 10 up to 2019 and unrounded from 2020. The change takes effect from the 2020 year, so the 2019 figures carry at most 100-kWh precision and should not be displayed with decimals that imply more.",
+  "evidence": [
+   {
+    "source_id": "SRC_7b50b79b250d",
+    "locator": "Cover sheet, Units and no data paragraph",
+    "claim": "consumption values up to 2019 are rounded to the nearest 100 kWh and provided unrounded from 2020 onwards; sample sizes rounded to the nearest 10 up to 2019"
+   }
+  ]
+ },
+ "ff20fcab-3ff6-460c-a58d-88f853131a59": {
+  "answer": "Weighting the two lower floor-area bands by their dwelling counts gives a combined mean of 9,130.2 kWh for the 11,525,188 homes up to 100 square metres: (1,709,135 x 6,235.3 + 9,816,053 x 9,634.2) / 11,525,188.",
+  "evidence": [
+   {
+    "source_id": "SRC_7b50b79b250d",
+    "locator": "Table_1, Table 1a and Table 1b, row Year = 2024, columns 50 or less and 51 - 100",
+    "claim": "1709135 homes at 6235.301426996794 kWh and 9816053 homes at 9634.193975136106 kWh, giving 11525188 homes at 9130.153068 kWh"
+   }
+  ]
+ },
+ "08a9074e-4b17-4919-a1a7-c10ee49fc3dd": {
+  "answer": "No. Weighting two published medians by their dwelling counts does not produce the median of the combined group, because a median is a position in a distribution rather than an additive mean. The correct combined median requires the underlying distribution of consumption across both groups - ideally the property-level data or at least the pooled quantiles - so something more than the two published medians is needed.",
+  "evidence": [
+   {
+    "source_id": "SRC_7b50b79b250d",
+    "locator": "Table_5, Table 5c, row Year = 2024, columns Detached and Purpose built flat",
+    "claim": "median gas consumption 13771.10823530467 and 5703.767078938074 kWh for the two groups"
+   },
+   {
+    "source_id": "SRC_68eec9486ea6",
+    "locator": "SourceGuide.txt, first paragraph",
+    "claim": "means, medians, sample counts and population totals are different quantities"
+   }
+  ]
+ },
+ "17a24aeb-88ff-4a13-9570-eb4316b7021e": {
+  "answer": "The combination is not usable as a personal bill correction. The published P011 ratio is a monthly aggregate ratio: for February 2024 the profile-P011 ratio of corrected to raw consumption is 1.136, and the separate climate-correction ratio for P011 is 1.128. Multiplying 125 MWh by 1.136 would give 142.0 MWh in that illustrative arithmetic, but the ratio describes the average relationship across the network for that profile and month, not a customer-specific climate correction, so it cannot be applied to one bill as if it were measured for that customer.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c622d61f6e8",
+    "locator": "records.csv, row mois_annee 2024-02-01, column ratio_consommation_corrigee_consommation_brute_profil_p011_grdf",
+    "claim": "profile P011 ratio 1.136 for February 2024"
+   },
+   {
+    "source_id": "SRC_2c622d61f6e8",
+    "locator": "records.csv, row mois_annee 2024-02-01, column ratio_correction_climatique_car_p011_grdf",
+    "claim": "climate-correction ratio for P011 is 1.128"
+   },
+   {
+    "source_id": "SRC_059cdbb8cd36",
+    "locator": "DatasetMetadata.json, fields list",
+    "claim": "the ratio fields are documented as consumption ratios per profile, a network-level quantity"
+   }
+  ]
+ },
+ "29422909-83f4-4887-9623-716219cde8dc": {
+  "answer": "For the July 2026 row the corrected consumption is 5,442 GWh and the raw consumption 5,386 GWh, so subtracting raw from corrected gives 56 GWh, while the separately published correction_climatique_grdf field shows 55 GWh. The two differ by 1 GWh, which is a rounding difference rather than a real gap, and the row is marked version Definitive. The same 1 GWh discrepancy appears in January 2024, which is marked Definitive corrigee, so the correction column is not always an exact arithmetic restatement of corrected minus raw.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c622d61f6e8",
+    "locator": "records.csv, row mois_annee 2026-07-01",
+    "claim": "consommation_brute_grdf 5386, consommation_corrigee_grdf 5442 and correction_climatique_grdf 55, a 1 GWh difference"
+   },
+   {
+    "source_id": "SRC_2c622d61f6e8",
+    "locator": "records.csv, row mois_annee 2024-01-01",
+    "claim": "brut 40429, corrigee 40524 and correction 94, again 1 GWh apart, with version Definitive corrigee"
+   }
+  ]
+ },
+ "377d1f5b-8dfb-4628-b237-c2182daa6d8e": {
+  "answer": "The supplied definitions attachment cannot settle the reference period from this snapshot: the eight-page PDF is an image-only document, and extracting its text yields no readable sentences, so the new reference climate and its basis are not machine-readable here. What the supplied tables do establish is that a climate-correction reference is applied month by month and that the correction changed in magnitude across 2024, so any before-and-after comparison must state which reference climate each figure uses rather than treating all corrected values as a single series.",
+  "evidence": [
+   {
+    "source_id": "SRC_caab194617f5",
+    "locator": "correction_climatique_definitions_v2_pdf.pdf, all eight pages",
+    "claim": "the attachment is image-based with no extractable text, so the reference-period statements cannot be read from the supplied bytes"
+   },
+   {
+    "source_id": "SRC_dc100a94ccc0",
+    "locator": "SourceGuide.txt, second paragraph",
+    "claim": "the definitions PDF is an unchanged attachment and is largely image-based; absent extracted text does not mean its pages are empty"
+   },
+   {
+    "source_id": "SRC_2c622d61f6e8",
+    "locator": "records.csv, column correction_climatique_grdf by month",
+    "claim": "the correction ranges from -1587 GWh in September 2024 to +7792 GWh in February 2024, confirming a reference-climate adjustment is applied"
+   }
+  ]
+ },
+ "720e41c9-ca3e-467d-995b-0e0fb77546a6": {
+  "answer": "Residential gas use in Ile-de-France in 2023 was 10,676.2 kWh per delivery point: 24,748,592.78 MWh across 2,318,107 delivery points, which is 10.676208 MWh per point.",
+  "evidence": [
+   {
+    "source_id": "SRC_d760112284e3",
+    "locator": "records.csv, row annee_consommation 2023, libelle_region_administrative ILE-DE-FRANCE, libelle_grand_secteur_activite Residentiel",
+    "claim": "consommation_annuelle_en_mwh 24748592.78 and nombre_points_de_livraison 2318107, giving 10.676208 MWh per point"
+   }
+  ]
+ },
+ "8d75f85c-6583-401a-b04f-20548606683f": {
+  "answer": "No, they did not change at the same rate. Total residential consumption in Ile-de-France fell 5.54 percent between 2022 and 2023, from 26,200,821.77 MWh to 24,748,592.78 MWh, while use per delivery point fell only 3.98 percent, from 11,119.3 kWh to 10,676.2 kWh, because the number of delivery points also fell from 2,356,345 to 2,318,107.",
+  "evidence": [
+   {
+    "source_id": "SRC_d760112284e3",
+    "locator": "records.csv, rows for ILE-DE-FRANCE Residentiel in 2022 and 2023",
+    "claim": "26200821.77 MWh over 2356345 points in 2022 and 24748592.78 MWh over 2318107 points in 2023"
+   },
+   {
+    "source_id": "SRC_d760112284e3",
+    "locator": "records.csv, same rows",
+    "claim": "total change -5.5427% against per-point change -3.9846%"
+   }
+  ]
+ },
+ "aa54d895-d321-4366-9da7-fe6e2cd5253f": {
+  "answer": "On annual totals, the climate-corrected GRDF consumption is 103.51 percent of raw consumption for 2024: 232,846 GWh corrected against 224,951 GWh raw, so the correction adds 3.51 percent when the twelve monthly totals are summed rather than averaged month by month.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c622d61f6e8",
+    "locator": "records.csv, all twelve rows with annee 2024, columns consommation_brute_grdf and consommation_corrigee_grdf",
+    "claim": "totals 224951 GWh raw and 232846 GWh corrected, so 232846/224951 = 103.5097%"
+   }
+  ]
+ },
+ "bacc0272-b174-4cc6-ad62-08abaa7fda46": {
+  "answer": "For January 2024 GRDF reports 40,429 GWh of raw network consumption and 40,524 GWh of climate-corrected consumption. The adjustment is +95 GWh, which is 0.235 percent of the raw figure.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c622d61f6e8",
+    "locator": "records.csv, row mois_annee 2024-01-01, columns consommation_brute_grdf and consommation_corrigee_grdf",
+    "claim": "40429 and 40524 GWh, a difference of 95 GWh or 0.235% of raw"
+   }
+  ]
+ },
+ "d3f45957-5a8b-4fbe-a92d-c04cee8629ac": {
+  "answer": "The largest climate correction in magnitude during 2024 is February, with a signed correction of +7,792 GWh, i.e. corrected consumption exceeds raw consumption by that amount.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c622d61f6e8",
+    "locator": "records.csv, rows with annee 2024, column correction_climatique_grdf",
+    "claim": "February 2024 is +7792 GWh, the largest absolute value; the smallest is -1587 GWh in September 2024"
+   }
+  ]
+ },
+ "e9cec25c-ae08-4198-a601-c4dfd9d7c4ac": {
+  "answer": "Rolling up all twelve months of 2024 gives 224.951 TWh of raw GRDF consumption and 232.846 TWh of climate-corrected consumption. The corrected total is 7,895 GWh higher.",
+  "evidence": [
+   {
+    "source_id": "SRC_2c622d61f6e8",
+    "locator": "records.csv, all twelve rows with annee 2024",
+    "claim": "sum of consommation_brute_grdf is 224951 GWh and of consommation_corrigee_grdf is 232846 GWh, a 7895 GWh difference"
+   }
+  ]
+ },
+ "ebc720ee-6186-4357-b812-a8ce8669b930": {
+  "answer": "In 2023 residential gas use per delivery point was 10,676.2 kWh in Ile-de-France and 7,725.6 kWh in Bretagne: 3,911,369.02 MWh over 506,287 points. Bretagne is therefore 27.64 percent below Ile-de-France, and Ile-de-France is 1.38 times the Bretagne figure.",
+  "evidence": [
+   {
+    "source_id": "SRC_d760112284e3",
+    "locator": "records.csv, row annee_consommation 2023, ILE-DE-FRANCE Residentiel",
+    "claim": "24748592.78 MWh over 2318107 points = 10.676208 MWh per point"
+   },
+   {
+    "source_id": "SRC_d760112284e3",
+    "locator": "records.csv, row annee_consommation 2023, BRETAGNE Residentiel",
+    "claim": "3911369.022 MWh over 506287 points = 7.725596 MWh per point, which is 27.6373% below Ile-de-France"
+   }
+  ]
+ },
+ "0044bdd2-0acc-4876-a094-6257c2879406": {
+  "answer": "Taking the report literally, a US$2 per day fall that equals a 46 percent reduction implies a pre-intervention repair cost of about US$4.35 per day (2 / 0.46) and a post-intervention figure of about US$2.35 per day. These are rough back-of-envelope values: the report gives a single rounded pair, so the before figure inherits the rounding and should not be quoted as a measured average.",
+  "evidence": [
+   {
+    "source_id": "SRC_78771532494d",
+    "locator": "page 23, Monitoring in Small Firms section",
+    "claim": "repair costs decreased by US$2 per day (46 percent)"
+   },
+   {
+    "source_id": "SRC_e8127c3e9140",
+    "locator": "SourceGuide.txt",
+    "claim": "the supplied file is a cover-omitted excerpt; physical excerpt pages are valid citations"
+   }
+  ]
+ },
+ "10005598-b3b5-46e5-816e-94f0b4aab084": {
+  "answer": "Applying the report's Nairobi shares to 1,000 deaths and 2,000 injuries would attribute 550 deaths (55 percent) and 1,060 injuries (53 percent) to the 200 high-risk locations. This is only a scaling of the published shares and assumes the same mix as the 2012 to 2018 Nairobi analysis.",
+  "evidence": [
+   {
+    "source_id": "SRC_78771532494d",
+    "locator": "page 11, early findings from the analysis of RTCs in Nairobi from 2012-2018",
+    "claim": "200 high-risk locations in Nairobi represent 55% of the deaths and 53% of the injuries across the city"
+   }
+  ]
+ },
+ "1f2196ba-fa27-4423-a8ed-6f2d3859bd7b": {
+  "answer": "The 71 percent figure is not national. It comes from the early findings of the Nairobi crash analysis for 2012 to 2018, where 71 percent of RTC deaths were pedestrians. A defensible headline is therefore '71 percent of road-traffic crash deaths in Nairobi between 2012 and 2018 were pedestrians', which keeps both the place and the period.",
+  "evidence": [
+   {
+    "source_id": "SRC_78771532494d",
+    "locator": "page 11, box of early findings from the analysis of RTCs in Nairobi from 2012-2018",
+    "claim": "71% of RTC deaths are pedestrians"
+   },
+   {
+    "source_id": "SRC_78771532494d",
+    "locator": "page 11, same box heading",
+    "claim": "the findings relate to Nairobi RTCs from 2012-2018"
+   }
+  ]
+ },
+ "29606bcf-e0b7-438f-85e9-64ab9c184633": {
+  "answer": "Of 870,000 transport-related tweets, 45,000 were reports of crashes, which is 5.17 percent, and those 45,000 reports represent 30,000 unique crashes, i.e. 1.5 reports per distinct crash.",
+  "evidence": [
+   {
+    "source_id": "SRC_78771532494d",
+    "locator": "page 6, multiyear crash dataset derived from X tweets",
+    "claim": "870,000 transport-related tweets, of which 45,000 were reports of crashes, which represent 30,000 unique crashes"
+   }
+  ]
+ },
+ "2a717a40-0b32-4bc8-a17c-58d405f5bc64": {
+  "answer": "What is missing is the spillover in the other direction. The report states that reductions during curfew hours were offset, indeed can be fully offset, by an increase in crashes in the hours before the curfew, when people rushed home and driving speeds rose. So a summary that only reports fewer crashes during curfew hours omits the pre-curfew increase that determines the net effect on total road deaths.",
+  "evidence": [
+   {
+    "source_id": "SRC_78771532494d",
+    "locator": "pages 25-26, The Unintended Consequences of Curfews on Road Safety",
+    "claim": "reductions during curfew hours can be fully offset by an increase in crashes during the hours before the curfew, attributed to increased driving speed"
+   }
+  ]
+ },
+ "39ebdbbd-e33d-408e-ae18-aa72548e47e5": {
+  "answer": "The two figures are 0.3 percentage points apart, and that gap is consistent with rounding rather than a contradiction. Both statements describe the same finding - the share of Kenya's crash fatalities occurring in the eight highest-crash counties - with 45.7 percent carried at one decimal place and 46 percent rounded to a whole number.",
+  "evidence": [
+   {
+    "source_id": "SRC_78771532494d",
+    "locator": "page 10, paragraph on risk mapping",
+    "claim": "45.7 percent of fatalities in Kenya occur in 8 (out of 47) counties"
+   },
+   {
+    "source_id": "SRC_78771532494d",
+    "locator": "page 7, multiyear dataset for fatal crashes",
+    "claim": "the eight counties with the highest number of crashes represent 46 percent of fatalities across Kenya"
+   }
+  ]
+ },
+ "41fbafa1-cff8-4e85-bb09-d7b747d76e45": {
+  "answer": "The figure is titled Top Eight High-Risk Counties in Kenya, 2021-23, sourced from the 2021-23 national crash-fatality records shared by the National Police Service with NTSA. Its colour scale carries the risk-mapping measure the report describes, the number of fatal crashes per kilometre along corridor segments, so the red end of the legend marks the highest-risk corridor segments where the most fatal crashes per kilometre are recorded, and the cooler end the lower-risk segments. The eight county names are drawn as map labels inside the figure image, so they are not recoverable from the text layer of this excerpt.",
+  "evidence": [
+   {
+    "source_id": "SRC_78771532494d",
+    "locator": "page 9, Figure 2 caption",
+    "claim": "Figure 2. Top Eight High-Risk Counties in Kenya, 2021-23, source 2021-23 data shared by National Police Service with NTSA on national crash fatalities"
+   },
+   {
+    "source_id": "SRC_78771532494d",
+    "locator": "page 16, Crash Maps and Risk Mapping section",
+    "claim": "risk mapping targets corridor road segments with the highest number of fatal crashes per kilometer"
+   },
+   {
+    "source_id": "SRC_e8127c3e9140",
+    "locator": "SourceGuide.txt",
+    "claim": "physical excerpt pages are valid citations and PageMap relates them to the original pages"
+   }
+  ]
+ },
+ "4d72e11f-a726-4ad0-9216-df66b1215c51": {
+  "answer": "Of the 77 minibuses in the passenger-feedback pilot, telematics devices were installed on 25, which is 32.47 percent, and 52 minibuses collected passenger feedback without any telematics device. Collecting feedback on the vehicles without devices still matters because the crowdsourced ratings and open-ended comments carried information the sensors cannot: why a driver may be driving unsafely, such as tiredness or distraction, and passenger preferences beyond safety.",
+  "evidence": [
+   {
+    "source_id": "SRC_78771532494d",
+    "locator": "page 24, Pilot Data on Passenger Feedback and Telematics Data for Matatus",
+    "claim": "passengers provided feedback across 77 minibuses, and on 25 of these vehicles telematics devices were installed"
+   },
+   {
+    "source_id": "SRC_78771532494d",
+    "locator": "page 24, same section",
+    "claim": "open-ended comments give information on why a vehicle may be at risk of unsafe driving and on passenger preferences beyond safety"
+   }
+  ]
+ },
+ "5f8d6e69-a665-4e70-a3cc-e39083992323": {
+  "answer": "It matters a great deal. The report records that passengers did not respond to safety information they received privately, but after large signs were erected across the transit station publicising that these companies were being tracked with GPS, consumers who had received the safety pamphlet became more likely to choose the safe bus, and safety improved among the lowest-performing companies, including a 25 percent drop in speeding alerts. So private information alone produced no change, while public disclosure changed behaviour.",
+  "evidence": [
+   {
+    "source_id": "SRC_78771532494d",
+    "locator": "pages 23-24, Providing information on markets section",
+    "claim": "passengers do not respond to the safety information they receive privately; after signs publicising GPS tracking were erected, behavioural changes materialized including a 25 percent drop in speeding alerts"
+   }
+  ]
+ },
+ "8be76725-66fe-4a0e-9121-96860e4a156d": {
+  "answer": "No, that would be misleading. The 15,000 paper-based NPS reports and the 30,000 crowdsourced crashes come from different sources covering overlapping ground, so the same crash can appear in both and the sums cannot be added. They also differ in scope: the crowdsourced set covers Nairobi for 2012 to 2023 and is already deduplicated from 45,000 tweets to 30,000 unique crashes. The combined summary should report the two sources separately, or state that deduplicated union of the sources is unknown from the supplied text.",
+  "evidence": [
+   {
+    "source_id": "SRC_78771532494d",
+    "locator": "page 6, multiyear crash dataset derived from X tweets",
+    "claim": "870,000 transport-related tweets, of which 45,000 were crash reports representing 30,000 unique crashes, for Nairobi 2012-23"
+   },
+   {
+    "source_id": "SRC_78771532494d",
+    "locator": "page 6, national paper reports",
+    "claim": "15,000 paper-based reports containing crash information"
+   },
+   {
+    "source_id": "SRC_78771532494d",
+    "locator": "page 10, digitizing of paper crash records",
+    "claim": "the digitized NPS paper records were combined with crowdsourcing and private sector data into one crash map"
+   }
+  ]
+ },
+ "ac0f2f90-327a-4406-9e4f-f0e922bf6a88": {
+  "answer": "It should say that 35 percent of deaths occurred within 20 metres of a matatu (minibus) stop. The slide as written reverses the direction of the statistic: the finding is about where deaths happen relative to stops, not about the share of stops that caused a fatal crash, and it carries no causal claim that a stop causes a crash.",
+  "evidence": [
+   {
+    "source_id": "SRC_78771532494d",
+    "locator": "page 11, box of early findings from the analysis of RTCs in Nairobi from 2012-2018",
+    "claim": "35% of deaths are within 20 meters of a matatu (minibus) stop"
+   }
+  ]
+ },
+ "c68a97aa-1c55-4087-96de-99371ab0f789": {
+  "answer": "125 of 255 is 49.02 percent, so calling that group 'half' is a rounding to the nearest convenient fraction. The number of firms outside that information-recipient group is 130.",
+  "evidence": [
+   {
+    "source_id": "SRC_78771532494d",
+    "locator": "page 23, Monitoring in Small Firms section",
+    "claim": "a monitoring device for 255 firms, with information provided to half (125) the firms in the sample"
+   },
+   {
+    "source_id": "SRC_78771532494d",
+    "locator": "page 23, same section",
+    "claim": "255 - 125 = 130 firms were not in the information-recipient group, so 125/255 = 49.02%"
+   }
+  ]
  }
 }
