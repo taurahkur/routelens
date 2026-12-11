@@ -4438,5 +4438,230 @@
     "claim": "255 - 125 = 130 firms were not in the information-recipient group, so 125/255 = 49.02%"
    }
   ]
+ },
+ "0d64fd67-bf44-49c9-848c-d40a7b176930": {
+  "answer": "Using the approximate worst-case SID counts quoted in the report, SARAH-3 gives about 1,300 NaN hourly timestamps out of almost 166,536, i.e. 0.78 percent, and SARAH-2 about 8,670 out of 140,232, i.e. 6.18 percent. A clean ERA5LandPlus check does not justify saying the SARAH series contain no gaps: the report says no NaN values were found in the developed ERA5LandPlus dataset, but some were found in the original files of both SARAH versions, so the ERA5LandPlus result validates that pipeline only.",
+  "evidence": [
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 14, missing-data discussion",
+    "claim": "SARAH-3 higher SID NaN count close to 1300 out of almost 166536 over the 19-year range, i.e. 0.78%; SARAH-2 close to 8670 out of 140232 over 16 years, i.e. 6.18%"
+   },
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 14, ERA5LandPlus sentence",
+    "claim": "no NaN values were found in the developed ERA5LandPlus dataset, but some were found in the original files of both SARAH versions"
+   }
+  ]
+ },
+ "23c0498d-d5fd-438d-a182-75910d3f0cc9": {
+  "answer": "PVGIS 5.3 was released on 22 September 2024, and the latest data year included in that release is 2023, with the radiation and meteorological series now spanning 2005 to 2023.",
+  "evidence": [
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 13, PVGIS 5.3 Release section",
+    "claim": "PVGIS 5.3 was released on 22 September 2024"
+   },
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 23, Summary and Conclusions",
+    "claim": "the release extended the temporal coverage of the solar radiation and meteorological datasets up to the year 2023, now 2005 to 2023"
+   }
+  ]
+ },
+ "701a5247-54c4-49ad-9203-373c79467ea9": {
+  "answer": "No, Table 2 does not support a finer grid. It records the solar radiation spatial resolution as 5 km for the satellite dataset and 31 km for the reanalysis dataset, and marks both as unchanged between PVGIS 5.2.1 and 5.3, so neither resolution improved in this release.",
+  "evidence": [
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 15, Table 2, Dataset changes from PVGIS 5.2.1 to PVGIS 5.3",
+    "claim": "solar radiation spatial resolution 5 km and reanalysis spatial resolution 31 km, both marked unchanged"
+   }
+  ]
+ },
+ "a93c1a07-9f7d-4c61-b4e3-1c68420b953e": {
+  "answer": "No. The report states that the out-dated NSRDB dataset previously available for large parts of America has now been removed from PVGIS 5.3, and that a newer version of NSRDB could be considered in the future. It also lists NSRDB among the datasets taken offline, so it cannot be described as one of the supplied 5.3 radiation datasets.",
+  "evidence": [
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 13, PVGIS 5.3 Release section",
+    "claim": "the out-dated NSRDB dataset previously available for large parts of America has now been removed"
+   },
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 11, migration note",
+    "claim": "the JRC-ERA-Interim and NSRDB datasets have been taken offline"
+   }
+  ]
+ },
+ "c14dc2ce-17ad-44b0-94ef-83719e204a98": {
+  "answer": "Counting both end years, the old range 2005 to 2020 covers 16 calendar years and the new range 2005 to 2023 covers 19. The new range is 3 years longer, which is 18.75 percent of the old range.",
+  "evidence": [
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 12, PVGIS versions and datasets paragraph",
+    "claim": "the datasets run from 2005 to 2020 for PVGIS 5.2.1 and from 2005 to 2023 for PVGIS 5.3"
+   },
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 14, SARAH temporal ranges",
+    "claim": "the SARAH-2 series spans 16 years and SARAH-3 spans 19 years, confirming the year counts"
+   }
+  ]
+ },
+ "d400e19a-95e2-4bb3-9b56-f1ab53b17d94": {
+  "answer": "The report states that data availability in PVGIS 5.3 is extended to cover 25 km of coastal waters. On that statement alone the 10 km site falls inside the extension and the 30 km site falls outside it. That is a coverage statement only: it says nothing about data quality at either site, so it cannot be turned into a promise of good data for the 10 km location or of unusable data for the 30 km one.",
+  "evidence": [
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 13, PVGIS 5.3 Release section",
+    "claim": "data availability is extended to cover 25 km outside the coastline and inside the water areas"
+   },
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 23, Summary and Conclusions",
+    "claim": "the extension covers 25 km from the coastline of the sea and large inland water bodies"
+   }
+  ]
+ },
+ "f10ceec8-2d9d-4c8d-84d6-2a6d7d9da65b": {
+  "answer": "No. The report says that following the introduction of 5.3, access to PVGIS 5.1 was removed from both the GUI and the API, but that users can continue to use PVGIS 5.2, and the versions section confirms that 5.2.1 and 5.3 are both available online with 5.3 as the default. So 5.2.1 remains usable and it is 5.1 that is decommissioned.",
+  "evidence": [
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 11, migration note",
+    "claim": "access to PVGIS 5.1 was removed from the GUI and the API, however users can continue to use PVGIS 5.2"
+   },
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 13, PVGIS 5.3 Release section",
+    "claim": "both PVGIS 5.2.1 and 5.3 (default) are available online, and PVGIS 5.1 is decommissioned"
+   }
+  ]
+ },
+ "350ff8f9-fcf5-442f-aed9-6e1bc555ec80": {
+  "answer": "No, that is not a fair reading. The calibration study reports a Mean Absolute Bias Error of less than 1 percent in almost all cases with the updated coefficients, against over 3.5 percent with the current coefficients, so the figure is an aggregate model-accuracy result over the tested modern crystalline silicon modules, not a per-roof error guarantee. The updated coefficients had also not been rolled into the online model in this snapshot: the study was submitted to a journal and under review, and the report says the online model will be updated once it is published.",
+  "evidence": [
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical pages 17-18, PV performance modelling section",
+    "claim": "MABE of less than 1% in almost all cases with updated coefficients against over 3.5% with the current coefficients"
+   },
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 18, same section",
+    "claim": "the study was submitted to a scientific journal and is under review; once published, the online PV performance model in PVGIS will be updated"
+   }
+  ]
+ },
+ "8b1ec48a-4683-4133-a2f2-8bf94bae743f": {
+  "answer": "No. The default horizon calculation is based on the SRTM-3 digital elevation model at 90 m x 90 m and only accounts for shadows from nearby hills or mountains. If surrounding buildings need to be considered, the user has to insert the corresponding data manually for each case, so the neighbouring buildings must be supplied by the assessor rather than assumed to be handled.",
+  "evidence": [
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 18, Horizon shading profiles section",
+    "claim": "PVGIS uses the SRTM-3 DEM at 90 m x 90 m and calculates horizon shading from nearby hills or mountains; if the user needs surrounding buildings considered, that data must be inserted manually per case"
+   }
+  ]
+ },
+ "fd1d8d3c-851e-4ed2-8450-144f1d0ccf25": {
+  "answer": "No. The report says the project to modernise the code was approved in July 2024 with the goal of releasing PVGIS 6 in mid-2025, and that the main energy-production functionalities are available via a web-API running on a development server. A working development API and a target date describe work in progress, not a launched public service, and the document records the new version as a development project.",
+  "evidence": [
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical pages 23-24, Summary and Conclusions",
+    "claim": "the goal is to release the new version PVGIS 6 in mid-2025, and the main functionalities are now available via a web-API running on a development server"
+   },
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 6, development projects in progress",
+    "claim": "development projects in progress include the completion of PVGIS 6.0"
+   }
+  ]
+ },
+ "241eb132-9788-4a3c-b0a4-0e608bed67b1": {
+  "answer": "The European share of visitors falls from 69 percent to 54 percent, which is a decline of 15 percentage points, or a relative decrease of 21.74 percent of the 69 percent base. This is the report's measure of where website traffic comes from, not a statement about the share of European citizens who use solar energy.",
+  "evidence": [
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 10, geographic breakdown of visitors",
+    "claim": "54% of queries originate from IPs in Europe, down from 69% last year and 75% the year before"
+   }
+  ]
+ },
+ "380ee610-ae9b-49f3-85ad-a47ccfc21860": {
+  "answer": "No. Footnote 2 defines unique visitors as all views occurring from the same IP address per day, including spiders, and the report notes that this definition might be debatable. So 7.4 million is a count of daily IP-address-based visit units, not 7.4 million different people, and section 3.1 should not be cited as proving a number of distinct human users.",
+  "evidence": [
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 11, footnote 2",
+    "claim": "unique visitors refer to all views occurring from the same IP address per day, including spiders, and the definition might be debatable"
+   },
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 10, section 3.1",
+    "claim": "7.4 million unique visitors in 2024"
+   }
+  ]
+ },
+ "44e888ea-b127-45f0-809c-af4a7f9ef4e1": {
+  "answer": "From 2023 to 2024 requests fell 18.10 percent, from 1 billion hits to 819 million, while unique visitors rose 23.33 percent, from 6 million to 7.4 million. The two moved in opposite directions.",
+  "evidence": [
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 10, section 3.1 Internet Access",
+    "claim": "819 million hits (total requests) and 7.4 million unique visitors in 2024, with hits down from 1 billion and visitors up from 6 million in 2023"
+   }
+  ]
+ },
+ "4a234914-4be4-4e6b-b32d-800b117c82e1": {
+  "answer": "The API row shows 33 emails against a reported total of 194, so the API share is 17.01 percent. That cannot be read as the share of all service users who needed API help: 194 is only the number of assistance emails received by the functional mailbox, and the report itself warns that for 2024 only a fraction of those emails were sorted by subject.",
+  "evidence": [
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 11, Table 1, Counts of emails received to the PVGIS functional mailbox",
+    "claim": "API 33 in the 2024 column against a Total of 194"
+   },
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 11, section 3.2 User Queries",
+    "claim": "for 2024 only a fraction of the emails were sorted by subject"
+   }
+  ]
+ },
+ "6dce37d5-973b-45be-be55-2d7c79508b27": {
+  "answer": "No, it is not a contradiction. Twelve months at an average of 11.4 TB per month gives 136.8 TB, which is the reported 137 TB for the whole year once rounding is applied. The graph is not a sound basis for claiming monthly demand grew over time: the report states that the traffic mix varied over the period and that the graph is only shown to give a broad idea of the data volume rather than to draw conclusions about variation over time, and it also records an overall decline in point requests this year apart from June.",
+  "evidence": [
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 12, data volume sentence",
+    "claim": "11.4 TB of data were provided on average monthly by PVGIS, and a total of 137 TB for the whole year"
+   },
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 12, caveat before the figures",
+    "claim": "the graph is only shown to give a broad idea of the data volume generated rather than to draw conclusions of variations over time"
+   },
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 10, section 3.1",
+    "claim": "an overall decline in the number of point requests this year compared to previous years, with the exception of June"
+   }
+  ]
+ },
+ "eccb78f2-a4c8-4dba-b1bb-2f7c9c84fe83": {
+  "answer": "The PDF contains two different 2024 pairs and does not settle which is correct. Section 3.1 on Internet Access reports 819 million hits (total requests) with 7.4 million unique visitors, while the Summary and Conclusions reports 963 million hits and 6 million unique visitors up to December 2024. Both pairs appear in the same document with no reconciliation, so the discrepancy should be flagged to the publisher rather than resolved by choosing one.",
+  "evidence": [
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 10, section 3.1 Internet Access",
+    "claim": "819 million hits (total requests) and 7.4 million unique visitors in 2024"
+   },
+   {
+    "source_id": "SRC_bcf6d961527d",
+    "locator": "physical page 22, Summary and Conclusions",
+    "claim": "963 million hits (total requests) and 6 million unique visitors up to December 2024"
+   }
+  ]
  }
 }
